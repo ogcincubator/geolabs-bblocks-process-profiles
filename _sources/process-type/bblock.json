@@ -57,12 +57,7 @@
   "shaclShapes": [
     "shapes.shacl"
   ],
-  "resources": [
-    {
-      "role": "data",
-      "ref": "activity-type-parents.ttl",
-      "format": "text/turtle",
-      "title": "Parent class and entity types of each activity type of bblocks-generic-profiles (generated), for the shapes of this block"
-    }
+  "shaclClosures": [
+    "activity-type-parents.ttl"
   ]
 }

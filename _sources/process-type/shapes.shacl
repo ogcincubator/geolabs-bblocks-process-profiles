@@ -21,7 +21,7 @@ pp:ProcessTypeShape a sh:NodeShape ;
     # implements an Implementation Profile, the activity type of its operation in
     # bblocks-generic-profiles. geoproc:GeoprocessingActivityTypesShape (Activity Type Register,
     # loaded through dependsOn) then requires it to declare a spatial entity type; the parent's
-    # subClassOf reaches the data graph through activity-type-parents.ttl, a data resource of this block.
+    # subClassOf reaches the data graph through activity-type-parents.ttl, a SHACL closure of this block (used to validate, not published as data).
     sh:property [ sh:path rdfs:subClassOf ; sh:minCount 1 ; sh:maxCount 1 ;
                   sh:or ( [ sh:in ( acttype:ActivityType ) ]
                           [ sh:nodeKind sh:IRI ;

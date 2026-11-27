@@ -2304,7 +2304,7 @@ def write_process_type_fixtures(pt):
 
 
 def write_parent_closure(pt, gp_root):
-    """_sources/process-type/activity-type-parents.ttl, a data resource of the process-type block,
+    """_sources/process-type/activity-type-parents.ttl, a SHACL closure of the process-type block (bblock.json shaclClosures: used to validate, not published as data),
     so in the SHACL closure of every process profile: for each activity type of
     bblocks-generic-profiles, its rdfs:subClassOf (geoproc:GeoprocessingActivityType for a family, its
     family for an operation, since 2026-11-19) and its entity types, as that register states them. With it, geoproc:GeoprocessingActivityTypesShape (Activity

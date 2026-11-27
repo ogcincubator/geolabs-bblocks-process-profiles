@@ -58,7 +58,7 @@ GeoSPARQL entity type(s) (`usedEntityType`, `generatedEntityType`), as decision 
 the activity types. That activity type is a sub-class of `geoproc:GeoprocessingActivityType`, and the
 Activity Type Register requires every registered sub-class of it, at any depth, to declare a spatial
 entity type: `geoproc:GeoprocessingActivityTypesShape`, loaded through `dependsOn`, checks it. It
-reaches the process types through `activity-type-parents.ttl`, a data resource of this block
+reaches the process types through `activity-type-parents.ttl`, a SHACL closure of this block (used to validate, not published as data)
 generated from bblocks-generic-profiles, which states each activity type's parent class and entity
 types (and does not type them, so that the shapes of activity types do not run on another
 register's items). `pp:ProcessTypeShape` checks that the parent is acttype:ActivityType or one of
