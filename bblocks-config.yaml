@@ -11,7 +11,9 @@ abstract: |
   W3 Water Bodies detection, W2b a step-decomposed reimplementation of KindGrove), each linked to
   its CWL source, the generic provenance profile, the EOAP CWL custom types and the openEO Building
   Blocks; and the 31 live processes of the Geonovum testbed (ZOO-Project: SQL/MM, GDAL/OTB, SAGA
-  GIS), each implementing an Implementation Profile of bblocks-generic-profiles.
+  GIS), each implementing an Implementation Profile of bblocks-generic-profiles. This fork also defines the
+  activity types of these processes, in the namespace of the OSPD geolabs register: a downstream register of
+  the OSPD activity types.
 
 description: |
   This register is produced by GeoLabs under OSPD 2026 (D100 Workflow Profiler, D120 OGC API

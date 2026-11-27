@@ -1,5 +1,13 @@
 # bblocks-process-profiles
 
+> **This is a fork, acting as a downstream register of the OSPD activity types.** The activity types of
+> the processes are defined here as `https://w3id.org/ogc/ospd/geolabs/activity-type/<group>-<slug>`
+> (block `ospd.process-profiles.geolabs-activity-types`, with a catalog and a concept scheme for the OSPD
+> Prez), each related to its parent in [`ospd-activity-types`](https://github.com/ogcincubator/ospd-activity-types)
+> with `skos:broadMatch`. The generic activity types of `bblocks-generic-profiles` are not defined here:
+> references point to the OSPD types. See [`alignment/README.md`](alignment/README.md). The namespace is used
+> as if GeoLabs controlled it. Upstream: [`GeoLabs/bblocks-process-profiles`](https://github.com/GeoLabs/bblocks-process-profiles).
+
 OGC Building Blocks register holding **process profiles** for two populations of deployed processes:
 the 27 deployable CWL processes of the OSPD 2026 reference workflows, and the 31 live processes of the
 Geonovum testbed (see [Two populations](#two-populations)). Identifier prefix: `ospd.process-profiles.`

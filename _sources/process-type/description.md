@@ -6,21 +6,21 @@ recorded when that process executes.
 
 Each process-type entry is both:
 
-- a `rim:RegisterItem` of the Activity Type Register's item class, held in the OSPD process-profiles
-  register;
+- a `rim:RegisterItem` of the activity type item class (defined by the activity type profiles of the OSPD
+  activity-type register, formerly the Activity Type Register), held in the OSPD process-profiles register;
 - an `acttype:ActivityType` and an `owl:Class` specialising `acttype:ActivityType`, so that its own
   IRI can be the RDF type of a provenance activity.
 
 The schema profiles `ogc.register.ospd.profiles.schemas.activity-types-schema` from the
-[Activity Type Register](https://ogcincubator.github.io/activity-type-register/) and, through it, the
+[OSPD activity-type register](https://ogcincubator.github.io/ospd-activity-types/) (which replaces the archived Activity Type Register) and, through it, the
 [Registered Item Model](https://ogcincubator.github.io/registered-item-model/). Each entry has the RIM
 required core (object identifier, item class, validity and publication status) and records its
 addition as a `rim:RegisterAction` proposed by GeoLabs. There is no single-list `status`. A candidate
 awaits a register decision, so it is `invalid` (not yet in force) and `published` (visible).
 
-The item class is defined by the Activity Type Register and reused here: RIM permits reuse of a
+The item class is defined by the activity type profiles of the OSPD activity-type register and reused here: RIM permits reuse of a
 register item class. The entries remain governed by this register and set `rim:inRegister` to its own
-register IRI. `acttype:ActivityTypeShape`, inherited from the Activity Type Register, checks the item
+register IRI. `acttype:ActivityTypeShape`, inherited from those profiles, checks the item
 class. `scripts/generate.py` holds its IRI in one constant, `ATR_ITEM_CLASS`, because upstream prepares
 a rename.
 
@@ -56,7 +56,7 @@ Profile specialises the activity type of its operation in bblocks-generic-profil
 `activityType` of that profile): `subClassOf` is that activity type, and the entry declares the same
 GeoSPARQL entity type(s) (`usedEntityType`, `generatedEntityType`), as decision B of phase 3 does for
 the activity types. That activity type is a sub-class of `geoproc:GeoprocessingActivityType`, and the
-Activity Type Register requires every registered sub-class of it, at any depth, to declare a spatial
+geoprocessing activity type profile (formerly of the Activity Type Register) requires every registered sub-class of it, at any depth, to declare a spatial
 entity type: `geoproc:GeoprocessingActivityTypesShape`, loaded through `dependsOn`, checks it. It
 reaches the process types through `activity-type-parents.ttl`, a SHACL closure of this block (used to validate, not published as data)
 generated from bblocks-generic-profiles, which states each activity type's parent class and entity
