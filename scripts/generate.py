@@ -31,7 +31,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
 BASE = "https://w3id.org/geolabs/ospd/process-profiles/"
-PTYPE_SCHEME = BASE + "process-type"
+# Fork of GeoLabs' register acting as a downstream (implementer) register of the OSPD activity
+# types: the process types are minted in the geolabs namespace, as `<group>-<key>`, in one concept
+# scheme, and their parents are the OSPD activity types (alignment/alignment.csv).
+GEOLABS_NS = "https://w3id.org/ogc/ospd/geolabs/"
+PTYPE_NS = GEOLABS_NS + "activity-type/"
+PTYPE_SCHEME = PTYPE_NS + "scheme"
 PROCESS_TYPE_REGISTER = BASE + "register"
 # GeoLabs SARL: one agent IRI for the four OSPD registers, defined in the data-types register
 # (decision of 2026-11-19).
@@ -683,7 +688,24 @@ def bb_id(proc):
 
 
 def ptype_iri(proc):
-    return f"{PTYPE_SCHEME}/{proc['workflow']}/{proc['key']}"
+    return f"{PTYPE_NS}{proc['workflow']}-{proc['key']}"
+
+
+def _load_ospd_activity_types():
+    """Activity type of bblocks-generic-profiles -> the OSPD activity type it is remapped to
+    (alignment/alignment.csv): the generic types are not defined in this register."""
+    import csv
+    with open(ROOT / "alignment" / "alignment.csv", newline="") as fh:
+        return {GENERIC_PROFILES_BASE + "activity-type/" + r["geolabs_slug"]: r["ospd_iri"]
+                for r in csv.DictReader(fh)}
+
+
+OSPD_ACTIVITY_TYPES = _load_ospd_activity_types()
+
+
+def ospd_at(iri):
+    """The OSPD IRI of a generic activity type; any other IRI (e.g. geoproc:GeoprocessingActivityType) as is."""
+    return OSPD_ACTIVITY_TYPES.get(iri, iri)
 
 
 def pd_url(pd):
@@ -1011,7 +1033,7 @@ def build_entry(proc, pd, definition, deployment, plan, assumed, by_key, parent=
         **register_item_fields(entry_id, proc, parent),
         "prefLabel": (proc.get("label") or pd.get("title") or pd["id"]).strip(),
         "definition": " ".join(definition.split()),
-        "subClassOf": parent["id"] if parent else ACTIVITY_TYPE_CLASS,
+        "subClassOf": ospd_at(parent["id"]) if parent else ACTIVITY_TYPE_CLASS,
     }
     if parent:
         e.update({k: parent[k] for k in ("usedEntityType", "generatedEntityType") if parent.get(k)})
@@ -2210,7 +2232,7 @@ def sync_process_type_schema(pt, gp_root):
     # The published activity types only: a withdrawn one (raster-band-math-multiband, 2026-11-19) is
     # no parent any more.
     props["subClassOf"]["enum"] = [ACTIVITY_TYPE_CLASS] + sorted(
-        iri for iri, at in all_activity_types(gp_root).items() if at.get("publicationStatus") == "published")
+        {ospd_at(iri) for iri, at in all_activity_types(gp_root).items() if at.get("publicationStatus") == "published"})
     dump_yaml(path, schema)
 
 
@@ -2237,7 +2259,7 @@ def write_process_type_fixtures(pt):
         "arbitrary-parent-fail.json": lambda d: d.update(subClassOf="https://example.org/not-an-activity-type"),
         # 2026-11-19: an activity type withdrawn from bblocks-generic-profiles is no parent any more
         "retired-parent-fail.json": lambda d: d.update(
-            subClassOf=GENERIC_PROFILES_BASE + "activity-type/raster-band-math-multiband"),
+            subClassOf=ospd_at(GENERIC_PROFILES_BASE + "activity-type/raster-band-math-multiband")),
         "specialised-without-entity-type-fail.json": lambda d: [d.pop(k) for k in ("usedEntityType", "generatedEntityType")],
         # C1 and C11 (2026-11-10): a reference to the data, and a decomposition of a literal role
         "by-reference-control.json": lambda d: d.update(byReference=[
@@ -2293,8 +2315,13 @@ def write_parent_closure(pt, gp_root):
              "# Only what the shapes of this register need: each activity type's parent class and entity types.",
              "@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .",
              f"@prefix acttype: <{ACTTYPE_NS}> .", ""]
+    seen_parents = set()
     for iri, at in all_activity_types(gp_root).items():
-        triples = [f"rdfs:subClassOf <{at['subClassOf']}>"]
+        iri = ospd_at(iri)
+        if iri in seen_parents:
+            continue
+        seen_parents.add(iri)
+        triples = [f"rdfs:subClassOf <{ospd_at(at['subClassOf'])}>"]
         for k in ("usedEntityType", "generatedEntityType"):
             for v in _lst(at.get(k) or []):
                 triples.append(f"acttype:{k} <{v}>")

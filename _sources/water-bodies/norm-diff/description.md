@@ -62,4 +62,4 @@ Deployed inputs/outputs and the Implementation Profile's (`bindings` in `scripts
 
 ## Process type (Activity 4)
 
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.

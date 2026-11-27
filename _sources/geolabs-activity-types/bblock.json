@@ -1,0 +1,24 @@
+{
+  "name": "GeoLabs activity types",
+  "abstract": "The GeoLabs catalog and concept scheme of OSPD activity types, with one type per deployed process of the GeoLabs process profiles. A downstream (implementer) register of the OSPD activity types: each type specialises an OSPD activity type, related to it with skos:broadMatch.",
+  "highlighted": true,
+  "status": "under-development",
+  "dateTimeAddition": "2026-11-27T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "tags": [
+    "ospd",
+    "activity-type",
+    "geolabs"
+  ],
+  "group": "GeoLabs Activity Types",
+  "isProfileOf": "bblocks://ogc.register.ospd.core",
+  "resources": [
+    {
+      "role": "data",
+      "ref": "data.ttl",
+      "format": "text/turtle",
+      "title": "GeoLabs activity types: catalog, concept scheme and process types"
+    }
+  ]
+}

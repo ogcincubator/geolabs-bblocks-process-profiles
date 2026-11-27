@@ -1,0 +1,1025 @@
+@prefix acttype: <https://w3id.org/ogc/rim/activity-type/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix geolabs: <https://w3id.org/ogc/ospd/geolabs/activity-type/> .
+@prefix ospd: <https://w3id.org/ogc/ospd/activity-type/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rim: <https://w3id.org/ogc/rim/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ogc/ospd/geolabs/catalog> a dcat:Catalog ;
+    dcterms:description "The activity types of the GeoLabs process profiles: one type per deployed process, each specialising an OSPD activity type. A downstream (implementer) register of the OSPD activity types; the namespace is used here as if GeoLabs controlled it."@en ;
+    dcterms:hasPart geolabs:scheme ;
+    dcterms:isPartOf <https://w3id.org/ogc/ospd/catalog> ;
+    dcterms:title "GeoLabs activity types"@en .
+
+geolabs:algae-bloom-calculate-band a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/calculate-band>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/calculate-band> ;
+    rdfs:subClassOf ospd:raster-band-math ;
+    skos:broadMatch ospd:raster-band-math ;
+    skos:definition "Performs a calculation over JPEG bands and returns the resulting GeoTiff."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Performs a calculation with bands."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-calculate-band"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-download-band-sentinel2-product-safe a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/download-band-sentinel2-product-safe>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/download-band-sentinel2-product-safe> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:band-retrieval ;
+    skos:definition "Downloads the Copernicus product from S3 using the Sentinel-2 SAFE manifest."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Downloads Copernicus products."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-download-band-sentinel2-product-safe"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-download-band-sentinel2-stac-item a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/download-band-sentinel2-stac-item>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/download-band-sentinel2-stac-item> ;
+    rdfs:subClassOf ospd:band-retrieval ;
+    skos:broadMatch ospd:band-retrieval ;
+    skos:definition "Downloads the GeoTiff band from the Sentinel-2 product STAC Item using the requested band selection criteria. It is assumed that the referenced STAC Item contains the desired GeoTiff Asset with the 'common band name' associated to the band (see https://github.com/stac-extensions/eo#common-band-names)."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Downloads Sentinel-2 GeoTiff from STAC Item."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-download-band-sentinel2-stac-item"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-plot-image a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/plot-image>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/plot-image> ;
+    rdfs:subClassOf ospd:raster-rendering ;
+    skos:broadMatch ospd:raster-rendering ;
+    skos:definition "Applies the specified color mapping with scaled bins to a geospatial image."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Plots an image with colors."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-plot-image"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-reproject-image a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/reproject-image>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/reproject-image> ;
+    rdfs:subClassOf ospd:raster-resampling ;
+    skos:broadMatch ospd:raster-resampling ;
+    skos:definition "Performs a reprojection over image bands and returns the resulting GeoTiff."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Performs image reprojection."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-reproject-image"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-select-products-sentinel2 a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
+    rdfs:subClassOf ospd:product-selection ;
+    skos:broadMatch ospd:product-selection ;
+    skos:definition "Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations. Returned matches will be either S3 or direct HTTPS references depending on the catalog."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Searches the specified catalog for Sentinel-2 products matching filtering criteria."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-workflow-copernicus a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:workflow ;
+    skos:definition "Finds Sentinel-2 products on Copernicus using filtering parameters and performs band calculation on retrieved Sentinel-2 products to evaluate algae bloom for water quality assessment."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Algae bloom for water quality assessment on Sentinel-2 imagery offered by Copernicus platform."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-workflow-copernicus-process a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA008 ;
+    skos:definition "Performs band calculation on Sentinel-2 product bands to evaluate algae bloom for water quality assessment."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Processing on Sentinel-2 bands to evaluate algae bloom."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-workflow-earth-search a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-earth-search>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-earth-search> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:workflow ;
+    skos:definition "Searches for Sentinel-2 L2A products on Earth-Search using filtering parameters and performs band calculation on matched Sentinel-2 products to evaluate algae bloom for water quality assessment. For each match, reference bands are downloaded, processed, and returned as output with raw data, color map and plot visualization. Each output file will be named with the ID of the original product to distinguish them in case of multiple matches."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Algae bloom for water quality assessment on Sentinel-2 L2A imagery offered by Earth-Search platform."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-earth-search"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:algae-bloom-workflow-earth-search-process a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-earth-search-process>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-earth-search-process> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA008 ;
+    skos:definition "Performs band calculation on Sentinel-2 L2A product bands to evaluate algae bloom for water quality assessment from a specific STAC Item reference from Earth-Search platform. Reference bands are downloaded, processed, and returned as output with raw data, color map and plot visualization."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Processing on Sentinel-2 L2A bands to evaluate algae bloom."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-earth-search-process"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-mangrove a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove/mangrove>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/mangrove> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA032 ;
+    skos:definition "Detects mangroves from Sentinel-2 L2A vegetation indices within a bounding box and estimates above-ground biomass and carbon stock (ipython2cwl binary of the KindGrove notebook)."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Mangrove biomass and carbon estimation"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-mangrove"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-mangrove-workflow a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove/mangrove-workflow>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/mangrove-workflow> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:workflow ;
+    skos:definition "Workflow for Mangrove Biomass Analysis This workflow orchestrates the mangrove biomass estimation process using Sentinel-2 imagery. It wraps the mangrove_workflow.cwl tool to provide a reusable workflow for analyzing different study areas."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Mangrove Biomass Workflow"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-mangrove-workflow"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-parse-aoi a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove/parse-aoi>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/parse-aoi> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:geometry-extent ;
+    skos:definition "Unpacks an OGC bounding box (EOAP BBox custom type) into west, south, east and north coordinates."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Parse area of interest"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-parse-aoi"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-calculate-indices a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/calculate-indices>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/calculate-indices> ;
+    rdfs:subClassOf ospd:radiometric-index ;
+    skos:broadMatch ospd:radiometric-index ;
+    skos:definition "Computes NDVI, NDWI and SAVI from Sentinel-2 red, green and NIR bands."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute NDVI, NDWI and SAVI"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-calculate-indices"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-download-band a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/download-band>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/download-band> ;
+    rdfs:subClassOf ospd:band-retrieval ;
+    skos:broadMatch ospd:band-retrieval ;
+    skos:definition "Downloads one Sentinel-2 band over a bounding box from a STAC Item."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Download one Sentinel-2 band over a bounding box"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-download-band"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-estimate-biomass a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/estimate-biomass>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/estimate-biomass> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA032 ;
+    skos:definition "Detects mangrove pixels and estimates above-ground biomass and carbon stock from NDVI, NDWI and SAVI."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Mangrove detection, allometric biomass and IPCC carbon stock"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-estimate-biomass"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-export-stac a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/export-stac>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/export-stac> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:catalog-export ;
+    skos:definition "Plots the biomass map and exports the mangrove analysis results as a STAC Catalog."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Plot the biomass map and export a STAC catalog"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-export-stac"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-mangrove-workflow-steps a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/mangrove-workflow-steps>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/mangrove-workflow-steps> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:workflow ;
+    skos:definition "Mangrove above-ground biomass and carbon stock estimation from Sentinel-2 L2A, split into one CommandLineTool per processing step, aligned on the steps of the OSPD W1 Algae Bloom workflow: parse_aoi -> select_scene -> download_band (x3) -> reproject_band (x3) -> calculate_indices -> estimate_biomass -> export_stac."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Mangrove Biomass Workflow (step notebooks)"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-mangrove-workflow-steps"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-parse-aoi-steps a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/parse-aoi-steps>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/parse-aoi-steps> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:geometry-extent ;
+    skos:definition "Splits an OGC bounding box into its west, south, east and north coordinates."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Parse area of interest"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-parse-aoi-steps"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-reproject-band a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/reproject-band>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/reproject-band> ;
+    rdfs:subClassOf ospd:raster-reprojection ;
+    skos:broadMatch ospd:raster-reprojection ;
+    skos:definition "Reprojects a raster onto a regular grid covering a bounding box."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Reproject a raster onto a regular grid"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-reproject-band"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:kindgrove-steps-select-scene a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/kindgrove-steps/select-scene>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/select-scene> ;
+    rdfs:subClassOf ospd:product-selection ;
+    skos:broadMatch ospd:product-selection ;
+    skos:definition "Selects the least cloudy Sentinel-2 L2A scene over a bounding box within a time window."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Select the least cloudy Sentinel-2 L2A scene"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-select-scene"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:pointcloud-point-cloud-thinning a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-thinning>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-thinning> ;
+    rdfs:subClassOf ospd:point-cloud-thinning ;
+    skos:broadMatch ospd:point-cloud-thinning ;
+    skos:definition "This simple thinning tool reduces the number of points in a point cloud by sequential point removal. It is therefore most suited for points stored in chronological order."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Point Cloud Thinning (Simple)"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-thinning"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:pointcloud-point-cloud-to-grid a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-grid>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-grid> ;
+    rdfs:subClassOf ospd:point-cloud-to-grid ;
+    skos:broadMatch ospd:point-cloud-to-grid ;
+    skos:definition "Point Cloud to Grid"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Point Cloud to Grid"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-grid"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:pointcloud-point-cloud-to-shapes a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
+    rdfs:subClassOf ospd:point-cloud-to-shapes ;
+    skos:broadMatch ospd:point-cloud-to-shapes ;
+    skos:definition "Point Cloud to Shapes"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Point Cloud to Shapes"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:FeatureCollection ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-band-math a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
+    rdfs:subClassOf ospd:raster-band-math ;
+    skos:broadMatch ospd:raster-band-math ;
+    skos:definition "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators: * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division * ``^`` raise x to the power of y * ``"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Outputs a monoband image which is the result of a mathematical operation on several multi-band images."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-band-math-multiband a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math-multiband>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math-multiband> ;
+    rdfs:subClassOf ospd:raster-band-math ;
+    skos:broadMatch ospd:raster-band-math ;
+    skos:definition "This application performs a mathematical operation on several multi-band images and outputs the result into an image (multi- or mono-band, as opposed to the BandMath OTB-application). The mathematical formula is done by the muParserX library.The list of features and the syntax of muParserX is available at [1].As opposed to muParser (and thus the BandMath OTB-application [2]), muParserX supports vector expressions which allows outputting multi-band images.Hereafter is a brief reference of the muParserX syntaxFundamentals------------The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (please, note the indexing of inputs from 1 to N). Examples for the first input image: * ``im1`` a pixel from 1st input, made of n components (n bands) * ``im1b2`` the 2nd component of a pixel from 1st input (band index is 1-based) * ``im1b2N3x4`` a 3x4 pixels Neighbourhood of a pixel the 2nd component of a pixel from the 1st input * ``im1PhyX`` horizontal (X-axis) spacing of the 1st input. * ``im1PhyY`` vertical (Y-axis) spacing of the 1st input input. * ``im1b2Mean`` mean of the 2nd component of the 1st input (global statistics) * ``im1b2Mini`` minimum of the 2nd component of the 1st input (global statistics) * ``im1b2Maxi`` maximum of the 2nd component of the 1st input (global statistics) * ``im1b2Sum`` sum of the 2nd component of the 1st input (global statistics) * ``im1b2Var`` variance of the 2nd component of the 1st input (global statistics) * ``idxX`` and ``idxY`` are the indices of the current pixel (generic variables)* binary operators: * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division * ``^`` raise x to the power of y * ``"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "This application performs mathematical operations on several multiband images."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math-multiband"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-extent a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/extent>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/extent> ;
+    rdfs:subClassOf ospd:raster-extent ;
+    skos:broadMatch ospd:raster-extent ;
+    skos:definition "Build a vector data containing the image envelope polygon. Useful for some projection, you can set the polygon with more points with the sr parameter. This filter supports user-specified output projection. If no projection is defined, the standard WGS84 projection will be used."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Extracts an image envelope."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-extent"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-extract-roi a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/extract-roi>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/extract-roi> ;
+    rdfs:subClassOf ospd:raster-crop ;
+    skos:broadMatch ospd:raster-crop ;
+    skos:definition "This application extracts a Region Of Interest with user parameters. There are four mode of extraction. The standard mode allows the user to enter one point (upper left corner of the region to extract) and a size. The extent mode needs two points (upper left corner and lower right) and the radius mode need the center of the region and the radius: it will extract the rectangle containing the circle defined and limited by the image dimension. The fit mode needs a reference image or vector and the dimension of the extracted region will be the same as the extent of the reference. Different units are available such as pixel, image physical space or longitude and latitude."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Extract a ROI defined by the user."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-extract-roi"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-format-conversion a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/format-conversion>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/format-conversion> ;
+    rdfs:subClassOf ospd:raster-format-conversion ;
+    skos:broadMatch ospd:raster-format-conversion ;
+    skos:definition "http://www.gdal.org/gdal_translate.html"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Convert raster data from one format to another."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-format-conversion"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-radiometric-index a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/radiometric-index>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/radiometric-index> ;
+    rdfs:subClassOf ospd:radiometric-index ;
+    skos:broadMatch ospd:radiometric-index ;
+    skos:definition "This application computes radiometric indices using the relevant channels of the input image. The output is a multi band image into which each channel is one of the selected indices."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute radiometric indices."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-radiometric-index"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:raster-reprojection a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/reprojection>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/reprojection> ;
+    rdfs:subClassOf ospd:raster-reprojection ;
+    skos:broadMatch ospd:raster-reprojection ;
+    skos:definition "The gdalwarp utility is an image mosaicing, reprojection and warping utility. The program can reproject to any supported projection, and can also apply GCPs stored with the image if the image is \"raw\" with control information."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "GDAL Warp Tool"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-reprojection"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-area a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/area>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/area> ;
+    rdfs:subClassOf ospd:area ;
+    skos:broadMatch ospd:area ;
+    skos:definition "Computes the area of a geometry"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute geometry area."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-area"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-buffer a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/buffer>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/buffer> ;
+    rdfs:subClassOf ospd:buffer ;
+    skos:broadMatch ospd:buffer ;
+    skos:definition "This service shall return a feature collection representing the buffer of geometry InputPolygon at distance BufferDistance. The buffer of a geometry at distance d is the Polygon or MultiPolygon which contains all points within a distance d of the geometry."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Create a buffer around a polygon."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-buffer"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-centroid a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/centroid>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/centroid> ;
+    rdfs:subClassOf ospd:centroid ;
+    skos:broadMatch ospd:centroid ;
+    skos:definition "This service shall return the point that is the geometric centre of gravity of the geometry InputPolygon."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Computes the centroid of a polygon."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-centroid"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-contains a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/contains>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/contains> ;
+    rdfs:subClassOf ospd:contains ;
+    skos:broadMatch ospd:contains ;
+    skos:definition "This service shall return a true value if and only if the geometry g2 lies in the closure (boundary union interior) of geometry g1 - the inverse of Within(g1: Geometry, g2: Geometry)."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Contains"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-contains"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-convex-hull a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/convex-hull>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/convex-hull> ;
+    rdfs:subClassOf ospd:convex-hull ;
+    skos:broadMatch ospd:convex-hull ;
+    skos:definition "This service shall return a feature collection that represents the convex hull of geometry InputPolygon. The convex hull is the smallest convex polygon that contains all points of the geometry. The convex Hull for a geometry of encoding data type Point is the point itself"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute convex hull."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-convex-hull"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-crosses a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/crosses>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/crosses> ;
+    rdfs:subClassOf ospd:crosses ;
+    skos:broadMatch ospd:crosses ;
+    skos:definition "This service shall return a true value if and only if the geometries g1 and g2 share some but neither is containe in the other, and the dimension of the intersection is less than that of both of the geometries."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Crosses test"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-crosses"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-difference a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/difference>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/difference> ;
+    rdfs:subClassOf ospd:difference ;
+    skos:broadMatch ospd:difference ;
+    skos:definition "This function shall return a bag of geometry values representing the closure of the set difference between the two geometries InputEntity1 and InputEntity2. The difference is the set of all points which lie on InputEntity1 but not on InputEntity2."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute difference."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-difference"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-disjoint a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/disjoint>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/disjoint> ;
+    rdfs:subClassOf ospd:disjoint ;
+    skos:broadMatch ospd:disjoint ;
+    skos:definition "This servuce shall return a true value if and only if the geometries g1 and g2 have no point in common."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Disjoint"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-disjoint"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-equals a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/equals>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/equals> ;
+    rdfs:subClassOf ospd:equals ;
+    skos:broadMatch ospd:equals ;
+    skos:definition "This service shall return a true value if and only if the geometries g1 and g2 are equal"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Equals"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-equals"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-intersection a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/intersection>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/intersection> ;
+    rdfs:subClassOf ospd:intersection ;
+    skos:broadMatch ospd:intersection ;
+    skos:definition "This function SHALL return a bag of geometry values representing the Point set intersection of geometry InputEntity1 and geometry InputEntity2."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute intersection."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-intersection"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-intersects a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/intersects>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/intersects> ;
+    rdfs:subClassOf ospd:intersects ;
+    skos:broadMatch ospd:intersects ;
+    skos:definition "This service shall return a true value if and only if the geometries g1 and g2 have at least one boundary point in common, but no interior points."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Intersects test"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-intersects"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-is-simple a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/is-simple>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/is-simple> ;
+    rdfs:subClassOf ospd:is-simple ;
+    skos:broadMatch ospd:is-simple ;
+    skos:definition "This service shall return a true value if and only if geometry g has no anomalous geometric points, such as self intersection or self tangency. Simple curves intersect themselves only at their endpoints (only if they are also closed, see next function)."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "IsSimple test"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-is-simple"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-symdifference a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/symdifference>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/symdifference> ;
+    rdfs:subClassOf ospd:symdifference ;
+    skos:broadMatch ospd:symdifference ;
+    skos:definition "This service shall return a feature collection representing the closure of the symmetric difference of two Geometries. The symmetric difference is the set of points which lie on either InputEntity1 or InputEntity2 but not in both."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute symmetric difference."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-symdifference"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-touches a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/touches>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/touches> ;
+    rdfs:subClassOf ospd:touches ;
+    skos:broadMatch ospd:touches ;
+    skos:definition "Generates a new geometry which is the region of intersection of the two geometries operated on."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute intersection."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-touches"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-union a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/union>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/union> ;
+    rdfs:subClassOf ospd:union ;
+    skos:broadMatch ospd:union ;
+    skos:definition "This service shall return a bag of geometry values representing a Point set union of geometry InputEntity1 with geometry InputEntity2."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Compute union."@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-union"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:sqlmm-within a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/sqlmm/within>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/within> ;
+    rdfs:subClassOf ospd:within ;
+    skos:broadMatch ospd:within ;
+    skos:definition "This service shall return a true value if and only if the geometry InputEntity1 is spatially within geometry InputEntity2; that is if every point on InputEntity1 is also on InputEntity2."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Within test"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-within"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:terrain-hillshading a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/terrain/hillshading>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/terrain/hillshading> ;
+    rdfs:subClassOf ospd:analytical-hillshading ;
+    skos:broadMatch ospd:analytical-hillshading ;
+    skos:definition "This tool performs an analytical hillshade computation for an elevation grid. The 'Standard' method simply calculates the angle at which light coming from the position of the light source would hit the surface. This method can produce angles greater than 90 degree. With the second method all values are kept within the range of 0-90 degree. It can be enhanced with shadowing effects, where shadowed cells will be marked with a value of exactly 90 degree. 'Shadows Only' creates a mask for the shadowed areas and sets all other cells to no-data. 'Combined Shading' takes the values of the standard method and multiplies these with the normalized slope. 'Ambient Occlusion' is based on the concepts of Tarini et al. (2006), but only the northern half-space is considered here."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Analytical Hillshading"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/terrain-hillshading"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:terrain-slope a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/terrain/slope>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/terrain/slope> ;
+    rdfs:subClassOf ospd:slope ;
+    skos:broadMatch ospd:slope ;
+    skos:definition "Calculates the local morphometric terrain parameters slope, aspect and if supported by the chosen method also the curvature. Besides tangential curvature also its horizontal and vertical components (i.e. plan and profile curvature) can be calculated."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Slope, Aspect, Curvature"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/terrain-slope"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:terrain-terrain-ruggedness-index a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/terrain/terrain-ruggedness-index>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/terrain/terrain-ruggedness-index> ;
+    rdfs:subClassOf ospd:terrain-ruggedness-index ;
+    skos:broadMatch ospd:terrain-ruggedness-index ;
+    skos:definition "References:&lt;br/&gt;Riley, S.J., De Gloria, S.D., Elliot, R. (1999): A Terrain Ruggedness that Quantifies Topographic Heterogeneity. Intermountain Journal of Science, Vol.5, No.1-4, pp.23-27. &lt;a href=\"http://www.fw.msu.edu/~rileysh2/Terrain%20Ruggedness%20Index.pdf\"&gt;online&lt;/a&gt;.&lt;br/&gt;"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Terrain Ruggedness Index (TRI)"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/terrain-terrain-ruggedness-index"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:terrain-topographic-position-index a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/terrain/topographic-position-index>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/terrain/topographic-position-index> ;
+    rdfs:subClassOf ospd:topographic-position-index ;
+    skos:broadMatch ospd:topographic-position-index ;
+    skos:definition "Topographic Position Index (TPI) calculation as proposed by Guisan et al. (1999). This is literally the same as the difference to the mean calculation (residual analysis) proposed by Wilson & Gallant (2000). The bandwidth parameter for distance weighting is given as percentage of the (outer) radius."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Topographic Position Index (TPI)"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/terrain-topographic-position-index"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:vector-geometry-extent a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/vector/geometry-extent>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/vector/geometry-extent> ;
+    rdfs:subClassOf ospd:geometry-extent ;
+    skos:broadMatch ospd:geometry-extent ;
+    skos:definition "Get Shapes Extents"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Get Shapes Extents"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Geometry ;
+    acttype:usedEntityType geo:Geometry ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/vector-geometry-extent"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-crop a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/crop>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/crop> ;
+    rdfs:subClassOf ospd:band-retrieval ;
+    skos:broadMatch ospd:band-retrieval ;
+    skos:definition "Cloud-native windowed read of one Sentinel-2 COG band asset of a STAC item, cropped to the area of interest, whose CRS is given by `epsg`; the output keeps the CRS of the asset."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Crop a Sentinel-2 COG band to an area of interest"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-crop"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-detect-water-body a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA032 ;
+    skos:definition "Water body detection based on NDWI and otsu threshold"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Water body detection based on NDWI and otsu threshold"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-norm-diff a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/norm-diff>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff> ;
+    rdfs:subClassOf ospd:radiometric-index ;
+    skos:broadMatch ospd:radiometric-index ;
+    skos:definition "Computes the normalized difference index ((A-B)/(A+B)) of two co-registered rasters."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Normalized difference between two rasters"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-otsu a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/otsu>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/otsu> ;
+    rdfs:subClassOf ospd:otsu-thresholding ;
+    skos:broadMatch ospd:otsu-thresholding ;
+    skos:definition "Thresholds a single-band raster into a binary mask using Otsu's method."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Otsu binary threshold"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    acttype:generatedEntityType geo:Feature ;
+    acttype:usedEntityType geo:Feature ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-otsu"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-stac a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/stac>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/stac> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:catalog-export ;
+    skos:definition "Writes a STAC Catalog with one Item per input identifier, each carrying the corresponding water-body raster as an asset."@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Assemble a STAC catalog of detected water bodies"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-stac"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:water-bodies-water-bodies a skos:Concept,
+        acttype:ActivityType ;
+    dcterms:replaces <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/water-bodies>,
+        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/water-bodies> ;
+    rdfs:subClassOf acttype:ActivityType ;
+    skos:broadMatch ospd:GA032 ;
+    skos:definition "Water bodies detection based on NDWI and otsu threshold applied to Sentinel-2 COG STAC items"@en ;
+    skos:inScheme geolabs:scheme ;
+    skos:prefLabel "Water bodies detection based on NDWI and otsu threshold"@en ;
+    skos:topConceptOf geolabs:scheme ;
+    rim:itemClass acttype:activityTypeItemClass ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-water-bodies"^^xsd:anyURI ;
+    rim:publicationStatus rim:published ;
+    rim:validityStatus rim:invalid .
+
+geolabs:scheme a skos:ConceptScheme ;
+    dcterms:description "Activity types of the deployed processes of the OSPD 2026 reference workflows (W1 Algae Bloom, W2 KindGrove, W3 Water Bodies) and of the Geonovum testbed (SQL/MM, raster, terrain, point cloud, vector)."@en ;
+    dcterms:title "GeoLabs process types"@en ;
+    skos:hasTopConcept geolabs:algae-bloom-calculate-band,
+        geolabs:algae-bloom-download-band-sentinel2-product-safe,
+        geolabs:algae-bloom-download-band-sentinel2-stac-item,
+        geolabs:algae-bloom-plot-image,
+        geolabs:algae-bloom-reproject-image,
+        geolabs:algae-bloom-select-products-sentinel2,
+        geolabs:algae-bloom-workflow-copernicus,
+        geolabs:algae-bloom-workflow-copernicus-process,
+        geolabs:algae-bloom-workflow-earth-search,
+        geolabs:algae-bloom-workflow-earth-search-process,
+        geolabs:kindgrove-mangrove,
+        geolabs:kindgrove-mangrove-workflow,
+        geolabs:kindgrove-parse-aoi,
+        geolabs:kindgrove-steps-calculate-indices,
+        geolabs:kindgrove-steps-download-band,
+        geolabs:kindgrove-steps-estimate-biomass,
+        geolabs:kindgrove-steps-export-stac,
+        geolabs:kindgrove-steps-mangrove-workflow-steps,
+        geolabs:kindgrove-steps-parse-aoi-steps,
+        geolabs:kindgrove-steps-reproject-band,
+        geolabs:kindgrove-steps-select-scene,
+        geolabs:pointcloud-point-cloud-thinning,
+        geolabs:pointcloud-point-cloud-to-grid,
+        geolabs:pointcloud-point-cloud-to-shapes,
+        geolabs:raster-band-math,
+        geolabs:raster-band-math-multiband,
+        geolabs:raster-extent,
+        geolabs:raster-extract-roi,
+        geolabs:raster-format-conversion,
+        geolabs:raster-radiometric-index,
+        geolabs:raster-reprojection,
+        geolabs:sqlmm-area,
+        geolabs:sqlmm-buffer,
+        geolabs:sqlmm-centroid,
+        geolabs:sqlmm-contains,
+        geolabs:sqlmm-convex-hull,
+        geolabs:sqlmm-crosses,
+        geolabs:sqlmm-difference,
+        geolabs:sqlmm-disjoint,
+        geolabs:sqlmm-equals,
+        geolabs:sqlmm-intersection,
+        geolabs:sqlmm-intersects,
+        geolabs:sqlmm-is-simple,
+        geolabs:sqlmm-symdifference,
+        geolabs:sqlmm-touches,
+        geolabs:sqlmm-union,
+        geolabs:sqlmm-within,
+        geolabs:terrain-hillshading,
+        geolabs:terrain-slope,
+        geolabs:terrain-terrain-ruggedness-index,
+        geolabs:terrain-topographic-position-index,
+        geolabs:vector-geometry-extent,
+        geolabs:water-bodies-crop,
+        geolabs:water-bodies-detect-water-body,
+        geolabs:water-bodies-norm-diff,
+        geolabs:water-bodies-otsu,
+        geolabs:water-bodies-stac,
+        geolabs:water-bodies-water-bodies .
+

@@ -26,7 +26,7 @@
     schema-ref: '#/$defs/inheritedProcessDescription'
 - title: process-type entry
   base-uri: https://w3id.org/geolabs/ospd/process-profiles/process/sqlmm/
-  content: Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/intersection`
+  content: Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-intersection`
     (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision, linking
     to its Implementation Profile.
   snippets:

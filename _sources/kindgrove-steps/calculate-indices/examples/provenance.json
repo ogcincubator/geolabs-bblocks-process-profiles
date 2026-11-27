@@ -2,7 +2,7 @@
   {
     "id": "urn:example:run:kindgrove-steps:calculate-indices",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/calculate-indices",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-calculate-indices",
     "startedAtTime": "2026-09-24T10:59:32Z",
     "used": [
       "urn:example:entity:calculate-indices:in:band_files"

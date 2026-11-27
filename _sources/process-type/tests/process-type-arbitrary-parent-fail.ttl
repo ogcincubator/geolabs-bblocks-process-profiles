@@ -10,22 +10,22 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix phase:   <https://w3id.org/geolabs/ospd/process-profiles/phase/> .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/fixture/arbitrary-parent-fail> a pp:ProcessType , acttype:ActivityType , owl:Class ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/fixture/arbitrary-parent-fail"^^xsd:anyURI ;
+<https://w3id.org/ogc/ospd/geolabs/activity-type/fixture-arbitrary-parent-fail> a pp:ProcessType , acttype:ActivityType , owl:Class ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/fixture-arbitrary-parent-fail"^^xsd:anyURI ;
     rim:itemClass acttype:activityTypeItemClass ;
     rim:inRegister pp:register ;
     rim:validityStatus rim:invalid ;
     rim:publicationStatus rim:published ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/fixture/arbitrary-parent-fail/actions/addition> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/fixture-arbitrary-parent-fail/actions/addition> ;
     skos:prefLabel "Fixture" ;
     skos:definition "A fixture process type." ;
     rdfs:subClassOf <https://example.org/not-an-activity-type> ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     pp:phase phase:pre-processing ;
     pp:deployment [ pp:profile "ospd.process-profiles.fixture" ; pp:provenanceClass <http://purl.org/wf4ever/wfprov#ProcessRun> ] .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/fixture/arbitrary-parent-fail/actions/addition> a rim:RegisterAction ;
+<https://w3id.org/ogc/ospd/geolabs/activity-type/fixture-arbitrary-parent-fail/actions/addition> a rim:RegisterAction ;
     rim:actionType rim:additionAction ;
     rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/fixture/arbitrary-parent-fail> ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/fixture-arbitrary-parent-fail> ;
     prov:startedAtTime "2026-11-09T00:00:00Z"^^xsd:dateTime .

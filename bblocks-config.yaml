@@ -46,8 +46,8 @@ contact:
 
 version: 0.1.0
 
-baseURL: https://geolabs.github.io/bblocks-process-profiles/
-gitHubBaseURL: https://github.com/GeoLabs/bblocks-process-profiles/
+baseURL: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/
+gitHubBaseURL: https://github.com/ogcincubator/geolabs-bblocks-process-profiles/
 
 keywords:
   - OSPD
@@ -68,9 +68,11 @@ imports:
   - https://geolabs.github.io/bblocks-eoap-cct/build/register.json
   # openEO processes and types
   - https://geolabs.github.io/bblocks-openeo/build/register.json
-  # Registered Item Model and its Activity Type profile, for the OSPD process-type entries
+  # Registered Item Model, for the OSPD process-type entries
   - https://ogcincubator.github.io/registered-item-model/build/register.json
-  - https://ogcincubator.github.io/activity-type-register/build/register.json
+  # OSPD activity types and the activity type profiles (replaces the archived activity-type-register):
+  # this register is a downstream (implementer) register of it
+  - https://ogcincubator.github.io/ospd-activity-types/build/register.json
   # OGC API - Processes: Part 1 schemas, Part 2 (DRU) schemas, standard-as-BBs (Part 1 Core requirements class)
   - https://geolabs.github.io/bblocks-ogcapi-processes/build/register.json
   - https://geolabs.github.io/bblock-ogcapi-processes-part2/build/register.json
@@ -97,3 +99,15 @@ imports:
 schema-oas30-downcompile: False
 
 license: Apache-2.0
+
+# SPARQL configuration: loads the OSPD Fuseki behind the Prez on every build.
+#   Authentication is set through the sparql_username and sparql_password GitHub Actions secrets
+#   (see .github/workflows/process-bblocks.yml). Do not put secrets here - this file is committed to git.
+sparql:
+  push: https://defs-hosted.opengis.net/fuseki-ospd/data   # SPARQL Graph Store Protocol endpoint
+  query: https://defs-hosted.opengis.net/fuseki-ospd/query
+  # Graph for the register (building block metadata); distinct from the one of ospd-activity-types.
+  graph: https://w3id.org/ogc/ospd/geolabs/register
+  resources:
+    ontologies: false  # this register's ontologies are not loaded in the OSPD Fuseki
+    data: true         # RDF data resources of each block (the catalog and activity types), in urn:ogc:bblocks/<id>/data

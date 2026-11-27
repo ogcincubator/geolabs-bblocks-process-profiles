@@ -13,8 +13,8 @@ pp:ProcessTypeShape a sh:NodeShape ;
     sh:targetClass pp:ProcessType ;
     sh:property [ sh:path rim:inRegister ; sh:hasValue pp:register ;
                   sh:message "A process type must be held in the OSPD process-profiles register." ] ;
-    sh:property [ sh:path skos:inScheme ; sh:hasValue pp:process-type ;
-                  sh:message "A process type must belong to pp:process-type." ] ;
+    sh:property [ sh:path skos:inScheme ; sh:hasValue <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
+                  sh:message "A process type must belong to the concept scheme of the GeoLabs process types (https://w3id.org/ogc/ospd/geolabs/activity-type/scheme)." ] ;
     sh:property [ sh:path rdf:type ; sh:hasValue owl:Class ;
                   sh:message "A process-type IRI must also be an OWL class because provenance uses it as rdf:type." ] ;
     # Decision D5, applied 2026-11-10: a process type specialises acttype:ActivityType or, when it
@@ -25,8 +25,8 @@ pp:ProcessTypeShape a sh:NodeShape ;
     sh:property [ sh:path rdfs:subClassOf ; sh:minCount 1 ; sh:maxCount 1 ;
                   sh:or ( [ sh:in ( acttype:ActivityType ) ]
                           [ sh:nodeKind sh:IRI ;
-                            sh:pattern "^https://w3id\\.org/geolabs/ospd/generic-profiles/activity-type/[a-z0-9-]+$" ] ) ;
-                  sh:message "A process-type class specialises acttype:ActivityType or one activity type of bblocks-generic-profiles." ] ;
+                            sh:pattern "^https://w3id\\.org/ogc/ospd/activity-type/[A-Za-z0-9-]+$" ] ) ;
+                  sh:message "A process-type class specialises acttype:ActivityType or one activity type of the OSPD activity-type register." ] ;
     # The decision of 2026-11-10 (B of phase 3 at tier 4): the same entity types as the parent
     # activity type, no more and no fewer.
     sh:sparql [
@@ -35,7 +35,7 @@ pp:ProcessTypeShape a sh:NodeShape ;
         sh:select """
             SELECT $this ?path ?value WHERE {
                 $this <http://www.w3.org/2000/01/rdf-schema#subClassOf> ?parent .
-                FILTER (STRSTARTS(STR(?parent), "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/"))
+                FILTER (STRSTARTS(STR(?parent), "https://w3id.org/ogc/ospd/activity-type/"))
                 {
                     ?parent ?path ?value .
                     FILTER NOT EXISTS { $this ?path ?value }
