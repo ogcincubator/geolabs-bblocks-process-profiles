@@ -932,7 +932,8 @@ def amendments(proc, parent):
                     + ". Classified substantive: the form in which a part of the entry is stated changes."))
     for a in proc.get("amendments") or []:
         out.append((a["id"], a["date"], a["classification"], " ".join(a["description"].split())))
-    entry_id = ptype_iri(proc)
+    # the IRI the entry had at IDENTIFIER_MOVED (w3id.org/geolabs), and the one before (geolabs.github.io)
+    entry_id = f"{BASE}process-type/{proc['workflow']}/{proc['key']}"
     old = LEGACY_BASE + entry_id[len(BASE):]
     out.append((f"identifier-{IDENTIFIER_MOVED}", IDENTIFIER_MOVED, "clarifying",
                 f"The object identifier of this item moves from {old} to {entry_id}, which resolves through "
@@ -972,7 +973,7 @@ def register_item_fields(entry_id, proc=None, parent=None):
     return {
         "type": ["ProcessType", "owlClass", "ActivityType"],
         "objectIdentifier": entry_id,
-        **({"sameAs": LEGACY_BASE + entry_id[len(BASE):]} if proc else {}),
+        **({"sameAs": f"{LEGACY_BASE}process-type/{proc['workflow']}/{proc['key']}"} if proc else {}),
         "itemClass": ATR_ITEM_CLASS,
         "inRegister": PROCESS_TYPE_REGISTER,
         "validityStatus": "invalid",

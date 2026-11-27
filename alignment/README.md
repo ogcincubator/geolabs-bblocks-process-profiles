@@ -81,6 +81,7 @@ OSPD `raster-band-math-multiband` one).
   types of each parent, now keyed by OSPD IRI, for the shape that compares entity types. With
   `resources.data: true`, it is also pushed to the Fuseki, in its own graph.
 - Block ids keep the prefix `ospd.process-profiles.` of the upstream register.
+- **History of the entries.** The register actions of each process type keep GeoLabs' own text. The action `identifier-2026-11-17` therefore still describes the move from `geolabs.github.io/...` to the earlier `w3id.org/geolabs/ospd/process-profiles/process-type/...` IRI. The later move to the OSPD geolabs namespace (2026-11-27) is not recorded as an action: it is in the git history, with the old IRIs in `process-types.csv` and, in the data, `dcterms:replaces`.
 
 ## Files
 
