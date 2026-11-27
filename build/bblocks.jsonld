@@ -214,10 +214,10 @@
   ],
   "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
   "name": "Building Blocks - OSPD Process Profiles",
-  "abstract": "OGC API - Processes profiles for two populations of deployed processes: the 27 deployable CWL\nprocesses of the OSPD 2026 reference workflows (W1 Algae Bloom, W2 KindGrove mangrove biomass,\nW3 Water Bodies detection, W2b a step-decomposed reimplementation of KindGrove), each linked to\nits CWL source, the generic provenance profile, the EOAP CWL custom types and the openEO Building\nBlocks; and the 31 live processes of the Geonovum testbed (ZOO-Project: SQL/MM, GDAL/OTB, SAGA\nGIS), each implementing an Implementation Profile of bblocks-generic-profiles.\n",
+  "abstract": "OGC API - Processes profiles for two populations of deployed processes: the 27 deployable CWL\nprocesses of the OSPD 2026 reference workflows (W1 Algae Bloom, W2 KindGrove mangrove biomass,\nW3 Water Bodies detection, W2b a step-decomposed reimplementation of KindGrove), each linked to\nits CWL source, the generic provenance profile, the EOAP CWL custom types and the openEO Building\nBlocks; and the 31 live processes of the Geonovum testbed (ZOO-Project: SQL/MM, GDAL/OTB, SAGA\nGIS), each implementing an Implementation Profile of bblocks-generic-profiles. This fork also defines the\nactivity types of these processes, in the namespace of the OSPD geolabs register: a downstream register of\nthe OSPD activity types.\n",
   "description": "This register is produced by GeoLabs under OSPD 2026 (D100 Workflow Profiler, D120 OGC API\nProcesses Profiler). It holds one Building Block per deployed process, in two populations:\n\n- 27 CWL processes of the OSPD reference workflows (`CommandLineTool` or `Workflow`, identified\n  in the workflow observability investigation): `algae-bloom.*` (10), `kindgrove.*` (3),\n  `water-bodies.*` (6), `kindgrove-steps.*` (8). 12 of them implement an Implementation Profile\n  of bblocks-generic-profiles; the others are listed with the reason in docs/ATTACHMENTS.md;\n- 31 live processes of the Geonovum testbed (`host1.tb.geonovum.geolabs.fr`, ZOO-Project), each\n  the Implementation of one Implementation Profile: `sqlmm.*` (16), `raster.*` (7), `vector.*`\n  (1), `terrain.*` (4), `pointcloud.*` (3).\n\nEach process profile combines:\n\n- a reference to the source CWL (linked by URL at a pinned commit, never copied);\n- an OGC API - Processes Part 1 `processDescription` derived with the\n  `eoap.cct.cwl-to-ogcprocess` mapping (deviations are documented, not hidden);\n- a provenance view expressed as an instance of the generic provenance profile\n  (`ogc.bbr.provenance.*`);\n- a registered ActivityType entry (`ospd.process-profiles.process-type`) for each deployed\n  process, typed as the RDF class carried by its PROV activity (Activity 4);\n- proposed openEO equivalences (`ogc.openeo.*`) with an explicit level\n  (exactMatch / closeMatch / none) and rationale;\n- a representative execution example.\n\nAll mappings are proposed correspondences offered for review, not settled equivalences.\n",
   "sparqlEndpoint": "https://defs-hosted.opengis.net/fuseki-ospd/query",
-  "modified": "2026-11-27T19:02:55.299936",
+  "modified": "2026-11-27T22:46:44.779574",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "\"3da1efef3697de30d76ddba181faae01115edd63",
@@ -363,13 +363,13 @@
       "sourceFiles": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/_sources/geolabs-activity-types/",
       "validationPassed": true,
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/geolabs-activity-types/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/geolabs-activity-types/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/geolabs-activity-types/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -437,8 +437,8 @@
           "link": "https://ogcincubator.github.io/registered-item-model/"
         },
         {
-          "title": "Activity Type Register",
-          "link": "https://ogcincubator.github.io/activity-type-register/"
+          "title": "OSPD activity-type register (replaces the Activity Type Register)",
+          "link": "https://ogcincubator.github.io/ospd-activity-types/"
         },
         {
           "title": "W3C PROV-O: The PROV Ontology",
@@ -520,13 +520,8 @@
           "dct:conformsTo": "shacl:"
         }
       ],
-      "resources": [
-        {
-          "role": "data",
-          "ref": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/_sources/process-type/activity-type-parents.ttl",
-          "format": "text/turtle",
-          "title": "Parent class and entity types of each activity type of bblocks-generic-profiles (generated), for the shapes of this block"
-        }
+      "shaclClosures": [
+        "activity-type-parents.ttl"
       ],
       "license": {
         "name": "Apache-2.0",
@@ -558,13 +553,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/process-type/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/process-type/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/process-type/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/process-type/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -726,13 +721,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/terrain/hillshading/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/hillshading/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/terrain/hillshading/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/hillshading/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -895,13 +890,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/area/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/area/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/area/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/area/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1064,13 +1059,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/buffer/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/buffer/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/buffer/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/buffer/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1233,13 +1228,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/centroid/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/centroid/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/centroid/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/centroid/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1402,13 +1397,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/contains/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/contains/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/contains/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/contains/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1571,13 +1566,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/convex-hull/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/convex-hull/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/convex-hull/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/convex-hull/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1740,13 +1735,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/crosses/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/crosses/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/crosses/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/crosses/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1909,13 +1904,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/difference/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/difference/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/difference/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/difference/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2078,13 +2073,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/disjoint/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/disjoint/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/disjoint/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/disjoint/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2247,13 +2242,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/equals/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/equals/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/equals/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/equals/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2416,13 +2411,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/vector/geometry-extent/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/vector/geometry-extent/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/vector/geometry-extent/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/vector/geometry-extent/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2585,13 +2580,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/intersection/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/intersection/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/intersection/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/intersection/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2754,13 +2749,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/intersects/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/intersects/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/intersects/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/intersects/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2923,13 +2918,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/is-simple/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/is-simple/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/is-simple/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/is-simple/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3092,13 +3087,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/pointcloud/point-cloud-thinning/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-thinning/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/pointcloud/point-cloud-thinning/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-thinning/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3261,13 +3256,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/pointcloud/point-cloud-to-grid/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-to-grid/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/pointcloud/point-cloud-to-grid/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-to-grid/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3430,13 +3425,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/pointcloud/point-cloud-to-shapes/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-to-shapes/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/pointcloud/point-cloud-to-shapes/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/pointcloud/point-cloud-to-shapes/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3599,13 +3594,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/radiometric-index/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/radiometric-index/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/radiometric-index/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/radiometric-index/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3768,13 +3763,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/band-math/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/band-math/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/band-math/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/band-math/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -3937,13 +3932,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/band-math-multiband/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/band-math-multiband/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/band-math-multiband/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/band-math-multiband/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4106,13 +4101,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/extract-roi/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/extract-roi/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/extract-roi/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/extract-roi/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4275,13 +4270,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/extent/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/extent/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/extent/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/extent/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4444,13 +4439,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/format-conversion/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/format-conversion/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/format-conversion/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/format-conversion/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4613,13 +4608,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/raster/reprojection/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/reprojection/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/raster/reprojection/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/raster/reprojection/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4782,13 +4777,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/terrain/slope/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/slope/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/terrain/slope/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/slope/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -4951,13 +4946,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/symdifference/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/symdifference/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/symdifference/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/symdifference/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5120,13 +5115,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/terrain/terrain-ruggedness-index/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/terrain-ruggedness-index/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/terrain/terrain-ruggedness-index/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/terrain-ruggedness-index/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5289,13 +5284,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/terrain/topographic-position-index/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/topographic-position-index/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/terrain/topographic-position-index/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/terrain/topographic-position-index/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5458,13 +5453,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/touches/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/touches/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/touches/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/touches/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5627,13 +5622,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/union/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/union/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/union/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/union/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5796,13 +5791,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/sqlmm/within/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/within/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/sqlmm/within/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/sqlmm/within/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -5979,13 +5974,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/calculate-band/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/calculate-band/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/calculate-band/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/calculate-band/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -6147,13 +6142,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/download-band-sentinel2-product-safe/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/download-band-sentinel2-product-safe/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/download-band-sentinel2-product-safe/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/download-band-sentinel2-product-safe/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -6329,13 +6324,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/download-band-sentinel2-stac-item/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/download-band-sentinel2-stac-item/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/download-band-sentinel2-stac-item/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/download-band-sentinel2-stac-item/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -6510,13 +6505,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/plot-image/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/plot-image/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/plot-image/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/plot-image/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -6688,13 +6683,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/reproject-image/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/reproject-image/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/reproject-image/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/reproject-image/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -6871,13 +6866,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/select-products-sentinel2/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/select-products-sentinel2/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/select-products-sentinel2/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/select-products-sentinel2/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7038,13 +7033,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/workflow-copernicus/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-copernicus/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/workflow-copernicus/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-copernicus/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7210,13 +7205,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/workflow-copernicus-process/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-copernicus-process/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/workflow-copernicus-process/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-copernicus-process/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7377,13 +7372,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/workflow-earth-search/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-earth-search/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/workflow-earth-search/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-earth-search/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7550,13 +7545,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/algae-bloom/workflow-earth-search-process/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-earth-search-process/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/algae-bloom/workflow-earth-search-process/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/algae-bloom/workflow-earth-search-process/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7729,13 +7724,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove/mangrove/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/mangrove/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove/mangrove/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/mangrove/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -7897,13 +7892,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove/mangrove-workflow/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/mangrove-workflow/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove/mangrove-workflow/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/mangrove-workflow/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8064,13 +8059,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove/parse-aoi/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/parse-aoi/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove/parse-aoi/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove/parse-aoi/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8244,13 +8239,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/calculate-indices/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/calculate-indices/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/calculate-indices/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/calculate-indices/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8423,13 +8418,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/download-band/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/download-band/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/download-band/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/download-band/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8587,13 +8582,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/estimate-biomass/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/estimate-biomass/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/estimate-biomass/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/estimate-biomass/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8754,13 +8749,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/export-stac/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/export-stac/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/export-stac/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/export-stac/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -8933,13 +8928,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/mangrove-workflow-steps/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/mangrove-workflow-steps/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/mangrove-workflow-steps/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/mangrove-workflow-steps/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9100,13 +9095,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/parse-aoi-steps/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/parse-aoi-steps/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/parse-aoi-steps/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/parse-aoi-steps/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9279,13 +9274,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/reproject-band/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/reproject-band/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/reproject-band/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/reproject-band/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9457,13 +9452,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/kindgrove-steps/select-scene/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/select-scene/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/kindgrove-steps/select-scene/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/kindgrove-steps/select-scene/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9636,13 +9631,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/crop/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/crop/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/crop/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/crop/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9806,13 +9801,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/detect-water-body/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/detect-water-body/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/detect-water-body/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/detect-water-body/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -9985,13 +9980,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/norm-diff/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/norm-diff/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/norm-diff/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/norm-diff/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -10162,13 +10157,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/otsu/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/otsu/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/otsu/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/otsu/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -10328,13 +10323,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/stac/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/stac/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/stac/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/stac/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -10496,13 +10491,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles/blob/master/build/tests/process-profiles/water-bodies/water-bodies/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/water-bodies/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/json-full/process-profiles/water-bodies/water-bodies/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/generateddocs/markdown/process-profiles/water-bodies/water-bodies/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",

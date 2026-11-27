@@ -1,7 +1,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://w3id.org/ogc/api/schema/> .
+@prefix ns1: <http://schema.org/> .
 @prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns3: <http://schema.org/> .
+@prefix ns3: <https://w3id.org/ogc/api/schema/> .
 @prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
@@ -22,26 +22,26 @@
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentMediaType "application/octet-stream" ] ] ;
+                            ns3:contentMediaType "application/octet-stream" ] ] ;
             ns2:biomass_file [ dcterms:description "" ;
                     dcterms:title "biomass_file" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns3:contentEncoding "binary" ;
+                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:biomass_summary_file [ dcterms:description "" ;
                     dcterms:title "biomass_summary_file" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentMediaType "application/octet-stream" ] ] ;
+                            ns3:contentMediaType "application/octet-stream" ] ] ;
             ns2:carbon_summary_file [ dcterms:description "" ;
                     dcterms:title "carbon_summary_file" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentMediaType "application/octet-stream" ] ] ;
+                            ns3:contentMediaType "application/octet-stream" ] ] ;
             ns2:east [ dcterms:description "" ;
                     dcterms:title "east" ;
                     proc:maxOccurs 1 ;
@@ -52,8 +52,8 @@
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns3:contentEncoding "binary" ;
+                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:north [ dcterms:description "" ;
                     dcterms:title "north" ;
                     proc:maxOccurs 1 ;
@@ -69,48 +69,48 @@
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "application/geo+json" ] ] ;
+                            ns3:contentEncoding "binary" ;
+                            ns3:contentMediaType "application/geo+json" ] ] ;
             ns2:west [ dcterms:description "" ;
                     dcterms:title "west" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value [ a ns3:Person ;
-                    ns3:affiliation "GeoLabs" ;
-                    ns3:name "Gérald Fenoy" ] ;
-            proc:role schema:contributor ],
-        [ rdf:value [ a ns3:Person ;
-                    ns3:name "Cameron Sajedi" ] ;
+    proc:metadata [ rdf:value "0.1.0" ;
+            proc:role schema:softwareVersion ],
+        [ rdf:value "export_stac" ;
+            proc:role schema:name ],
+        [ rdf:value "Plot the biomass map and export the results as a STAC Catalog" ;
+            proc:role schema:description ],
+        [ rdf:value [ a ns1:Person ;
+                    ns1:name "Cameron Sajedi" ] ;
             proc:role schema:author ],
         [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
             proc:role schema:license ],
         [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
             proc:role schema:codeRepository ],
-        [ rdf:value "export_stac" ;
-            proc:role schema:name ],
-        [ rdf:value "Plot the biomass map and export the results as a STAC Catalog" ;
-            proc:role schema:description ],
-        [ rdf:value "0.1.0" ;
-            proc:role schema:softwareVersion ] ;
+        [ rdf:value [ a ns1:Person ;
+                    ns1:affiliation "GeoLabs" ;
+                    ns1:name "Gérald Fenoy" ] ;
+            proc:role schema:contributor ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
     proc:outputs [ ns4:stac_catalog [ dcterms:description "" ;
                     dcterms:title "stac_catalog" ;
                     proc:schema [ proc:type "object" ;
-                            ns1:format "stac-collection" ;
-                            ns1:properties [ dcterms:description [ proc:type "string" ] ;
+                            ns3:format "stac-collection" ;
+                            ns3:properties [ dcterms:description [ proc:type "string" ] ;
                                     dcterms:title [ proc:type "string" ] ;
                                     rdfs:seeAlso [ dcterms:type "array" ] ;
                                     proc:type [ proc:enum "Collection" ;
                                             proc:type "string" ] ;
-                                    ns1:assets [ proc:type "object" ] ;
-                                    ns1:extent [ proc:type "object" ] ;
-                                    ns1:license [ proc:type "string" ] ;
-                                    ns1:stac_version [ proc:type "string" ] ] ;
-                            ns1:required "description",
+                                    ns3:assets [ proc:type "object" ] ;
+                                    ns3:extent [ proc:type "object" ] ;
+                                    ns3:license [ proc:type "string" ] ;
+                                    ns3:stac_version [ proc:type "string" ] ] ;
+                            ns3:required "description",
                                 "extent",
                                 "id",
                                 "license",

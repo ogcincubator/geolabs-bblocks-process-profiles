@@ -1,9 +1,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://w3id.org/ogc/api/schema/> .
-@prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns1: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
+@prefix ns2: <https://w3id.org/geolabs/ospd/generic-profiles/> .
+@prefix ns3: <https://w3id.org/ogc/api/schema/> .
 @prefix ns4: <http://schema.org/> .
-@prefix ns5: <https://w3id.org/geolabs/ospd/generic-profiles/> .
+@prefix ns5: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -20,12 +20,12 @@
         "stac" ;
     dcterms:title "select_scene" ;
     pp:version "0.1.0" ;
-    proc:inputs [ ns2:cloud_cover_max [ dcterms:description "" ;
+    proc:inputs [ ns1:cloud_cover_max [ dcterms:description "" ;
                     dcterms:title "cloud_cover_max" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ;
-            ns2:collection [ dcterms:description "" ;
+            ns1:collection [ dcterms:description "" ;
                     dcterms:title "collection" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/collection-identifier> ;
                     proc:keywords "collection" ;
@@ -39,33 +39,33 @@
                     proc:minOccurs 0 ;
                     proc:schema [ proc:default "\"sentinel-2-l2a\""^^rdf:JSON ;
                             proc:type "string" ] ] ;
-            ns2:days_back [ dcterms:description "" ;
+            ns1:days_back [ dcterms:description "" ;
                     dcterms:title "days_back" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "integer" ] ] ;
-            ns2:east [ dcterms:description "" ;
+            ns1:east [ dcterms:description "" ;
                     dcterms:title "east" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ;
-            ns2:north [ dcterms:description "" ;
+            ns1:north [ dcterms:description "" ;
                     dcterms:title "north" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ;
-            ns2:south [ dcterms:description "" ;
+            ns1:south [ dcterms:description "" ;
                     dcterms:title "south" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ;
-            ns2:stac_api [ dcterms:description "" ;
+            ns1:stac_api [ dcterms:description "" ;
                     dcterms:title "stac_api" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:default "\"https://earth-search.aws.element84.com/v1\""^^rdf:JSON ;
                             proc:type "string" ] ] ;
-            ns2:west [ dcterms:description "" ;
+            ns1:west [ dcterms:description "" ;
                     dcterms:title "west" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
@@ -75,35 +75,35 @@
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
         [ rdf:value [ a ns4:Person ;
-                    ns4:affiliation "GeoLabs" ;
-                    ns4:name "Gérald Fenoy" ] ;
-            proc:role schema:contributor ],
-        [ rdf:value "select_scene" ;
-            proc:role schema:name ],
+                    ns4:name "Cameron Sajedi" ] ;
+            proc:role schema:author ],
         [ dcterms:title "Implementation Profile: Product selection" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/implementation> ],
-        [ rdf:value "Select the least cloudy Sentinel-2 L2A scene over a bounding box" ;
-            proc:role schema:description ],
+        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+            proc:role schema:license ],
+        [ rdf:value "select_scene" ;
+            proc:role schema:name ],
         [ dcterms:title "Process Concept: Data Discovery and Access" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/concept/data-discovery-and-access> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/concept> ],
+        [ rdf:value [ a ns4:Person ;
+                    ns4:affiliation "GeoLabs" ;
+                    ns4:name "Gérald Fenoy" ] ;
+            proc:role schema:contributor ],
+        [ rdf:value "Select the least cloudy Sentinel-2 L2A scene over a bounding box" ;
+            proc:role schema:description ],
         [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
             proc:role schema:codeRepository ],
         [ rdf:value "0.1.0" ;
-            proc:role schema:softwareVersion ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
-            proc:role schema:license ],
-        [ rdf:value [ a ns4:Person ;
-                    ns4:name "Cameron Sajedi" ] ;
-            proc:role schema:author ] ;
+            proc:role schema:softwareVersion ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
-    proc:outputs [ ns3:stac_item [ dcterms:description "" ;
+    proc:outputs [ ns5:stac_item [ dcterms:description "" ;
                     dcterms:title "stac_item" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/eo-product> ;
-                    ns5:representation <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-eo-geojson>,
+                    ns2:representation <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-eo-geojson>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-stac-item> ;
                     proc:keywords "product" ;
                     proc:metadata [ dcterms:title "Implementation Profile: Product selection -- output `products`" ;
@@ -113,6 +113,6 @@
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection/outputs/products> ;
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-output> ] ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "application/geo+json" ] ] ] .
+                            ns3:contentEncoding "binary" ;
+                            ns3:contentMediaType "application/geo+json" ] ] ] .
 
