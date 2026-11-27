@@ -1676,6 +1676,10 @@ ogcapi_processes:
   - key: touches
     workflow: sqlmm
     source: {repo: sqlmm_geonovum, file: Touches.json}
+    # The title and abstract of the deployed process are those of Intersection ("Compute intersection."):
+    # the label and the definition are those of the activity type Touches of bblocks-generic-profiles.
+    label: Touches
+    definition: "Returns TRUE if the only points in common between this geometric object and anotherGeometry lie in the union of their boundaries: at least one boundary point in common, but no interior points in common."
     phases: [scientific-computation]
     implementsProfile: https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/touches
     bindings: {inputs: {InputEntity1: geometry1, InputEntity2: geometry2}, outputs: {Result: result}}

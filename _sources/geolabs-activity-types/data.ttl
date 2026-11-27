@@ -737,9 +737,9 @@ geolabs:sqlmm-touches a skos:Concept,
         <https://w3id.org/geolabs/ospd/process-profiles/process-type/sqlmm/touches> ;
     rdfs:subClassOf ospd:touches ;
     skos:broadMatch ospd:touches ;
-    skos:definition "Generates a new geometry which is the region of intersection of the two geometries operated on."@en ;
+    skos:definition "Returns TRUE if the only points in common between this geometric object and anotherGeometry lie in the union of their boundaries: at least one boundary point in common, but no interior points in common."@en ;
     skos:inScheme geolabs:scheme ;
-    skos:prefLabel "Compute intersection."@en ;
+    skos:prefLabel "Touches"@en ;
     skos:topConceptOf geolabs:scheme ;
     acttype:usedEntityType geo:Geometry ;
     rim:itemClass acttype:activityTypeItemClass ;

@@ -62,8 +62,8 @@
       "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/sqlmm-touches"
     }
   ],
-  "prefLabel": "Compute intersection.",
-  "definition": "Generates a new geometry which is the region of intersection of the two geometries operated on.",
+  "prefLabel": "Touches",
+  "definition": "Returns TRUE if the only points in common between this geometric object and anotherGeometry lie in the union of their boundaries: at least one boundary point in common, but no interior points in common.",
   "subClassOf": "https://w3id.org/ogc/ospd/activity-type/touches",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Geometry",
   "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
