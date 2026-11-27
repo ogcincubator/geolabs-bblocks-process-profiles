@@ -111,3 +111,10 @@ sparql:
   resources:
     ontologies: false  # this register's ontologies are not loaded in the OSPD Fuseki
     data: true         # RDF data resources of each block (the catalog and activity types), in urn:ogc:bblocks/<id>/data
+
+# Viewer configuration
+viewer:
+  view-plugins:
+    # JSON-LD object viewer, to visualize the provenance traces
+    - url: https://cdn.jsdelivr.net/gh/ogcincubator/bblocks-viewer-jsonld-table-plugin@dist/index.js
+      export: JsonLdTablePlugin
