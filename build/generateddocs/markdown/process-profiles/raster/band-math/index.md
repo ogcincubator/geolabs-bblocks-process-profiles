@@ -173,7 +173,7 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
   "id": "OTB.BandMath",
   "title": "Outputs a monoband image which is the result of a mathematical operation on several multi-band images.",
   "description": "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators:  * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division  * ``^`` raise x to the power of y  * ``",
@@ -287,8 +287,8 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns2: <https://w3id.org/ogc/api/schema/> .
+@prefix ns1: <https://w3id.org/ogc/api/schema/> .
+@prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
 @prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix ns4: <http://www.iana.org/assignments/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
@@ -305,22 +305,22 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
             ns4:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
             oa:hasTarget <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/OTB.BandMath/execution> ] ;
     pp:version "1.0.0" ;
-    proc:inputs [ ns1:exp [ dcterms:description "The muParser mathematical expression to apply on input images." ;
+    proc:inputs [ ns2:exp [ dcterms:description "The muParser mathematical expression to apply on input images." ;
                     dcterms:title "The muParser mathematical expression to apply on input images." ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns1:il [ dcterms:description "Image list of operands to the mathematical expression." ;
+            ns2:il [ dcterms:description "Image list of operands to the mathematical expression." ;
                     dcterms:title "Image list of operands to the mathematical expression." ;
                     proc:maxOccurs 1024 ;
-                    proc:schema [ ns2:oneOf [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/jpeg" ],
+                    proc:schema [ ns1:oneOf [ proc:type "string" ;
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/jpeg" ],
                                 [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/tiff" ],
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/tiff" ],
                                 [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/png" ] ] ] ;
-            ns1:out [ dcterms:description "Output image which is the result of the mathematical expressions on input image list operands." ;
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/png" ] ] ] ;
+            ns2:out [ dcterms:description "Output image which is the result of the mathematical expressions on input image list operands." ;
                     dcterms:title "Output image which is the result of the mathematical expressions on input image list operands." ;
                     proc:schema [ proc:default "\"float\""^^rdf:JSON ;
                             proc:enum "double",
@@ -330,7 +330,7 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
                                 "uint16",
                                 "uint8" ;
                             proc:type "string" ] ] ;
-            ns1:ram [ dcterms:description "Available memory for processing (in MB)." ;
+            ns2:ram [ dcterms:description "Available memory for processing (in MB)." ;
                     dcterms:title "Available memory for processing (in MB)." ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:default "256"^^rdf:JSON ;
@@ -344,15 +344,15 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
         "value" ;
     proc:outputs [ ns3:out [ dcterms:description "Output image which is the result of the mathematical expressions on input image list operands." ;
                     dcterms:title "Output image which is the result of the mathematical expressions on input image list operands." ;
-                    proc:schema [ ns2:oneOf [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/tiff" ],
+                    proc:schema [ ns1:oneOf [ proc:type "string" ;
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/png" ],
                                 [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/png" ],
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/tiff" ],
                                 [ proc:type "string" ;
-                                    ns2:contentEncoding "base64" ;
-                                    ns2:contentMediaType "image/jpeg" ] ] ] ] .
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/jpeg" ] ] ] ] .
 
 
 ```
@@ -557,7 +557,7 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
   "id": "OTB.BandMath",
   "title": "Outputs a monoband image which is the result of a mathematical operation on several multi-band images.",
   "description": "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators:  * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division  * ``^`` raise x to the power of y  * ``",
@@ -753,8 +753,8 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ns1: <https://w3id.org/ogc/api/schema/> .
 @prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns3: <http://www.iana.org/assignments/> .
-@prefix ns4: <https://w3id.org/geolabs/ospd/generic-profiles/> .
+@prefix ns3: <https://w3id.org/geolabs/ospd/generic-profiles/> .
+@prefix ns4: <http://www.iana.org/assignments/> .
 @prefix ns5: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
@@ -770,7 +770,7 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
     dcterms:title "Outputs a monoband image which is the result of a mathematical operation on several multi-band images." ;
     rdfs:seeAlso [ rdfs:label "Execute End Point" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
+            ns4:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
             oa:hasTarget <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/OTB.BandMath/execution> ] ;
     pp:version "1.0.0" ;
     proc:inputs [ ns2:exp [ dcterms:description "The muParser mathematical expression to apply on input images." ;
@@ -787,26 +787,26 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
             ns2:il [ dcterms:description "Image list of operands to the mathematical expression." ;
                     dcterms:title "Image list of operands to the mathematical expression." ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/raster> ;
-                    ns4:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-geotiff>,
+                    ns3:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-geotiff>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/raster-jpeg>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/raster-png> ;
                     proc:keywords "raster" ;
                     proc:maxOccurs 1024 ;
-                    proc:metadata [ dcterms:title "Generic Profile: Raster band math -- input `rasters`" ;
-                            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/raster-band-math/inputs/rasters> ;
-                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-input> ],
-                        [ dcterms:title "Implementation Profile: Raster band math -- input `rasters`" ;
+                    proc:metadata [ dcterms:title "Implementation Profile: Raster band math -- input `rasters`" ;
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/raster-band-math/inputs/rasters> ;
-                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-input> ] ;
+                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-input> ],
+                        [ dcterms:title "Generic Profile: Raster band math -- input `rasters`" ;
+                            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/raster-band-math/inputs/rasters> ;
+                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-input> ] ;
                     proc:schema [ ns1:oneOf [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
                                     ns1:contentMediaType "image/jpeg" ],
                                 [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
-                                    ns1:contentMediaType "image/png" ],
+                                    ns1:contentMediaType "image/tiff" ],
                                 [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
-                                    ns1:contentMediaType "image/tiff" ] ] ] ;
+                                    ns1:contentMediaType "image/png" ] ] ] ;
             ns2:out [ dcterms:description "Output image which is the result of the mathematical expressions on input image list operands." ;
                     dcterms:title "Output image which is the result of the mathematical expressions on input image list operands." ;
                     proc:schema [ proc:default "\"float\""^^rdf:JSON ;
@@ -841,7 +841,7 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
     proc:outputs [ ns5:out [ dcterms:description "Output image which is the result of the mathematical expressions on input image list operands." ;
                     dcterms:title "Output image which is the result of the mathematical expressions on input image list operands." ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/raster-single-band> ;
-                    ns4:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-single-band-geotiff>,
+                    ns3:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-single-band-geotiff>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/raster-single-band-jpeg>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/raster-single-band-png> ;
                     proc:keywords "raster" ;
@@ -853,30 +853,30 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-output> ] ;
                     proc:schema [ ns1:oneOf [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
-                                    ns1:contentMediaType "image/jpeg" ],
-                                [ proc:type "string" ;
-                                    ns1:contentEncoding "base64" ;
                                     ns1:contentMediaType "image/png" ],
                                 [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
-                                    ns1:contentMediaType "image/tiff" ] ] ] ] .
+                                    ns1:contentMediaType "image/tiff" ],
+                                [ proc:type "string" ;
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "image/jpeg" ] ] ] ] .
 
 
 ```
 
 
 ### process-type entry
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision, linking to its Implementation Profile.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision, linking to its Implementation Profile.
 #### json
 ```json
 {
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -884,61 +884,61 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     }
   ],
   "prefLabel": "Outputs a monoband image which is the result of a mathematical operation on several multi-band images.",
   "definition": "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators: * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division * ``^`` raise x to the power of y * ``",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/raster-band-math",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/scientific-computation"
@@ -976,14 +976,14 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -991,61 +991,61 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"
     }
   ],
   "prefLabel": "Outputs a monoband image which is the result of a mathematical operation on several multi-band images.",
   "definition": "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators: * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division * ``^`` raise x to the power of y * ``",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/raster-band-math",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/scientific-computation"
@@ -1093,56 +1093,56 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
 @prefix wfprov: <http://purl.org/wf4ever/wfprov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/addition> a rim:RegisterAction ;
-    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType rim:additionAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/d5-2026-11-09> a rim:RegisterAction ;
-    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
-    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/identifier-2026-11-17> a rim:RegisterAction ;
-    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
-    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:affectedProperty rim:objectIdentifier ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
-    rim:changeClassification rim:clarifyingChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/representation-2026-11-18> a rim:RegisterAction ;
-    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
-    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/specialisation-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
 <https://w3id.org/geolabs/ospd/process-profiles/process/raster/OTB.BandMath> rdfs:seeAlso <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/OTB.BandMath> ;
     pp:version "1.0.0" .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math> a owl:Class,
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/addition> a rim:RegisterAction ;
+    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType rim:additionAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/d5-2026-11-09> a rim:RegisterAction ;
+    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
+    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/identifier-2026-11-17> a rim:RegisterAction ;
+    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math to https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
+    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:affectedProperty rim:objectIdentifier ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> ;
+    rim:changeClassification rim:clarifyingChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/representation-2026-11-18> a rim:RegisterAction ;
+    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
+    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/specialisation-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/raster-band-math, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#Feature." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math> a owl:Class,
         pp:ProcessType,
         acttype:ActivityType ;
-    rdfs:subClassOf <https://w3id.org/geolabs/ospd/generic-profiles/activity-type/raster-band-math> ;
+    rdfs:subClassOf <https://w3id.org/ogc/ospd/activity-type/raster-band-math> ;
     owl:sameAs <https://geolabs.github.io/bblocks-process-profiles/def/process-type/raster/band-math> ;
     skos:closeMatch <https://www.opengis.net/def/bblocks/ogc.openeo.processes.cubes.reduce_dimension> ;
     skos:definition "This application performs a mathematical operation on several multi-band images and outputs the result into a monoband image. The given expression is computed at each pixel position. Evaluation of the mathematical formula is done by the muParser library.The formula can be written using:* numerical values ( 2.3, -5, 3.1e4, ...)* variables containing pixel values (e.g. ``im2b3`` is the pixel value in 2nd image, 3rd band)* binary operators: * ``+`` addition, ``-`` subtraction, ``*`` multiplication, ``/`` division * ``^`` raise x to the power of y * ``" ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     skos:prefLabel "Outputs a monoband image which is the result of a mathematical operation on several multi-band images." ;
     skos:relatedMatch <https://www.opengis.net/def/bblocks/ogc.openeo.processes.math.divide>,
         <https://www.opengis.net/def/bblocks/ogc.openeo.processes.math.multiply>,
@@ -1157,14 +1157,14 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
     pp:phase <https://w3id.org/geolabs/ospd/process-profiles/phase/scientific-computation> ;
     acttype:generatedEntityType geo:Feature ;
     acttype:usedEntityType geo:Feature ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/addition>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/d5-2026-11-09>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/identifier-2026-11-17>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/representation-2026-11-18>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math/actions/specialisation-2026-11-10> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/addition>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/d5-2026-11-09>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/identifier-2026-11-17>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/representation-2026-11-18>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math/actions/specialisation-2026-11-10> ;
     rim:inRegister pp:register ;
     rim:itemClass acttype:activityTypeItemClass ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/raster/band-math"^^xsd:anyURI ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/raster-band-math"^^xsd:anyURI ;
     rim:publicationStatus rim:published ;
     rim:validityStatus rim:invalid .
 
@@ -1208,7 +1208,7 @@ allOf:
       x-jsonld-vocab: https://w3id.org/geolabs/ospd/process-profiles/output/
 $defs:
   processTypeEntry:
-    $ref: https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
+    $ref: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
   inheritedProcessDescription:
     allOf:
     - $ref: https://geolabs.github.io/bblocks-ogcapi-processes/build/annotated/api/processes/part1/v1/schemas/process/schema.yaml
@@ -1761,16 +1761,16 @@ x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
 x-bblocks-metadata:
   itemIdentifier: ospd.process-profiles.raster.band-math
-  register: https://geolabs.github.io/bblocks-process-profiles/build/register.json
+  register: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-11-27'
 
 ```
 
 Links to the schema:
 
-* YAML version: [schema.yaml](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/schema.json)
-* JSON version: [schema.json](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/schema.yaml)
+* YAML version: [schema.yaml](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/schema.json)
+* JSON version: [schema.json](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/schema.yaml)
 
 
 # JSON-LD Context
@@ -2241,13 +2241,13 @@ Links to the schema:
 ```
 
 You can find the full JSON-LD context here:
-[context.jsonld](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld)
+[context.jsonld](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/band-math/context.jsonld)
 
 
 # For developers
 
 The source code for this Building Block can be found in the following repository:
 
-* URL: [https://github.com/GeoLabs/bblocks-process-profiles](https://github.com/GeoLabs/bblocks-process-profiles)
+* URL: [https://github.com/ogcincubator/geolabs-bblocks-process-profiles](https://github.com/ogcincubator/geolabs-bblocks-process-profiles)
 * Path: `_sources/raster/band-math`
 

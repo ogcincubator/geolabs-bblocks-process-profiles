@@ -40,7 +40,7 @@
     pp:name "container image ghcr.io/terradue/ogc-eo-application-package-hands-on/crop:1.5.0" .
 
 <urn:example:run:water-bodies:crop> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/crop> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-crop> ;
     prov:endedAtTime "2026-09-23T20:11:25+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/crop/package> ] ;

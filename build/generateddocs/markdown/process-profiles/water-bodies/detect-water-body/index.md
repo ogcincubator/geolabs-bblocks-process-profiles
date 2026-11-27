@@ -74,7 +74,7 @@ The attachment of each CWL process is listed in `docs/ATTACHMENTS.md`.
 
 ## Process type (Activity 4)
 
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
 
 ## Examples
 
@@ -172,7 +172,7 @@ OGC API - Processes processDescription derived from the CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "id": "detect_water_body",
   "version": "1.4.1",
   "title": "Water body detection based on NDWI and otsu threshold",
@@ -293,12 +293,12 @@ OGC API - Processes processDescription derived from the CWL.
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value "Water body detection based on NDWI and otsu threshold" ;
+    proc:metadata [ rdf:value "1.4.1" ;
+            proc:role schema:softwareVersion ],
+        [ rdf:value "Water body detection based on NDWI and otsu threshold" ;
             proc:role schema:name ],
         [ rdf:value "Water body detection based on NDWI and otsu threshold" ;
-            proc:role schema:description ],
-        [ rdf:value "1.4.1" ;
-            proc:role schema:softwareVersion ] ;
+            proc:role schema:description ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
@@ -335,7 +335,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "processDescription": {
     "process": {
       "id": "detect_water_body",
@@ -390,7 +390,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "inputs": {
     "aoi": "-121.399,39.834,-120.74,40.472",
     "epsg": "EPSG:4326",
@@ -435,7 +435,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "detected_water_body": {
     "href": "https://ospd.example.org/ogc-api/jobs/water-bodies-detect-water-body-0001/results/otsu.tif",
     "type": "image/tiff; application=geotiff"
@@ -461,7 +461,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   {
     "id": "urn:example:run:water-bodies:detect-water-body",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
     "startedAtTime": "2026-09-23T20:09:36Z",
     "used": [
       "urn:example:entity:detect-water-body:in:aoi",
@@ -545,12 +545,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:water-bodies:detect-water-body",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
       "startedAtTime": "2026-09-23T20:09:36Z",
       "used": [
         "urn:example:entity:detect-water-body:in:aoi",
@@ -672,7 +672,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     rdf:value "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a-cogs/items/S2B_10TFK_20210713_0_L2A" .
 
 <urn:example:run:water-bodies:detect-water-body> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
     prov:endedAtTime "2026-09-23T20:14:43+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/detect_water_body/package> ] ;
@@ -702,7 +702,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     "id": "urn:example:run:water-bodies:detect-water-body",
     "type": "WorkflowRun",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
     "describedByWorkflow": "https://ospd.example.org/ogc-api/processes/detect_water_body/package",
     "wasEnactedBy": "urn:example:engine:cwltool-3.1.20260108082145",
     "status": "successful",
@@ -750,12 +750,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "run": {
     "id": "urn:example:run:water-bodies:detect-water-body",
     "type": "WorkflowRun",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
     "describedByWorkflow": "https://ospd.example.org/ogc-api/processes/detect_water_body/package",
     "wasEnactedBy": "urn:example:engine:cwltool-3.1.20260108082145",
     "status": "successful",
@@ -825,7 +825,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 
 <urn:example:run:water-bodies:detect-water-body> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/detect_water_body/package> ;
     wfprov:hadSubProcessRun <urn:example:run:water-bodies:crop>,
         <urn:example:run:water-bodies:norm-diff>,
@@ -848,13 +848,13 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### json
 ```json
 {
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -862,49 +862,49 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/plan-2026-11-11",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/plan-2026-11-11",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "plan: executionUnit.href moves from GeoLabs/ogc-eo-application-package-hands-on f472585 to 72a76ae, pushed on 2026-11-11 (water-bodies/app-pkg-multiple/detect_water_body.cwl). The 72a76ae CWL declares the format of its Files, so the processDescription derived from it changes: contentMediaType application/octet-stream -> image/tiff; application=geotiff (with contentEncoding binary) for the output detected_water_body.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-11T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     }
   ],
   "prefLabel": "Water body detection based on NDWI and otsu threshold",
   "definition": "Water body detection based on NDWI and otsu threshold",
   "subClassOf": "https://w3id.org/ogc/rim/activity-type/ActivityType",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/data-retrieval",
@@ -938,9 +938,9 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     ]
   },
   "hasStep": [
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/crop",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/otsu"
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-crop",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-otsu"
   ],
   "correspondences": {
     "openeoEquivalence": {
@@ -978,14 +978,14 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -993,49 +993,49 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/plan-2026-11-11",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/plan-2026-11-11",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "plan: executionUnit.href moves from GeoLabs/ogc-eo-application-package-hands-on f472585 to 72a76ae, pushed on 2026-11-11 (water-bodies/app-pkg-multiple/detect_water_body.cwl). The 72a76ae CWL declares the format of its Files, so the processDescription derived from it changes: contentMediaType application/octet-stream -> image/tiff; application=geotiff (with contentEncoding binary) for the output detected_water_body.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-11T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"
     }
   ],
   "prefLabel": "Water body detection based on NDWI and otsu threshold",
   "definition": "Water body detection based on NDWI and otsu threshold",
   "subClassOf": "https://w3id.org/ogc/rim/activity-type/ActivityType",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/data-retrieval",
@@ -1069,9 +1069,9 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     ]
   },
   "hasStep": [
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/crop",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/otsu"
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-crop",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-otsu"
   ],
   "correspondences": {
     "openeoEquivalence": {
@@ -1132,54 +1132,54 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
             ns1:relation <http://www.opengis.net/def/rel/ogc/1.0/executionUnit> ;
             oa:hasTarget <https://github.com/GeoLabs/ogc-eo-application-package-hands-on/raw/72a76ae1d5ff7e2ea67cf3fd05082893b359afa0/water-bodies/app-pkg-multiple/detect_water_body.cwl> ] .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/addition> a rim:RegisterAction ;
-    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType rim:additionAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/d5-2026-11-09> a rim:RegisterAction ;
-    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
-    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/identifier-2026-11-17> a rim:RegisterAction ;
-    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
-    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:affectedProperty rim:objectIdentifier ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
-    rim:changeClassification rim:clarifyingChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/plan-2026-11-11> a rim:RegisterAction ;
-    dcterms:description "plan: executionUnit.href moves from GeoLabs/ogc-eo-application-package-hands-on f472585 to 72a76ae, pushed on 2026-11-11 (water-bodies/app-pkg-multiple/detect_water_body.cwl). The 72a76ae CWL declares the format of its Files, so the processDescription derived from it changes: contentMediaType application/octet-stream -> image/tiff; application=geotiff (with contentEncoding binary) for the output detected_water_body." ;
-    prov:startedAtTime "2026-11-11T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
 <https://w3id.org/geolabs/ospd/process-profiles/process/water-bodies/detect_water_body> rdfs:seeAlso <https://ospd.example.org/ogc-api/processes/detect_water_body> ;
     pp:version "1.4.1" .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> a owl:Class,
+<https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/addition> a rim:RegisterAction ;
+    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType rim:additionAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/d5-2026-11-09> a rim:RegisterAction ;
+    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
+    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/identifier-2026-11-17> a rim:RegisterAction ;
+    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body to https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
+    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:affectedProperty rim:objectIdentifier ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
+    rim:changeClassification rim:clarifyingChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/plan-2026-11-11> a rim:RegisterAction ;
+    dcterms:description "plan: executionUnit.href moves from GeoLabs/ogc-eo-application-package-hands-on f472585 to 72a76ae, pushed on 2026-11-11 (water-bodies/app-pkg-multiple/detect_water_body.cwl). The 72a76ae CWL declares the format of its Files, so the processDescription derived from it changes: contentMediaType application/octet-stream -> image/tiff; application=geotiff (with contentEncoding binary) for the output detected_water_body." ;
+    prov:startedAtTime "2026-11-11T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> a owl:Class,
         pp:ProcessType,
         acttype:ActivityType ;
     rdfs:subClassOf acttype:ActivityType ;
     owl:sameAs <https://geolabs.github.io/bblocks-process-profiles/def/process-type/water-bodies/detect-water-body> ;
     skos:definition "Water body detection based on NDWI and otsu threshold" ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     skos:prefLabel "Water body detection based on NDWI and otsu threshold" ;
     pp:deployment [ pp:processDescription <https://w3id.org/geolabs/ospd/process-profiles/process/water-bodies/detect_water_body> ;
             pp:profile "ospd.process-profiles.water-bodies.detect-water-body" ;
             pp:provenanceClass wfprov:WorkflowRun ] ;
-    pp:hasStep <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/crop>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/otsu> ;
+    pp:hasStep <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-crop>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-otsu> ;
     pp:openeoEquivalence [ pp:decomposition ( [ pp:equivalenceLevel "closeMatch" ;
                         pp:openeo "ogc.openeo.processes.cubes.filter_bands",
                             "ogc.openeo.processes.cubes.load_collection" ;
@@ -1193,13 +1193,13 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     pp:phase <https://w3id.org/geolabs/ospd/process-profiles/phase/data-retrieval>,
         <https://w3id.org/geolabs/ospd/process-profiles/phase/scientific-computation> ;
     pp:plan <https://ospd.example.org/ogc-api/processes/detect_water_body/package> ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/addition>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/d5-2026-11-09>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/identifier-2026-11-17>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body/actions/plan-2026-11-11> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/addition>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/d5-2026-11-09>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/identifier-2026-11-17>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body/actions/plan-2026-11-11> ;
     rim:inRegister pp:register ;
     rim:itemClass acttype:activityTypeItemClass ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body"^^xsd:anyURI ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body"^^xsd:anyURI ;
     rim:publicationStatus rim:published ;
     rim:validityStatus rim:invalid .
 
@@ -2081,13 +2081,13 @@ id:5fa19808-d14c-4c01-8bd1-05a7a8845019 a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:006f10ba-bce7-4602-bc25-46f0ca2c5724 ;
-            prov:atTime "2026-09-23T22:14:43.709003"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/workflow%20node_water_bodies/detected_water_body> ],
-        [ a prov:Generation ;
             prov:activity id:6d7920a6-ee35-4701-88be-68838b9ba10b ;
             prov:atTime "2026-09-23T22:14:43.705762"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_otsu/binary_mask_item> ] ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_otsu/binary_mask_item> ],
+        [ a prov:Generation ;
+            prov:activity id:006f10ba-bce7-4602-bc25-46f0ca2c5724 ;
+            prov:atTime "2026-09-23T22:14:43.709003"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/workflow%20node_water_bodies/detected_water_body> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:8cb131413518c30be6ba485ea61764491444cde5 ] ;
     cwlprov:basename "otsu.tif" ;
@@ -2132,9 +2132,9 @@ id:1f7549f8-4403-44f2-a435-f95a32edb9de a wfprov:Artifact,
         prov:Collection,
         prov:Entity ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member data:ba936cb0e062bea4078e8b56371ca8fe054093dd ],
+            provext:member data:bc74f4f071a5a33f00ab88a6d6385b5e6638b86c ],
         [ a provext:Membership ;
-            provext:member data:bc74f4f071a5a33f00ab88a6d6385b5e6638b86c ] .
+            provext:member data:ba936cb0e062bea4078e8b56371ca8fe054093dd ] .
 
 id:42580139-e758-4dbe-8ca8-7a114f7abf7f a wf4ever:File,
         wfprov:Artifact,
@@ -2215,17 +2215,17 @@ id:8d6db404-8e9b-4740-bc17-6a2fab7c0c32 a wfprov:ProcessRun,
             prov:entity data:9d1fba832b03655b5b73ff964bc74d4543bf904a ;
             prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/epsg> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T22:09:38.074291"^^xsd:dateTime ;
-            prov:entity data:c968ad55dbad27ec9518fb34f62e7ac54bcbe7ad ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/aoi> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T22:09:38.075873"^^xsd:dateTime ;
             prov:entity data:5f0002427ab880579cf6a5a5c704bd399f3310f2 ;
             prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/item> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T22:09:38.074835"^^xsd:dateTime ;
             prov:entity data:bc74f4f071a5a33f00ab88a6d6385b5e6638b86c ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/band> ] .
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/band> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T22:09:38.074291"^^xsd:dateTime ;
+            prov:entity data:c968ad55dbad27ec9518fb34f62e7ac54bcbe7ad ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop/aoi> ] .
 
 id:b3b5dbf6-efbd-48f2-ba85-a9937bb49c7e a wf4ever:File,
         wfprov:Artifact,
@@ -2257,10 +2257,10 @@ id:f47bdfb0-199b-4f9a-93c9-1bc6e9427cc5 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/node_crop_2" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:c2b78598-db7e-4ab3-89eb-621c7b5c9bd6 ],
-        [ a prov:Association ;
             prov:agent id:39955f0d-0ccf-44b0-b0a9-70d1dd48559c ;
-            prov:hadPlan <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2> ] ;
+            prov:hadPlan <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2> ],
+        [ a prov:Association ;
+            prov:agent id:c2b78598-db7e-4ab3-89eb-621c7b5c9bd6 ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T22:14:14.382774"^^xsd:dateTime ;
             prov:hadActivity id:006f10ba-bce7-4602-bc25-46f0ca2c5724 ] ;
@@ -2268,30 +2268,30 @@ id:f47bdfb0-199b-4f9a-93c9-1bc6e9427cc5 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T22:11:25.771051"^^xsd:dateTime ;
             prov:hadActivity id:006f10ba-bce7-4602-bc25-46f0ca2c5724 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T22:11:25.788461"^^xsd:dateTime ;
-            prov:entity data:5f0002427ab880579cf6a5a5c704bd399f3310f2 ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/item> ],
+            prov:atTime "2026-09-23T22:11:25.787372"^^xsd:dateTime ;
+            prov:entity data:ba936cb0e062bea4078e8b56371ca8fe054093dd ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/band> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T22:11:25.786582"^^xsd:dateTime ;
             prov:entity data:c968ad55dbad27ec9518fb34f62e7ac54bcbe7ad ;
             prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/aoi> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T22:11:25.787372"^^xsd:dateTime ;
-            prov:entity data:ba936cb0e062bea4078e8b56371ca8fe054093dd ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/band> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T22:11:25.787927"^^xsd:dateTime ;
             prov:entity data:9d1fba832b03655b5b73ff964bc74d4543bf904a ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/epsg> ] .
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/epsg> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T22:11:25.788461"^^xsd:dateTime ;
+            prov:entity data:5f0002427ab880579cf6a5a5c704bd399f3310f2 ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_crop_2/item> ] .
 
 id:f960d24b-dcbf-4c16-88ce-ad7029487e59 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/node_normalized_difference" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:39955f0d-0ccf-44b0-b0a9-70d1dd48559c ;
-            prov:hadPlan <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_normalized_difference> ],
+            prov:agent id:87ca5fb7-8991-4f4e-b107-8b30f9be5eea ],
         [ a prov:Association ;
-            prov:agent id:87ca5fb7-8991-4f4e-b107-8b30f9be5eea ] ;
+            prov:agent id:39955f0d-0ccf-44b0-b0a9-70d1dd48559c ;
+            prov:hadPlan <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/node_normalized_difference> ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T22:14:35.757176"^^xsd:dateTime ;
             prov:hadActivity id:006f10ba-bce7-4602-bc25-46f0ca2c5724 ] ;
@@ -2344,17 +2344,17 @@ id:006f10ba-bce7-4602-bc25-46f0ca2c5724 a wfprov:WorkflowRun,
             prov:atTime "2026-09-23T22:09:36.483742"^^xsd:dateTime ;
             prov:hadActivity id:39955f0d-0ccf-44b0-b0a9-70d1dd48559c ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2026-09-23T22:09:37.999442"^^xsd:dateTime ;
+            prov:entity data:9d1fba832b03655b5b73ff964bc74d4543bf904a ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/epsg> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T22:09:37.998964"^^xsd:dateTime ;
             prov:entity id:1f7549f8-4403-44f2-a435-f95a32edb9de ;
             prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/bands> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T22:09:37.997833"^^xsd:dateTime ;
             prov:entity data:c968ad55dbad27ec9518fb34f62e7ac54bcbe7ad ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/aoi> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T22:09:37.999442"^^xsd:dateTime ;
-            prov:entity data:9d1fba832b03655b5b73ff964bc74d4543bf904a ;
-            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/epsg> ] ;
+            prov:hadRole <arcp://uuid,43f96d95-9aa3-42a3-8046-388cdfaf7a80/workflow/packed.cwl#main/aoi> ] ;
     prov:startedAtTime "2026-09-23T22:09:36.483701"^^xsd:dateTime .
 
 
@@ -2412,7 +2412,7 @@ $defs:
   provenance:
     $ref: https://geolabs.github.io/bblocks-generic-provenance-profile/build/annotated/bbr/provenance/provenance/schema.yaml
   processTypeEntry:
-    $ref: https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
+    $ref: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
   w3cProvJsonLd:
     $ref: https://ogcincubator.github.io/bblocks-prov-jsonld-alt/build/annotated/ogc-utils/prov/w3c-prov-jsonld/schema.yaml
   execute:
@@ -2811,16 +2811,16 @@ x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
 x-bblocks-metadata:
   itemIdentifier: ospd.process-profiles.water-bodies.detect-water-body
-  register: https://geolabs.github.io/bblocks-process-profiles/build/register.json
+  register: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-11-27'
 
 ```
 
 Links to the schema:
 
-* YAML version: [schema.yaml](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/schema.json)
-* JSON version: [schema.json](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/schema.yaml)
+* YAML version: [schema.yaml](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/schema.json)
+* JSON version: [schema.json](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/schema.yaml)
 
 
 # JSON-LD Context
@@ -3291,13 +3291,13 @@ Links to the schema:
 ```
 
 You can find the full JSON-LD context here:
-[context.jsonld](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld)
+[context.jsonld](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld)
 
 
 # For developers
 
 The source code for this Building Block can be found in the following repository:
 
-* URL: [https://github.com/GeoLabs/bblocks-process-profiles](https://github.com/GeoLabs/bblocks-process-profiles)
+* URL: [https://github.com/ogcincubator/geolabs-bblocks-process-profiles](https://github.com/ogcincubator/geolabs-bblocks-process-profiles)
 * Path: `_sources/water-bodies/detect-water-body`
 

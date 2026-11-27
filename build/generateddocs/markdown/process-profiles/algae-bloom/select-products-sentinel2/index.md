@@ -92,7 +92,7 @@ Deployed inputs/outputs and the Implementation Profile's (`bindings` in `scripts
 
 ## Process type (Activity 4)
 
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
 
 ## Examples
 
@@ -261,7 +261,7 @@ OGC API - Processes processDescription derived from the CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "id": "select-products-sentinel2",
   "version": "1.1.0",
   "title": "Searches the specified catalog for Sentinel-2 products matching filtering criteria.",
@@ -418,8 +418,8 @@ OGC API - Processes processDescription derived from the CWL.
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns2: <http://schema.org/> .
+@prefix ns1: <http://schema.org/> .
+@prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
 @prefix ns3: <https://w3id.org/ogc/api/schema/> .
 @prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
@@ -437,72 +437,72 @@ Returned matches will be either S3 or direct HTTPS references depending on the c
         "search" ;
     dcterms:title "Searches the specified catalog for Sentinel-2 products matching filtering criteria." ;
     pp:version "1.1.0" ;
-    proc:inputs [ ns1:aoi [ dcterms:description "Polygon defining the area of interest." ;
+    proc:inputs [ ns2:aoi [ dcterms:description "Polygon defining the area of interest." ;
                     dcterms:title "Area of interest" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
                             ns3:contentEncoding "binary" ;
                             ns3:contentMediaType "application/geo+json" ] ] ;
-            ns1:catalog [ dcterms:description "" ;
+            ns2:catalog [ dcterms:description "" ;
                     dcterms:title "catalog" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:enum "copernicus",
                                 "earth-search" ;
                             proc:type "string" ] ] ;
-            ns1:cloud_cover [ dcterms:description "" ;
+            ns2:cloud_cover [ dcterms:description "" ;
                     dcterms:title "cloud_cover" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:type "number" ] ] ;
-            ns1:collection [ dcterms:description "" ;
+            ns2:collection [ dcterms:description "" ;
                     dcterms:title "collection" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns1:date [ dcterms:description "Date around which ±delta-days will be applied for search. If omitted, 'toi' input must be provided instead." ;
+            ns2:date [ dcterms:description "Date around which ±delta-days will be applied for search. If omitted, 'toi' input must be provided instead." ;
                     dcterms:title "Central date" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns1:delta [ dcterms:description "" ;
+            ns2:delta [ dcterms:description "" ;
                     dcterms:title "delta" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:default "4"^^rdf:JSON ;
                             proc:type "integer" ] ] ;
-            ns1:product_level [ dcterms:description "" ;
+            ns2:product_level [ dcterms:description "" ;
                     dcterms:title "product_level" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:enum "L1C",
                                 "L2A" ;
                             proc:type "string" ] ] ;
-            ns1:toi [ dcterms:description "Start and end date-time strings. Must be provided if 'date' input is omitted." ;
+            ns2:toi [ dcterms:description "Start and end date-time strings. Must be provided if 'date' input is omitted." ;
                     dcterms:title "Time of interest" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:type "array" ;
                             ns3:items [ proc:type "string" ] ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value [ a ns2:Person ;
-                    ns2:email "francis.charette-migneault@crim.ca" ;
-                    ns2:identifier "http://orcid.org/0000-0003-4862-3349" ;
-                    ns2:name "Francis Charette-Migneault" ] ;
-            proc:role schema:author ],
+    proc:metadata [ rdf:value "1.1.0" ;
+            proc:role schema:softwareVersion ],
         [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
             proc:role schema:license ],
-        [ rdf:value "1.1.0" ;
-            proc:role schema:softwareVersion ],
+        [ rdf:value "Searches the specified catalog for Sentinel-2 products matching filtering criteria." ;
+            proc:role schema:name ],
         [ rdf:value """Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations.
 Returned matches will be either S3 or direct HTTPS references depending on the catalog.
 """ ;
             proc:role schema:description ],
+        [ rdf:value [ a ns1:Person ;
+                    ns1:email "francis.charette-migneault@crim.ca" ;
+                    ns1:identifier "http://orcid.org/0000-0003-4862-3349" ;
+                    ns1:name "Francis Charette-Migneault" ] ;
+            proc:role schema:author ],
         [ rdf:value "https://gitlab.ogc.org/ogc/ogc-ospd" ;
-            proc:role schema:codeRepository ],
-        [ rdf:value "Searches the specified catalog for Sentinel-2 products matching filtering criteria." ;
-            proc:role schema:name ] ;
+            proc:role schema:codeRepository ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
@@ -762,7 +762,7 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "id": "select-products-sentinel2",
   "version": "1.1.0",
   "title": "Searches the specified catalog for Sentinel-2 products matching filtering criteria.",
@@ -1005,10 +1005,10 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ns1: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns2: <http://schema.org/> .
-@prefix ns3: <https://w3id.org/ogc/api/schema/> .
-@prefix ns4: <https://w3id.org/geolabs/ospd/generic-profiles/> .
-@prefix ns5: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns2: <https://w3id.org/ogc/api/schema/> .
+@prefix ns3: <http://schema.org/> .
+@prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns5: <https://w3id.org/geolabs/ospd/generic-profiles/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -1030,19 +1030,19 @@ Returned matches will be either S3 or direct HTTPS references depending on the c
     proc:inputs [ ns1:aoi [ dcterms:description "Polygon defining the area of interest." ;
                     dcterms:title "Area of interest" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/geometry> ;
-                    ns4:representation <https://w3id.org/geolabs/ospd/data-formats/representation/geometry-geojson> ;
+                    ns5:representation <https://w3id.org/geolabs/ospd/data-formats/representation/geometry-geojson> ;
                     proc:keywords "area of interest" ;
                     proc:maxOccurs 1 ;
-                    proc:metadata [ dcterms:title "Generic Profile: Product selection -- input `areaOfInterest`" ;
-                            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection/inputs/areaOfInterest> ;
-                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-input> ],
-                        [ dcterms:title "Implementation Profile: Product selection -- input `areaOfInterest`" ;
+                    proc:metadata [ dcterms:title "Implementation Profile: Product selection -- input `areaOfInterest`" ;
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection/inputs/areaOfInterest> ;
-                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-input> ] ;
+                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-input> ],
+                        [ dcterms:title "Generic Profile: Product selection -- input `areaOfInterest`" ;
+                            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection/inputs/areaOfInterest> ;
+                            proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-input> ] ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "application/geo+json" ] ] ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "application/geo+json" ] ] ;
             ns1:catalog [ dcterms:description "" ;
                     dcterms:title "catalog" ;
                     proc:maxOccurs 1 ;
@@ -1099,38 +1099,38 @@ Returned matches will be either S3 or direct HTTPS references depending on the c
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-input> ] ;
                     proc:minOccurs 0 ;
                     proc:schema [ proc:type "array" ;
-                            ns3:items [ proc:type "string" ] ] ] ] ;
+                            ns2:items [ proc:type "string" ] ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ dcterms:title "Process Concept: Data Discovery and Access" ;
-            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/concept/data-discovery-and-access> ;
-            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/concept> ],
-        [ dcterms:title "Generic Profile: Product selection" ;
-            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection> ;
-            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+    proc:metadata [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
             proc:role schema:license ],
-        [ rdf:value """Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations.
-Returned matches will be either S3 or direct HTTPS references depending on the catalog.
-""" ;
-            proc:role schema:description ],
-        [ rdf:value "1.1.0" ;
-            proc:role schema:softwareVersion ],
         [ dcterms:title "Implementation Profile: Product selection" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/implementation> ],
-        [ rdf:value [ a ns2:Person ;
-                    ns2:email "francis.charette-migneault@crim.ca" ;
-                    ns2:identifier "http://orcid.org/0000-0003-4862-3349" ;
-                    ns2:name "Francis Charette-Migneault" ] ;
-            proc:role schema:author ],
         [ rdf:value "https://gitlab.ogc.org/ogc/ogc-ospd" ;
             proc:role schema:codeRepository ],
+        [ dcterms:title "Generic Profile: Product selection" ;
+            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/product-selection> ;
+            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
+        [ rdf:value [ a ns3:Person ;
+                    ns3:email "francis.charette-migneault@crim.ca" ;
+                    ns3:identifier "http://orcid.org/0000-0003-4862-3349" ;
+                    ns3:name "Francis Charette-Migneault" ] ;
+            proc:role schema:author ],
+        [ dcterms:title "Process Concept: Data Discovery and Access" ;
+            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/concept/data-discovery-and-access> ;
+            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/concept> ],
         [ rdf:value "Searches the specified catalog for Sentinel-2 products matching filtering criteria." ;
-            proc:role schema:name ] ;
+            proc:role schema:name ],
+        [ rdf:value "1.1.0" ;
+            proc:role schema:softwareVersion ],
+        [ rdf:value """Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations.
+Returned matches will be either S3 or direct HTTPS references depending on the catalog.
+""" ;
+            proc:role schema:description ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
-    proc:outputs [ ns5:urls [ dcterms:description "" ;
+    proc:outputs [ ns4:urls [ dcterms:description "" ;
                     dcterms:title "urls" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/eo-product> ;
                     proc:keywords "product" ;
@@ -1141,7 +1141,7 @@ Returned matches will be either S3 or direct HTTPS references depending on the c
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection/outputs/products> ;
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-output> ] ;
                     proc:schema [ proc:type "array" ;
-                            ns3:items [ proc:type "string" ] ] ] ] .
+                            ns2:items [ proc:type "string" ] ] ] ] .
 
 
 ```
@@ -1170,7 +1170,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "processDescription": {
     "process": {
       "id": "select-products-sentinel2",
@@ -1231,7 +1231,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "inputs": {
     "aoi": {
       "href": "https://github.com/crim-ca/ogc-ospd-phase1/raw/5edd4ec4cbd21e5fceb7c3f4b6c5d0ce809a57ea/ogc_app_pkg/example/algae-usecase-region.geojson",
@@ -1287,7 +1287,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "urls": [
     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_29SPC_20190701_1_L2A",
     "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_29SPC_20190701_0_L2A"
@@ -1314,7 +1314,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   {
     "id": "urn:example:run:algae-bloom:select-products-sentinel2",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
     "startedAtTime": "2026-09-23T06:26:24Z",
     "used": [
       "urn:example:entity:select-products-sentinel2:in:aoi",
@@ -1432,12 +1432,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:algae-bloom:select-products-sentinel2",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
       "startedAtTime": "2026-09-23T06:26:24Z",
       "used": [
         "urn:example:entity:select-products-sentinel2:in:aoi",
@@ -1605,7 +1605,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     pp:name "container image ogc-ospd/algae-usecase/select-products-sentinel2:1.1.0" .
 
 <urn:example:run:algae-bloom:select-products-sentinel2> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
     prov:endedAtTime "2026-09-23T06:26:25+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package> ] ;
@@ -1644,7 +1644,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "id": "urn:example:run:algae-bloom:select-products-sentinel2",
   "type": "ProcessRun",
   "provType": "Activity",
-  "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "describedByProcess": "https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package",
   "usedInput": [
     {
@@ -1679,11 +1679,11 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
   "id": "urn:example:run:algae-bloom:select-products-sentinel2",
   "type": "ProcessRun",
   "provType": "Activity",
-  "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "describedByProcess": "https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package",
   "usedInput": [
     {
@@ -1722,7 +1722,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 
 <urn:example:run:algae-bloom:select-products-sentinel2> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package> ;
     wfprov:usedInput <urn:example:entity:select-products-sentinel2:in:aoi>,
         <urn:example:entity:select-products-sentinel2:in:catalog>,
@@ -1743,13 +1743,13 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### json
 ```json
 {
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -1757,91 +1757,91 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/tier3-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/tier3-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Attached to the Implementation Profile https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection (implementsProfile), after checking its signature (docs/ATTACHMENTS.md).",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/inherited-description-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/inherited-description-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription.inherited.json added with the attachment to the Implementation Profile product-selection: the deployed processDescription with each bound input and output linked to the role it implements (metadata, role implementation-input or implementation-output) and carrying that role's dataType; the profile schema inherits it. The deployed processDescription is unchanged.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/by-reference-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/by-reference-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "byReference added: the output urls implements the role products of product-selection as URLs of the STAC Items, not the Items themselves (decision C1 of 2026-11-10).",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     }
   ],
   "prefLabel": "Searches the specified catalog for Sentinel-2 products matching filtering criteria.",
   "definition": "Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations. Returned matches will be either S3 or direct HTTPS references depending on the catalog.",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/product-selection",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Geometry",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/selection-filtering"
@@ -1904,14 +1904,14 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -1919,91 +1919,91 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/tier3-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/tier3-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Attached to the Implementation Profile https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection (implementsProfile), after checking its signature (docs/ATTACHMENTS.md).",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/inherited-description-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/inherited-description-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription.inherited.json added with the attachment to the Implementation Profile product-selection: the deployed processDescription with each bound input and output linked to the role it implements (metadata, role implementation-input or implementation-output) and carrying that role's dataType; the profile schema inherits it. The deployed processDescription is unchanged.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/by-reference-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/by-reference-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "byReference added: the output urls implements the role products of product-selection as URLs of the STAC Items, not the Items themselves (decision C1 of 2026-11-10).",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"
     }
   ],
   "prefLabel": "Searches the specified catalog for Sentinel-2 products matching filtering criteria.",
   "definition": "Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations. Returned matches will be either S3 or direct HTTPS references depending on the catalog.",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/product-selection",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Geometry",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/selection-filtering"
@@ -2089,80 +2089,80 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
             ns1:relation <http://www.opengis.net/def/rel/ogc/1.0/executionUnit> ;
             oa:hasTarget <https://github.com/crim-ca/ogc-ospd-phase1/raw/5edd4ec4cbd21e5fceb7c3f4b6c5d0ce809a57ea/ogc_app_pkg/select-products-sentinel2.cwl> ] .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/addition> a rim:RegisterAction ;
-    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType rim:additionAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/by-reference-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "byReference added: the output urls implements the role products of product-selection as URLs of the STAC Items, not the Items themselves (decision C1 of 2026-11-10)." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/d5-2026-11-09> a rim:RegisterAction ;
-    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
-    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/identifier-2026-11-17> a rim:RegisterAction ;
-    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
-    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:affectedProperty rim:objectIdentifier ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:clarifyingChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/inherited-description-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "processDescription.inherited.json added with the attachment to the Implementation Profile product-selection: the deployed processDescription with each bound input and output linked to the role it implements (metadata, role implementation-input or implementation-output) and carrying that role's dataType; the profile schema inherits it. The deployed processDescription is unchanged." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/representation-2026-11-18> a rim:RegisterAction ;
-    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
-    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/specialisation-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/tier3-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "Attached to the Implementation Profile https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection (implementsProfile), after checking its signature (docs/ATTACHMENTS.md)." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
 <https://w3id.org/geolabs/ospd/process-profiles/process/algae-bloom/select-products-sentinel2> rdfs:seeAlso <https://ospd.example.org/ogc-api/processes/select-products-sentinel2> ;
     pp:version "1.1.0" .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> a owl:Class,
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/addition> a rim:RegisterAction ;
+    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType rim:additionAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/by-reference-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "byReference added: the output urls implements the role products of product-selection as URLs of the STAC Items, not the Items themselves (decision C1 of 2026-11-10)." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/d5-2026-11-09> a rim:RegisterAction ;
+    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
+    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/identifier-2026-11-17> a rim:RegisterAction ;
+    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2 to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
+    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:affectedProperty rim:objectIdentifier ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:clarifyingChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/inherited-description-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "processDescription.inherited.json added with the attachment to the Implementation Profile product-selection: the deployed processDescription with each bound input and output linked to the role it implements (metadata, role implementation-input or implementation-output) and carrying that role's dataType; the profile schema inherits it. The deployed processDescription is unchanged." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/representation-2026-11-18> a rim:RegisterAction ;
+    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
+    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/specialisation-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/product-selection, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Geometry, http://www.opengis.net/ont/geosparql#Feature." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/tier3-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "Attached to the Implementation Profile https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/product-selection (implementsProfile), after checking its signature (docs/ATTACHMENTS.md)." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> a owl:Class,
         pp:ProcessType,
         acttype:ActivityType ;
-    rdfs:subClassOf <https://w3id.org/geolabs/ospd/generic-profiles/activity-type/product-selection> ;
+    rdfs:subClassOf <https://w3id.org/ogc/ospd/activity-type/product-selection> ;
     owl:sameAs <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/select-products-sentinel2> ;
     skos:closeMatch <https://www.opengis.net/def/bblocks/ogc.openeo.processes.cubes.load_collection> ;
     skos:definition "Searches a catalog for Sentinel-2 products using filtering parameters and returns all matched locations. Returned matches will be either S3 or direct HTTPS references depending on the catalog." ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     skos:prefLabel "Searches the specified catalog for Sentinel-2 products matching filtering criteria." ;
     skos:relatedMatch <https://www.opengis.net/def/bblocks/ogc.openeo.types.collection-id>,
         <https://www.opengis.net/def/bblocks/ogc.openeo.types.geojson>,
@@ -2182,17 +2182,17 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     pp:plan <https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package> ;
     acttype:generatedEntityType geo:Feature ;
     acttype:usedEntityType geo:Geometry ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/addition>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/by-reference-2026-11-10>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/d5-2026-11-09>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/identifier-2026-11-17>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/inherited-description-2026-11-10>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/representation-2026-11-18>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/specialisation-2026-11-10>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2/actions/tier3-2026-11-10> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/addition>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/by-reference-2026-11-10>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/d5-2026-11-09>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/identifier-2026-11-17>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/inherited-description-2026-11-10>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/representation-2026-11-18>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/specialisation-2026-11-10>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2/actions/tier3-2026-11-10> ;
     rim:inRegister pp:register ;
     rim:itemClass acttype:activityTypeItemClass ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2"^^xsd:anyURI ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2"^^xsd:anyURI ;
     rim:publicationStatus rim:published ;
     rim:validityStatus rim:invalid .
 
@@ -3767,9 +3767,9 @@ id:042f18c9-28ad-4704-b250-c8dfe82253ab a wfprov:Artifact,
             prov:atTime "2026-09-23T08:40:34.610317"^^xsd:dateTime ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/primary/chlorophyll_a> ] ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member id:883ae32e-c86f-491e-bcaf-320d0badfa08 ],
+            provext:member id:12b49a35-ae72-4b3d-933e-b2d03c6692b4 ],
         [ a provext:Membership ;
-            provext:member id:12b49a35-ae72-4b3d-933e-b2d03c6692b4 ] .
+            provext:member id:883ae32e-c86f-491e-bcaf-320d0badfa08 ] .
 
 id:0dd086eb-264f-42f5-bf6e-0e2b215edafc a wfprov:Artifact,
         prov:Collection,
@@ -3803,9 +3803,9 @@ id:0f27aaca-13e9-4be4-b2d9-ea39fef6101f a wfprov:Artifact,
             prov:atTime "2026-09-23T08:40:34.610317"^^xsd:dateTime ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/primary/cyanobacteria> ] ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member id:4b2d89fd-9ef0-45c2-a15e-f2e4c32bc7be ],
+            provext:member id:f4eb96c4-9178-469a-94da-e74a9ec97592 ],
         [ a provext:Membership ;
-            provext:member id:f4eb96c4-9178-469a-94da-e74a9ec97592 ] .
+            provext:member id:4b2d89fd-9ef0-45c2-a15e-f2e4c32bc7be ] .
 
 id:43171557-8d98-4580-a7eb-6347713b13d8 a wfprov:Artifact,
         prov:Collection,
@@ -3839,9 +3839,9 @@ id:78c77861-3ab8-4a56-a0cc-62899eb92912 a wfprov:Artifact,
             prov:atTime "2026-09-23T08:40:34.610317"^^xsd:dateTime ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/primary/turbidity_plot> ] ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member id:6dd26a4a-5269-487b-ad11-0e3cfe83bae2 ],
+            provext:member id:94fcea32-9310-49c6-8684-7517ae960f49 ],
         [ a provext:Membership ;
-            provext:member id:94fcea32-9310-49c6-8684-7517ae960f49 ] .
+            provext:member id:6dd26a4a-5269-487b-ad11-0e3cfe83bae2 ] .
 
 id:7a4b06ca-ec17-4eac-bbf7-96ba8af7bd86 a wfprov:ProcessRun,
         prov:Activity ;
@@ -3891,9 +3891,9 @@ id:d5e1a699-e4ec-4961-9136-0c23387faf90 a wfprov:Artifact,
             prov:atTime "2026-09-23T08:40:34.610317"^^xsd:dateTime ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/primary/turbidity> ] ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member id:4e6424db-66b9-4389-81ca-0a3040fbfd07 ],
+            provext:member id:d0b679db-ef77-442f-a4c0-f093f5da8990 ],
         [ a provext:Membership ;
-            provext:member id:d0b679db-ef77-442f-a4c0-f093f5da8990 ] .
+            provext:member id:4e6424db-66b9-4389-81ca-0a3040fbfd07 ] .
 
 id:ed4239e2-9d57-4b3c-9644-295b0a843de3 a wfprov:Artifact,
         prov:Collection,
@@ -4087,10 +4087,10 @@ id:6eeb1082-3e85-4b8c-87e4-db08b8a54f27 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/select_products" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:74ee65c3-45e0-49ab-9086-fd0704308112 ],
-        [ a prov:Association ;
             prov:agent id:2eaf041b-2988-4cd3-bd1b-2c3f2028e2c8 ;
-            prov:hadPlan <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products> ] ;
+            prov:hadPlan <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products> ],
+        [ a prov:Association ;
+            prov:agent id:74ee65c3-45e0-49ab-9086-fd0704308112 ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T08:26:25.900591"^^xsd:dateTime ;
             prov:hadActivity id:39aa9d6c-b92f-486d-9c56-5289ebc57918 ] ;
@@ -4098,45 +4098,45 @@ id:6eeb1082-3e85-4b8c-87e4-db08b8a54f27 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T08:26:24.581116"^^xsd:dateTime ;
             prov:hadActivity id:39aa9d6c-b92f-486d-9c56-5289ebc57918 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.620133"^^xsd:dateTime ;
-            prov:entity id:71200b7e-dd7c-4784-a342-7f5a60ceba87 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/toi> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.618823"^^xsd:dateTime ;
-            prov:entity id:bb36ba47-4fd9-4c7e-b7f8-fd944a8f3539 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/aoi> ],
+            prov:atTime "2026-09-23T08:26:24.619722"^^xsd:dateTime ;
+            prov:entity data:632ab110c744c188c9ae98cb2c6b74767894037a ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/product_level> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T08:26:24.619154"^^xsd:dateTime ;
             prov:entity data:b361b353c05b9c7e9b56b5de806f65ce2c8da7b5 ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/catalog> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.619184"^^xsd:dateTime ;
-            prov:entity id:cf1cca44-d0e6-48b5-ba47-0e7ab8eb2752 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/cloud_cover> ],
+            prov:atTime "2026-09-23T08:26:24.620133"^^xsd:dateTime ;
+            prov:entity id:71200b7e-dd7c-4784-a342-7f5a60ceba87 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/toi> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.619429"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/date> ],
+            prov:atTime "2026-09-23T08:26:24.619408"^^xsd:dateTime ;
+            prov:entity data:4c89b83017b6bf2fdefdc95f52a039255235ba37 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/collection> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T08:26:24.619451"^^xsd:dateTime ;
             prov:entity id:4be4827d-8cb6-4720-99c0-164401d97f27 ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/delta> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.619722"^^xsd:dateTime ;
-            prov:entity data:632ab110c744c188c9ae98cb2c6b74767894037a ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/product_level> ],
+            prov:atTime "2026-09-23T08:26:24.618823"^^xsd:dateTime ;
+            prov:entity id:bb36ba47-4fd9-4c7e-b7f8-fd944a8f3539 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/aoi> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.619408"^^xsd:dateTime ;
-            prov:entity data:4c89b83017b6bf2fdefdc95f52a039255235ba37 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/collection> ] .
+            prov:atTime "2026-09-23T08:26:24.619429"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/date> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T08:26:24.619184"^^xsd:dateTime ;
+            prov:entity id:cf1cca44-d0e6-48b5-ba47-0e7ab8eb2752 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/select_products/cloud_cover> ] .
 
 id:71200b7e-dd7c-4784-a342-7f5a60ceba87 a wfprov:Artifact,
         prov:Collection,
         prov:Entity ;
     provext:qualifiedMembership [ a provext:Membership ;
-            provext:member data:2a63ee24a0e8e4b59a1f6e59f003d4201c3ecba3 ],
+            provext:member data:e6b6a83d9218e6cb73c53b7fb501615a47a84aaa ],
         [ a provext:Membership ;
-            provext:member data:e6b6a83d9218e6cb73c53b7fb501615a47a84aaa ] .
+            provext:member data:2a63ee24a0e8e4b59a1f6e59f003d4201c3ecba3 ] .
 
 id:74ee65c3-45e0-49ab-9086-fd0704308112 a prov:Agent,
         prov:SoftwareAgent ;
@@ -4271,25 +4271,25 @@ id:39aa9d6c-b92f-486d-9c56-5289ebc57918 a wfprov:WorkflowRun,
             prov:atTime "2026-09-23T08:26:24.309107"^^xsd:dateTime ;
             prov:hadActivity id:2eaf041b-2988-4cd3-bd1b-2c3f2028e2c8 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.578511"^^xsd:dateTime ;
-            prov:entity id:50b5b789-1882-4c70-9c6a-59f121c84204 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/toi> ],
+            prov:atTime "2026-09-23T08:26:24.577940"^^xsd:dateTime ;
+            prov:entity data:4c89b83017b6bf2fdefdc95f52a039255235ba37 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/collection> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T08:26:24.577548"^^xsd:dateTime ;
+            prov:entity id:9841304d-a79d-49fb-ba33-d05f45ce0443 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/cloud_cover> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T08:26:24.577974"^^xsd:dateTime ;
             prov:entity id:c03c3a8f-fd1a-4796-9014-0da5e9f7866d ;
             prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/delta> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.577940"^^xsd:dateTime ;
-            prov:entity data:4c89b83017b6bf2fdefdc95f52a039255235ba37 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/collection> ],
+            prov:atTime "2026-09-23T08:26:24.578511"^^xsd:dateTime ;
+            prov:entity id:50b5b789-1882-4c70-9c6a-59f121c84204 ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/toi> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T08:26:24.577508"^^xsd:dateTime ;
             prov:entity id:5226a207-b9d6-4693-b683-260e1f1d77cf ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/aoi> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T08:26:24.577548"^^xsd:dateTime ;
-            prov:entity id:9841304d-a79d-49fb-ba33-d05f45ce0443 ;
-            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/cloud_cover> ] ;
+            prov:hadRole <arcp://uuid,39aa9d6c-b92f-486d-9c56-5289ebc57918/workflow/packed.cwl#main/aoi> ] ;
     prov:startedAtTime "2026-09-23T08:26:24.309085"^^xsd:dateTime .
 
 
@@ -4355,7 +4355,7 @@ $defs:
   provenance:
     $ref: https://geolabs.github.io/bblocks-generic-provenance-profile/build/annotated/bbr/provenance/provenance/schema.yaml
   processTypeEntry:
-    $ref: https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
+    $ref: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
   w3cProvJsonLd:
     $ref: https://ogcincubator.github.io/bblocks-prov-jsonld-alt/build/annotated/ogc-utils/prov/w3c-prov-jsonld/schema.yaml
   execute:
@@ -5044,16 +5044,16 @@ x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
 x-bblocks-metadata:
   itemIdentifier: ospd.process-profiles.algae-bloom.select-products-sentinel2
-  register: https://geolabs.github.io/bblocks-process-profiles/build/register.json
+  register: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-11-27'
 
 ```
 
 Links to the schema:
 
-* YAML version: [schema.yaml](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/schema.json)
-* JSON version: [schema.json](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/schema.yaml)
+* YAML version: [schema.yaml](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/schema.json)
+* JSON version: [schema.json](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/schema.yaml)
 
 
 # JSON-LD Context
@@ -5524,13 +5524,13 @@ Links to the schema:
 ```
 
 You can find the full JSON-LD context here:
-[context.jsonld](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld)
+[context.jsonld](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/select-products-sentinel2/context.jsonld)
 
 
 # For developers
 
 The source code for this Building Block can be found in the following repository:
 
-* URL: [https://github.com/GeoLabs/bblocks-process-profiles](https://github.com/GeoLabs/bblocks-process-profiles)
+* URL: [https://github.com/ogcincubator/geolabs-bblocks-process-profiles](https://github.com/ogcincubator/geolabs-bblocks-process-profiles)
 * Path: `_sources/algae-bloom/select-products-sentinel2`
 

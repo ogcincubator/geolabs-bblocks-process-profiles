@@ -119,7 +119,7 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
   "id": "SAGA.pointcloud_tools.5",
   "title": "Point Cloud to Shapes",
   "description": "Point Cloud to Shapes",
@@ -187,8 +187,8 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ns1: <https://w3id.org/ogc/api/schema/> .
-@prefix ns2: <http://www.iana.org/assignments/> .
-@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns3: <http://www.iana.org/assignments/> .
 @prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
@@ -200,7 +200,7 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
     dcterms:title "Point Cloud to Shapes" ;
     rdfs:seeAlso [ rdfs:label "Execute End Point" ;
             dcterms:type "application/json" ;
-            ns2:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
+            ns3:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
             oa:hasTarget <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/SAGA.pointcloud_tools.5/execution> ] ;
     pp:version "1.0.0" ;
     proc:inputs [ ns4:POINTS [ dcterms:description "Points" ;
@@ -214,7 +214,7 @@ Live OGC API - Processes processDescription, normalised (ZOO-Project-internal fi
     proc:mutable false ;
     proc:outputTransmission "reference",
         "value" ;
-    proc:outputs [ ns3:SHAPES [ dcterms:description "Shapes" ;
+    proc:outputs [ ns2:SHAPES [ dcterms:description "Shapes" ;
                     dcterms:title "Shapes" ;
                     proc:schema [ ns1:oneOf [ proc:type "string" ;
                                     ns1:contentEncoding "base64" ;
@@ -361,7 +361,7 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
   "id": "SAGA.pointcloud_tools.5",
   "title": "Point Cloud to Shapes",
   "description": "Point Cloud to Shapes",
@@ -489,10 +489,10 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns1: <https://w3id.org/ogc/api/schema/> .
 @prefix ns2: <https://w3id.org/geolabs/ospd/generic-profiles/> .
-@prefix ns3: <https://w3id.org/ogc/api/schema/> .
-@prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
+@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
+@prefix ns4: <http://www.iana.org/assignments/> .
 @prefix ns5: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
@@ -507,10 +507,10 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
     dcterms:title "Point Cloud to Shapes" ;
     rdfs:seeAlso [ rdfs:label "Execute End Point" ;
             dcterms:type "application/json" ;
-            ns1:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
+            ns4:relation <http://www.opengis.net/def/rel/ogc/1.0/execute> ;
             oa:hasTarget <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/SAGA.pointcloud_tools.5/execution> ] ;
     pp:version "1.0.0" ;
-    proc:inputs [ ns4:POINTS [ dcterms:description "Points" ;
+    proc:inputs [ ns3:POINTS [ dcterms:description "Points" ;
                     dcterms:title "Points" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/point-cloud> ;
                     ns2:representation <https://w3id.org/geolabs/ospd/data-formats/representation/point-cloud-las> ;
@@ -521,18 +521,18 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
                         [ dcterms:title "Implementation Profile: Point cloud to shapes -- input `points`" ;
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/point-cloud-to-shapes/inputs/points> ;
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/implementation-input> ] ;
-                    proc:schema [ ns3:oneOf [ proc:type "string" ;
-                                    ns3:contentEncoding "base64" ;
-                                    ns3:contentMediaType "application/x-ogc-lasf" ] ] ] ] ;
+                    proc:schema [ ns1:oneOf [ proc:type "string" ;
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "application/x-ogc-lasf" ] ] ] ] ;
     proc:jobControlOptions "async-execute",
         "dismiss",
         "sync-execute" ;
-    proc:metadata [ dcterms:title "Generic Profile: Point cloud to features" ;
-            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/point-cloud-to-features> ;
-            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
-        [ dcterms:title "Process Concept: Point Cloud Processing" ;
+    proc:metadata [ dcterms:title "Process Concept: Point Cloud Processing" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/concept/point-cloud-processing> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/concept> ],
+        [ dcterms:title "Generic Profile: Point cloud to features" ;
+            proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/point-cloud-to-features> ;
+            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
         [ dcterms:title "Implementation Profile: Point cloud to shapes" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/point-cloud-to-shapes> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/implementation> ] ;
@@ -551,30 +551,30 @@ The same processDescription as OGC 14-065r1 Table 21 wants it at the Implementat
                         [ dcterms:title "Generic Profile: Point cloud to features -- output `result`" ;
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/point-cloud-to-features/outputs/result> ;
                             proc:role <https://w3id.org/geolabs/ospd/generic-profiles/role/generic-output> ] ;
-                    proc:schema [ ns3:oneOf [ proc:type "string" ;
-                                    ns3:contentEncoding "utf-8" ;
-                                    ns3:contentMediaType "text/xml" ],
-                                [ proc:type "object" ],
+                    proc:schema [ ns1:oneOf [ proc:type "string" ;
+                                    ns1:contentEncoding "utf-8" ;
+                                    ns1:contentMediaType "text/xml" ],
                                 [ proc:type "string" ;
-                                    ns3:contentEncoding "base64" ;
-                                    ns3:contentMediaType "application/vnd.google-earth.kml+xml" ] ] ] ] .
+                                    ns1:contentEncoding "base64" ;
+                                    ns1:contentMediaType "application/vnd.google-earth.kml+xml" ],
+                                [ proc:type "object" ] ] ] ] .
 
 
 ```
 
 
 ### process-type entry
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision, linking to its Implementation Profile.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision, linking to its Implementation Profile.
 #### json
 ```json
 {
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -582,61 +582,61 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     }
   ],
   "prefLabel": "Point Cloud to Shapes",
   "definition": "Point Cloud to Shapes",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#FeatureCollection",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/pre-processing"
@@ -665,14 +665,14 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -680,61 +680,61 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/specialisation-2026-11-10",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/specialisation-2026-11-10",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
-      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection.",
+      "description": "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-10T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/representation-2026-11-18",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/representation-2026-11-18",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-18T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"
     }
   ],
   "prefLabel": "Point Cloud to Shapes",
   "definition": "Point Cloud to Shapes",
-  "subClassOf": "https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes",
+  "subClassOf": "https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes",
   "usedEntityType": "http://www.opengis.net/ont/geosparql#Feature",
   "generatedEntityType": "http://www.opengis.net/ont/geosparql#FeatureCollection",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/pre-processing"
@@ -773,55 +773,55 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
 @prefix wfprov: <http://purl.org/wf4ever/wfprov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/addition> a rim:RegisterAction ;
-    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType rim:additionAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/d5-2026-11-09> a rim:RegisterAction ;
-    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
-    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/identifier-2026-11-17> a rim:RegisterAction ;
-    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
-    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:affectedProperty rim:objectIdentifier ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
-    rim:changeClassification rim:clarifyingChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/representation-2026-11-18> a rim:RegisterAction ;
-    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
-    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/specialisation-2026-11-10> a rim:RegisterAction ;
-    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection." ;
-    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
 <https://w3id.org/geolabs/ospd/process-profiles/process/pointcloud/SAGA.pointcloud_tools.5> rdfs:seeAlso <https://host1.tb.geonovum.geolabs.fr/ogc-api/processes/SAGA.pointcloud_tools.5> ;
     pp:version "1.0.0" .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes> a owl:Class,
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/addition> a rim:RegisterAction ;
+    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType rim:additionAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/d5-2026-11-09> a rim:RegisterAction ;
+    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
+    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/identifier-2026-11-17> a rim:RegisterAction ;
+    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes to https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
+    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:affectedProperty rim:objectIdentifier ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> ;
+    rim:changeClassification rim:clarifyingChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/representation-2026-11-18> a rim:RegisterAction ;
+    dcterms:description "processDescription: in processDescription.inherited.json, each input and output that has a data type now names its representations (representation), the df:Representation items of bblocks-data-formats that realize that data type in a format the deployment declares (decision of 2026-11-18). Classified substantive: the form in which a part of the entry is stated changes." ;
+    prov:startedAtTime "2026-11-18T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/specialisation-2026-11-10> a rim:RegisterAction ;
+    dcterms:description "subClassOf changes from https://w3id.org/ogc/rim/activity-type/ActivityType to https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes, the activity type of the operation in bblocks-generic-profiles (decision of 2026-11-10), with the same entity type(s): http://www.opengis.net/ont/geosparql#Feature, http://www.opengis.net/ont/geosparql#FeatureCollection." ;
+    prov:startedAtTime "2026-11-10T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes> a owl:Class,
         pp:ProcessType,
         acttype:ActivityType ;
-    rdfs:subClassOf <https://w3id.org/geolabs/ospd/generic-profiles/activity-type/point-cloud-to-shapes> ;
+    rdfs:subClassOf <https://w3id.org/ogc/ospd/activity-type/point-cloud-to-shapes> ;
     owl:sameAs <https://geolabs.github.io/bblocks-process-profiles/def/process-type/pointcloud/point-cloud-to-shapes> ;
     skos:definition "Point Cloud to Shapes" ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     skos:prefLabel "Point Cloud to Shapes" ;
     pp:deployment [ pp:processDescription <https://w3id.org/geolabs/ospd/process-profiles/process/pointcloud/SAGA.pointcloud_tools.5> ;
             pp:profile "ospd.process-profiles.pointcloud.point-cloud-to-shapes" ;
@@ -832,14 +832,14 @@ Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profile
     pp:phase <https://w3id.org/geolabs/ospd/process-profiles/phase/pre-processing> ;
     acttype:generatedEntityType geo:FeatureCollection ;
     acttype:usedEntityType geo:Feature ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/addition>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/d5-2026-11-09>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/identifier-2026-11-17>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/representation-2026-11-18>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes/actions/specialisation-2026-11-10> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/addition>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/d5-2026-11-09>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/identifier-2026-11-17>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/representation-2026-11-18>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes/actions/specialisation-2026-11-10> ;
     rim:inRegister pp:register ;
     rim:itemClass acttype:activityTypeItemClass ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/pointcloud/point-cloud-to-shapes"^^xsd:anyURI ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/pointcloud-point-cloud-to-shapes"^^xsd:anyURI ;
     rim:publicationStatus rim:published ;
     rim:validityStatus rim:invalid .
 
@@ -880,7 +880,7 @@ allOf:
       x-jsonld-vocab: https://w3id.org/geolabs/ospd/process-profiles/output/
 $defs:
   processTypeEntry:
-    $ref: https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
+    $ref: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
   inheritedProcessDescription:
     allOf:
     - $ref: https://geolabs.github.io/bblocks-ogcapi-processes/build/annotated/api/processes/part1/v1/schemas/process/schema.yaml
@@ -1389,16 +1389,16 @@ x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
 x-bblocks-metadata:
   itemIdentifier: ospd.process-profiles.pointcloud.point-cloud-to-shapes
-  register: https://geolabs.github.io/bblocks-process-profiles/build/register.json
+  register: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-11-27'
 
 ```
 
 Links to the schema:
 
-* YAML version: [schema.yaml](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/schema.json)
-* JSON version: [schema.json](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/schema.yaml)
+* YAML version: [schema.yaml](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/schema.json)
+* JSON version: [schema.json](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/schema.yaml)
 
 
 # JSON-LD Context
@@ -1869,13 +1869,13 @@ Links to the schema:
 ```
 
 You can find the full JSON-LD context here:
-[context.jsonld](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld)
+[context.jsonld](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/pointcloud/point-cloud-to-shapes/context.jsonld)
 
 
 # For developers
 
 The source code for this Building Block can be found in the following repository:
 
-* URL: [https://github.com/GeoLabs/bblocks-process-profiles](https://github.com/GeoLabs/bblocks-process-profiles)
+* URL: [https://github.com/ogcincubator/geolabs-bblocks-process-profiles](https://github.com/ogcincubator/geolabs-bblocks-process-profiles)
 * Path: `_sources/pointcloud/point-cloud-to-shapes`
 

@@ -70,7 +70,7 @@ The attachment of each CWL process is listed in `docs/ATTACHMENTS.md`.
 
 ## Process type (Activity 4)
 
-Registered ActivityType OWL class `https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
+Registered ActivityType OWL class `https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process` (`ospd.process-profiles.process-type`), proposed by GeoLabs and awaiting a register decision.
 
 ## Examples
 
@@ -258,7 +258,7 @@ OGC API - Processes processDescription derived from the CWL (manually corrected,
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "id": "algae-usecase-workflow-copernicus-process",
   "version": "2.1.0",
   "title": "Processing on Sentinel-2 bands to evaluate algae bloom.\n",
@@ -434,10 +434,10 @@ OGC API - Processes processDescription derived from the CWL (manually corrected,
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <https://w3id.org/ogc/api/schema/> .
-@prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
-@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns4: <http://schema.org/> .
+@prefix ns1: <http://schema.org/> .
+@prefix ns2: <https://w3id.org/ogc/api/schema/> .
+@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -455,92 +455,92 @@ to evaluate algae bloom for water quality assessment.
     dcterms:title """Processing on Sentinel-2 bands to evaluate algae bloom.
 """ ;
     pp:version "2.1.0" ;
-    proc:inputs [ ns3:product_url [ dcterms:description "" ;
+    proc:inputs [ ns4:product_url [ dcterms:description "" ;
                     dcterms:title "Sentinel-2 SAFE product S3 reference" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns3:s3_access_key [ dcterms:description "" ;
+            ns4:s3_access_key [ dcterms:description "" ;
                     dcterms:title "S3 access key required if found products are hosted on a protected S3 location." ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:writeOnly true ] ] ;
-            ns3:s3_secret_key [ dcterms:description "" ;
+                            ns2:writeOnly true ] ] ;
+            ns4:s3_secret_key [ dcterms:description "" ;
                     dcterms:title "S3 secret key required if found products are hosted on a protected S3 location." ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ;
-                            ns1:writeOnly true ] ] ] ;
+                            ns2:writeOnly true ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value [ a ns4:Person ;
-                    ns4:email "francis.charette-migneault@crim.ca" ;
-                    ns4:identifier "http://orcid.org/0000-0003-4862-3349" ;
-                    ns4:name "Francis Charette-Migneault" ] ;
-            proc:role schema:author ],
-        [ rdf:value "https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/se2waq/" ;
-            proc:role schema:isBasedOn ],
-        [ rdf:value """Processing on Sentinel-2 bands to evaluate algae bloom.
-""" ;
-            proc:role schema:name ],
+    proc:metadata [ rdf:value "https://gitlab.ogc.org/ogc/ogc-ospd" ;
+            proc:role schema:codeRepository ],
         [ rdf:value """Performs band calculation on Sentinel-2 product bands
 to evaluate algae bloom for water quality assessment.
 """ ;
             proc:role schema:description ],
+        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+            proc:role schema:license ],
         [ rdf:value "2.1.0" ;
             proc:role schema:softwareVersion ],
-        [ rdf:value "https://gitlab.ogc.org/ogc/ogc-ospd" ;
-            proc:role schema:codeRepository ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
-            proc:role schema:license ] ;
+        [ rdf:value """Processing on Sentinel-2 bands to evaluate algae bloom.
+""" ;
+            proc:role schema:name ],
+        [ rdf:value [ a ns1:Person ;
+                    ns1:email "francis.charette-migneault@crim.ca" ;
+                    ns1:identifier "http://orcid.org/0000-0003-4862-3349" ;
+                    ns1:name "Francis Charette-Migneault" ] ;
+            proc:role schema:author ],
+        [ rdf:value "https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/se2waq/" ;
+            proc:role schema:isBasedOn ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
-    proc:outputs [ ns2:chlorophyll_a [ dcterms:description "" ;
+    proc:outputs [ ns3:chlorophyll_a [ dcterms:description "" ;
                     dcterms:title "chlorophyll_a" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:chlorophyll_a_color [ dcterms:description "Pseudo-color representation of chlorophyll-a." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:chlorophyll_a_color [ dcterms:description "Pseudo-color representation of chlorophyll-a." ;
                     dcterms:title "chlorophyll_a_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:chlorophyll_a_plot [ dcterms:description "Plot representation of chlorophyll-a." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:chlorophyll_a_plot [ dcterms:description "Plot representation of chlorophyll-a." ;
                     dcterms:title "chlorophyll_a_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/png" ] ] ;
-            ns2:cyanobacteria [ dcterms:description "" ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/png" ] ] ;
+            ns3:cyanobacteria [ dcterms:description "" ;
                     dcterms:title "cyanobacteria" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:cyanobacteria_color [ dcterms:description "Pseudo-color representation of cyanobacteria." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:cyanobacteria_color [ dcterms:description "Pseudo-color representation of cyanobacteria." ;
                     dcterms:title "cyanobacteria_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:cyanobacteria_plot [ dcterms:description "Plot representation of cyanobacteria." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:cyanobacteria_plot [ dcterms:description "Plot representation of cyanobacteria." ;
                     dcterms:title "cyanobacteria_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/png" ] ] ;
-            ns2:turbidity [ dcterms:description "" ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/png" ] ] ;
+            ns3:turbidity [ dcterms:description "" ;
                     dcterms:title "turbidity" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:turbidity_color [ dcterms:description "Pseudo-color representation of turbidity." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:turbidity_color [ dcterms:description "Pseudo-color representation of turbidity." ;
                     dcterms:title "turbidity_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
-            ns2:turbidity_plot [ dcterms:description "Plot representation of turbidity." ;
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/tiff; application=geotiff" ] ] ;
+            ns3:turbidity_plot [ dcterms:description "Plot representation of turbidity." ;
                     dcterms:title "turbidity_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns1:contentEncoding "binary" ;
-                            ns1:contentMediaType "image/png" ] ] ] .
+                            ns2:contentEncoding "binary" ;
+                            ns2:contentMediaType "image/png" ] ] ] .
 
 
 ```
@@ -725,7 +725,7 @@ Unmodified output of the `eoap.cct.cwl-to-ogcprocess` jq transform.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "id": "algae-usecase-workflow-copernicus-process",
   "version": "2.1.0",
   "title": "Processing on Sentinel-2 bands to evaluate algae bloom.\n",
@@ -899,10 +899,10 @@ Unmodified output of the `eoap.cct.cwl-to-ogcprocess` jq transform.
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <http://schema.org/> .
+@prefix ns1: <https://w3id.org/ogc/api/schema/> .
 @prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
-@prefix ns3: <https://w3id.org/ogc/api/schema/> .
-@prefix ns4: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
+@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
+@prefix ns4: <http://schema.org/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -920,90 +920,90 @@ to evaluate algae bloom for water quality assessment.
     dcterms:title """Processing on Sentinel-2 bands to evaluate algae bloom.
 """ ;
     pp:version "2.1.0" ;
-    proc:inputs [ ns4:product_url [ dcterms:description "" ;
+    proc:inputs [ ns3:product_url [ dcterms:description "" ;
                     dcterms:title "Sentinel-2 SAFE product S3 reference" ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns4:s3_access_key [ dcterms:description "" ;
+            ns3:s3_access_key [ dcterms:description "" ;
                     dcterms:title "S3 access key required if found products are hosted on a protected S3 location." ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ;
-            ns4:s3_secret_key [ dcterms:description "" ;
+            ns3:s3_secret_key [ dcterms:description "" ;
                     dcterms:title "S3 secret key required if found products are hosted on a protected S3 location." ;
                     proc:maxOccurs 1 ;
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "string" ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value "https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/se2waq/" ;
-            proc:role schema:isBasedOn ],
-        [ rdf:value [ a ns1:Person ;
-                    ns1:email "francis.charette-migneault@crim.ca" ;
-                    ns1:identifier "http://orcid.org/0000-0003-4862-3349" ;
-                    ns1:name "Francis Charette-Migneault" ] ;
-            proc:role schema:author ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
-            proc:role schema:license ],
-        [ rdf:value """Processing on Sentinel-2 bands to evaluate algae bloom.
+    proc:metadata [ rdf:value """Processing on Sentinel-2 bands to evaluate algae bloom.
 """ ;
             proc:role schema:name ],
         [ rdf:value """Performs band calculation on Sentinel-2 product bands
 to evaluate algae bloom for water quality assessment.
 """ ;
             proc:role schema:description ],
-        [ rdf:value "2.1.0" ;
-            proc:role schema:softwareVersion ],
+        [ rdf:value [ a ns4:Person ;
+                    ns4:email "francis.charette-migneault@crim.ca" ;
+                    ns4:identifier "http://orcid.org/0000-0003-4862-3349" ;
+                    ns4:name "Francis Charette-Migneault" ] ;
+            proc:role schema:author ],
+        [ rdf:value "https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel-2/se2waq/" ;
+            proc:role schema:isBasedOn ],
         [ rdf:value "https://gitlab.ogc.org/ogc/ogc-ospd" ;
-            proc:role schema:codeRepository ] ;
+            proc:role schema:codeRepository ],
+        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+            proc:role schema:license ],
+        [ rdf:value "2.1.0" ;
+            proc:role schema:softwareVersion ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
     proc:outputs [ ns2:chlorophyll_a [ dcterms:description "" ;
                     dcterms:title "chlorophyll_a" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:chlorophyll_a_color [ dcterms:description "Pseudo-color representation of chlorophyll-a." ;
                     dcterms:title "chlorophyll_a_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:chlorophyll_a_plot [ dcterms:description "Plot representation of chlorophyll-a." ;
                     dcterms:title "chlorophyll_a_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/png" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/png" ] ] ;
             ns2:cyanobacteria [ dcterms:description "" ;
                     dcterms:title "cyanobacteria" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:cyanobacteria_color [ dcterms:description "Pseudo-color representation of cyanobacteria." ;
                     dcterms:title "cyanobacteria_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:cyanobacteria_plot [ dcterms:description "Plot representation of cyanobacteria." ;
                     dcterms:title "cyanobacteria_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/png" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/png" ] ] ;
             ns2:turbidity [ dcterms:description "" ;
                     dcterms:title "turbidity" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:turbidity_color [ dcterms:description "Pseudo-color representation of turbidity." ;
                     dcterms:title "turbidity_color" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/tiff; application=geotiff" ] ] ;
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/tiff; application=geotiff" ] ] ;
             ns2:turbidity_plot [ dcterms:description "Plot representation of turbidity." ;
                     dcterms:title "turbidity_plot" ;
                     proc:schema [ proc:type "string" ;
-                            ns3:contentEncoding "binary" ;
-                            ns3:contentMediaType "image/png" ] ] ] .
+                            ns1:contentEncoding "binary" ;
+                            ns1:contentMediaType "image/png" ] ] ] .
 
 
 ```
@@ -1032,7 +1032,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "processDescription": {
     "process": {
       "id": "algae-usecase-workflow-copernicus-process",
@@ -1083,7 +1083,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "inputs": {
     "product_url": "s3:///eodata/Sentinel-2/MSI/L2A/2019/07/01/S2A_MSIL2A_20190701T110621_N0212_R137_T29SPC_20190701T120906.SAFE",
     "s3_access_key": "<redacted>",
@@ -1154,7 +1154,7 @@ Part 2 deploy body: the execution unit is a link to the pinned CWL.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "chlorophyll_a": {
     "href": "https://ospd.example.org/ogc-api/jobs/algae-bloom-workflow-copernicus-process-0001/results/S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_chlorophyll_a.tiff",
     "type": "image/tiff; application=geotiff"
@@ -1223,7 +1223,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   {
     "id": "urn:example:run:algae-bloom:workflow-copernicus-process",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
     "startedAtTime": "2026-09-23T07:31:01Z",
     "used": [
       "urn:example:entity:workflow-copernicus-process:in:product_url",
@@ -1407,12 +1407,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:algae-bloom:workflow-copernicus-process",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
       "startedAtTime": "2026-09-23T07:31:01Z",
       "used": [
         "urn:example:entity:workflow-copernicus-process:in:product_url",
@@ -1694,7 +1694,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
         prov:Plan .
 
 <urn:example:run:algae-bloom:workflow-copernicus-process> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> ;
     prov:endedAtTime "2026-09-23T07:33:59+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process/package> ] ;
@@ -1720,7 +1720,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     "id": "urn:example:run:algae-bloom:workflow-copernicus-process",
     "type": "WorkflowRun",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
     "describedByWorkflow": "https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process/package",
     "wasEnactedBy": "urn:example:engine:cwltool-3.1.20260108082145",
     "status": "successful",
@@ -1872,12 +1872,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
   "run": {
     "id": "urn:example:run:algae-bloom:workflow-copernicus-process",
     "type": "WorkflowRun",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
     "describedByWorkflow": "https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process/package",
     "wasEnactedBy": "urn:example:engine:cwltool-3.1.20260108082145",
     "status": "successful",
@@ -2123,7 +2123,7 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 
 <urn:example:run:algae-bloom:workflow-copernicus-process> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process/package> ;
     wfprov:hadSubProcessRun <urn:example:run:algae-bloom:calculate-band>,
         <urn:example:run:algae-bloom:download-band-sentinel2-product-safe>,
@@ -2154,13 +2154,13 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### json
 ```json
 {
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -2168,39 +2168,39 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     }
   ],
   "prefLabel": "Processing on Sentinel-2 bands to evaluate algae bloom.",
   "definition": "Performs band calculation on Sentinel-2 product bands to evaluate algae bloom for water quality assessment.",
   "subClassOf": "https://w3id.org/ogc/rim/activity-type/ActivityType",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/data-retrieval",
@@ -2234,9 +2234,9 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     ]
   },
   "hasStep": [
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/download-band-sentinel2-product-safe",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/calculate-band",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/plot-image"
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-download-band-sentinel2-product-safe",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-calculate-band",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-plot-image"
   ],
   "correspondences": {
     "openeoEquivalence": {
@@ -2276,14 +2276,14 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
 #### jsonld
 ```jsonld
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
-  "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld",
+  "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
   "type": [
     "ProcessType",
     "owlClass",
     "ActivityType"
   ],
-  "objectIdentifier": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process",
+  "objectIdentifier": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process",
   "sameAs": "https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process",
   "itemClass": "https://w3id.org/ogc/rim/activity-type/activityTypeItemClass",
   "inRegister": "https://w3id.org/geolabs/ospd/process-profiles/register",
@@ -2291,39 +2291,39 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
   "publicationStatus": "published",
   "hasAction": [
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/addition",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/addition",
       "type": "RegisterAction",
       "actionType": "addition",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-09-22T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/d5-2026-11-09",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/d5-2026-11-09",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "substantive",
       "description": "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-09T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     },
     {
-      "id": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/identifier-2026-11-17",
+      "id": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/identifier-2026-11-17",
       "type": "RegisterAction",
       "actionType": "https://w3id.org/geolabs/ospd/process-profiles/amendmentAction",
       "changeClassification": "clarifying",
       "affectedProperty": "https://w3id.org/ogc/rim/objectIdentifier",
-      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
+      "description": "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes.",
       "proposer": "https://w3id.org/geolabs/ospd/org/geolabs",
       "startedAtTime": "2026-11-17T00:00:00Z",
-      "appliesTo": "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"
+      "appliesTo": "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"
     }
   ],
   "prefLabel": "Processing on Sentinel-2 bands to evaluate algae bloom.",
   "definition": "Performs band calculation on Sentinel-2 product bands to evaluate algae bloom for water quality assessment.",
   "subClassOf": "https://w3id.org/ogc/rim/activity-type/ActivityType",
-  "inScheme": "https://w3id.org/geolabs/ospd/process-profiles/process-type",
+  "inScheme": "https://w3id.org/ogc/ospd/geolabs/activity-type/scheme",
   "classification": {
     "phase": [
       "https://w3id.org/geolabs/ospd/process-profiles/phase/data-retrieval",
@@ -2357,9 +2357,9 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
     ]
   },
   "hasStep": [
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/download-band-sentinel2-product-safe",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/calculate-band",
-    "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/plot-image"
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-download-band-sentinel2-product-safe",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-calculate-band",
+    "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-plot-image"
   ],
   "correspondences": {
     "openeoEquivalence": {
@@ -2421,46 +2421,46 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
             ns1:relation <http://www.opengis.net/def/rel/ogc/1.0/executionUnit> ;
             oa:hasTarget <https://github.com/crim-ca/ogc-ospd-phase1/raw/5edd4ec4cbd21e5fceb7c3f4b6c5d0ce809a57ea/ogc_app_pkg/algae-usecase-workflow-copernicus-process.cwl> ] .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/addition> a rim:RegisterAction ;
-    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType rim:additionAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/d5-2026-11-09> a rim:RegisterAction ;
-    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
-    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
-    rim:changeClassification rim:substantiveChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/identifier-2026-11-17> a rim:RegisterAction ;
-    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
-    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
-    rim:actionType pp:amendmentAction ;
-    rim:affectedProperty rim:objectIdentifier ;
-    rim:appliesTo <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> ;
-    rim:changeClassification rim:clarifyingChange ;
-    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
-
 <https://w3id.org/geolabs/ospd/process-profiles/process/algae-bloom/algae-usecase-workflow-copernicus-process> rdfs:seeAlso <https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process> ;
     pp:version "2.1.0" .
 
-<https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process> a owl:Class,
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/addition> a rim:RegisterAction ;
+    prov:startedAtTime "2026-09-22T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType rim:additionAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/d5-2026-11-09> a rim:RegisterAction ;
+    dcterms:description "Decision D5: the meaning of the type (prefLabel, definition, subClassOf) is kept apart from the rest. The six-phase position moves from skos:broader to pp:phase (classification); profile, processDescription and provenanceClass move to a node of their own (pp:deployment); the openEO correspondences are grouped apart. The plan was already a node of its own." ;
+    prov:startedAtTime "2026-11-09T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> ;
+    rim:changeClassification rim:substantiveChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/identifier-2026-11-17> a rim:RegisterAction ;
+    dcterms:description "The object identifier of this item moves from https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process to https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process, which resolves through w3id.org (decision of 2026-11-17); the register actions of the item move with it, under https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/. The old IRI is kept as owl:sameAs. The content of the item is unchanged. Classified clarifying: the item is the same, only its identifier changes." ;
+    prov:startedAtTime "2026-11-17T00:00:00+00:00"^^xsd:dateTime ;
+    rim:actionType pp:amendmentAction ;
+    rim:affectedProperty rim:objectIdentifier ;
+    rim:appliesTo <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> ;
+    rim:changeClassification rim:clarifyingChange ;
+    rim:proposer <https://w3id.org/geolabs/ospd/org/geolabs> .
+
+<https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process> a owl:Class,
         pp:ProcessType,
         acttype:ActivityType ;
     rdfs:subClassOf acttype:ActivityType ;
     owl:sameAs <https://geolabs.github.io/bblocks-process-profiles/def/process-type/algae-bloom/workflow-copernicus-process> ;
     skos:definition "Performs band calculation on Sentinel-2 product bands to evaluate algae bloom for water quality assessment." ;
-    skos:inScheme pp:process-type ;
+    skos:inScheme <https://w3id.org/ogc/ospd/geolabs/activity-type/scheme> ;
     skos:prefLabel "Processing on Sentinel-2 bands to evaluate algae bloom." ;
     pp:deployment [ pp:processDescription <https://w3id.org/geolabs/ospd/process-profiles/process/algae-bloom/algae-usecase-workflow-copernicus-process> ;
             pp:profile "ospd.process-profiles.algae-bloom.workflow-copernicus-process" ;
             pp:provenanceClass wfprov:WorkflowRun ] ;
-    pp:hasStep <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/calculate-band>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/download-band-sentinel2-product-safe>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/plot-image> ;
+    pp:hasStep <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-calculate-band>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-download-band-sentinel2-product-safe>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-plot-image> ;
     pp:openeoEquivalence [ pp:decomposition ( [ pp:equivalenceLevel "closeMatch" ;
                         pp:openeo "ogc.openeo.processes.cubes.filter_bands",
                             "ogc.openeo.processes.cubes.load_collection" ;
@@ -2476,12 +2476,12 @@ W3C PROV chain validated against `ogc.bbr.provenance.provenance`.
         <https://w3id.org/geolabs/ospd/process-profiles/phase/export-aggregation>,
         <https://w3id.org/geolabs/ospd/process-profiles/phase/scientific-computation> ;
     pp:plan <https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-copernicus-process/package> ;
-    rim:hasAction <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/addition>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/d5-2026-11-09>,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process/actions/identifier-2026-11-17> ;
+    rim:hasAction <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/addition>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/d5-2026-11-09>,
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process/actions/identifier-2026-11-17> ;
     rim:inRegister pp:register ;
     rim:itemClass acttype:activityTypeItemClass ;
-    rim:objectIdentifier "https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-copernicus-process"^^xsd:anyURI ;
+    rim:objectIdentifier "https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-copernicus-process"^^xsd:anyURI ;
     rim:publicationStatus rim:published ;
     rim:validityStatus rim:invalid .
 
@@ -6644,13 +6644,13 @@ id:29f23348-9547-4fef-b002-ceefd5b2471b a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
-            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%2525252520process/cyanobacteria_color> ],
-        [ a prov:Generation ;
             prov:activity id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 ;
             prov:atTime "2026-09-23T09:33:51.697961"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/output_file> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/output_file> ],
+        [ a prov:Generation ;
+            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
+            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%2525252520process/cyanobacteria_color> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:b42b9a24d33c0b4d0dd3f9942c1c30b83eef37c1 ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_cyanobacteria_color.tif" ;
@@ -6661,13 +6661,13 @@ id:3b413d9a-adab-454b-8670-0cf37423eec6 a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
-            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252525252525252520process/turbidity_plot> ],
-        [ a prov:Generation ;
             prov:activity id:5805a5d2-d626-4eee-a0c2-b4167521a820 ;
             prov:atTime "2026-09-23T09:33:56.221505"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_plot> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_plot> ],
+        [ a prov:Generation ;
+            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
+            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252525252525252520process/turbidity_plot> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:92c53811eb6d7bad871be5ebee515b4f95e0336a ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_turbidity_plot.png" ;
@@ -6678,13 +6678,13 @@ id:7e671680-4e90-4584-89b1-36260f670af1 a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 ;
-            prov:atTime "2026-09-23T09:33:51.697961"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/output_plot> ],
-        [ a prov:Generation ;
             prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
             prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252525252520process/cyanobacteria_plot> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252525252520process/cyanobacteria_plot> ],
+        [ a prov:Generation ;
+            prov:activity id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 ;
+            prov:atTime "2026-09-23T09:33:51.697961"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/output_plot> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:1b832fde3fc0d94955508d006d745a0a9e9b9596 ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_cyanobacteria_plot.png" ;
@@ -6712,13 +6712,13 @@ id:a9c95e1a-ef39-4627-8292-d1020e85dfa1 a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
-            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%2525252525252520process/turbidity_color> ],
-        [ a prov:Generation ;
             prov:activity id:5805a5d2-d626-4eee-a0c2-b4167521a820 ;
             prov:atTime "2026-09-23T09:33:56.221505"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_file> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_file> ],
+        [ a prov:Generation ;
+            prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
+            prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%2525252525252520process/turbidity_color> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:823dc9c0e24073601b98c7ac80d545355715c6f5 ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_turbidity_color.tif" ;
@@ -6729,13 +6729,13 @@ id:ed443e92-82d0-40c9-b63e-724fba739364 a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:6a328b3b-9e05-4b3b-94c1-551257cc1214 ;
-            prov:atTime "2026-09-23T09:33:59.271268"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/output_plot> ],
-        [ a prov:Generation ;
             prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
             prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252520process/chlorophyll_a_plot> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%252520process/chlorophyll_a_plot> ],
+        [ a prov:Generation ;
+            prov:activity id:6a328b3b-9e05-4b3b-94c1-551257cc1214 ;
+            prov:atTime "2026-09-23T09:33:59.271268"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/output_plot> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:9cf89d0572c2a7632f7e096b040d37f8a99b4307 ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_chlorophyll_a_plot.png" ;
@@ -6976,10 +6976,10 @@ id:0fbabdc1-ddb9-4c88-99d2-7b53d77c7c07 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/calculate_chlorophyll_a" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a> ],
+            prov:agent id:d9e8b09a-c16c-484e-9bc9-27c25011460a ],
         [ a prov:Association ;
-            prov:agent id:d9e8b09a-c16c-484e-9bc9-27c25011460a ] ;
+            prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a> ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:31:50.757388"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -6987,117 +6987,117 @@ id:0fbabdc1-ddb9-4c88-99d2-7b53d77c7c07 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:48.321511"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328925"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328828"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_z> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328713"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_e> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328916"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_y> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.327842"^^xsd:dateTime ;
-            prov:entity id:fcc8bc22-4c42-45a2-a828-ef8de070904e ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_c> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_p> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328808"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_n> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328852"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328799"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_r> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328672"^^xsd:dateTime ;
-            prov:entity data:a67be08b0183aa19f78701cd7fb864462a08af4c ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/name> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328843"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_q> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_m> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328723"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_f> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328880"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328819"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_u> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328781"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_k> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328889"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_v> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328828"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_p> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_o> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328703"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_d> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328735"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328772"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_g> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328790"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_l> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_j> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328861"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_s> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328772"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328907"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_j> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_x> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.327798"^^xsd:dateTime ;
-            prov:entity id:6e735750-bb9c-4417-b20e-f7ddb07df649 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_a> ],
+            prov:atTime "2026-09-23T09:31:48.328852"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_r> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.327842"^^xsd:dateTime ;
+            prov:entity id:fcc8bc22-4c42-45a2-a828-ef8de070904e ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_c> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328390"^^xsd:dateTime ;
             prov:entity data:c6f40f302effca33768fc256bbb5dedaca044174 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/calc> ],
         [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328713"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_e> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328880"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_u> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328735"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_g> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.327798"^^xsd:dateTime ;
+            prov:entity id:6e735750-bb9c-4417-b20e-f7ddb07df649 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_a> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328843"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_q> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328898"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_w> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328747"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328925"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_h> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_z> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328819"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328916"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_o> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_y> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328761"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_i> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328907"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328871"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_x> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_t> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328799"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328747"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_m> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_h> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328790"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_l> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328889"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_v> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:48.328672"^^xsd:dateTime ;
+            prov:entity data:a67be08b0183aa19f78701cd7fb864462a08af4c ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/name> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:48.328691"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_b> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:48.328871"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:48.328781"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_t> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/band_k> ] .
 
 id:136d036c-1194-4d69-b3c7-538ad435fe46 a prov:Agent,
         prov:SoftwareAgent ;
@@ -7119,17 +7119,9 @@ id:15bb5476-8c6a-4c0d-85ac-0ff7f4765451 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:06.038809"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:06.088743"^^xsd:dateTime ;
-            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/s3_secret_key> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:06.088513"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/s3_access_key> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:06.088207"^^xsd:dateTime ;
-            prov:entity data:6e0ff3f48a8e5ea3d6694c8c7ad596728e98090b ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/resolution> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:06.088793"^^xsd:dateTime ;
             prov:entity id:e882c92a-6411-4b82-aae7-70be694c29d7 ;
@@ -7139,9 +7131,17 @@ id:15bb5476-8c6a-4c0d-85ac-0ff7f4765451 a wfprov:ProcessRun,
             prov:entity data:7c5d11a451cde788be37383d50239d7672a8cb1f ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/band> ],
         [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:06.088743"^^xsd:dateTime ;
+            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/s3_secret_key> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:06.087923"^^xsd:dateTime ;
             prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/product_url> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/product_url> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:06.088207"^^xsd:dateTime ;
+            prov:entity data:6e0ff3f48a8e5ea3d6694c8c7ad596728e98090b ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_10m/resolution> ] .
 
 id:1855b873-514a-46e8-85f9-7e6fdd5c1c12 a wf4ever:File,
         wfprov:Artifact,
@@ -7169,10 +7169,10 @@ id:1f7c9599-10e3-4a9f-a64b-c333d730ff68 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/download_b04_10m" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:271d494f-4cd0-47bc-86d6-bcd7da4a7ff9 ],
-        [ a prov:Association ;
             prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m> ] ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m> ],
+        [ a prov:Association ;
+            prov:agent id:271d494f-4cd0-47bc-86d6-bcd7da4a7ff9 ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:31:20.357689"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -7180,29 +7180,29 @@ id:1f7c9599-10e3-4a9f-a64b-c333d730ff68 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:13.105700"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:13.111444"^^xsd:dateTime ;
-            prov:entity data:ee59b16f9fd43ef6b27fa343095d5284d49bddd0 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/band> ],
+            prov:atTime "2026-09-23T09:31:13.112514"^^xsd:dateTime ;
+            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/s3_secret_key> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:13.112207"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/s3_access_key> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:13.112514"^^xsd:dateTime ;
-            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/s3_secret_key> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:13.112573"^^xsd:dateTime ;
             prov:entity id:a16a5d61-1192-43b9-8be3-6f546af4ccdd ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/debug> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:13.111723"^^xsd:dateTime ;
+            prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/product_url> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:13.111934"^^xsd:dateTime ;
             prov:entity data:6e0ff3f48a8e5ea3d6694c8c7ad596728e98090b ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/resolution> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:13.111723"^^xsd:dateTime ;
-            prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/product_url> ] .
+            prov:atTime "2026-09-23T09:31:13.111444"^^xsd:dateTime ;
+            prov:entity data:ee59b16f9fd43ef6b27fa343095d5284d49bddd0 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b04_10m/band> ] .
 
 id:271d494f-4cd0-47bc-86d6-bcd7da4a7ff9 a prov:Agent,
         prov:SoftwareAgent ;
@@ -7229,6 +7229,10 @@ id:489bffb3-47ea-4505-8a69-fb23eacf14a1 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:20.403484"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:20.410382"^^xsd:dateTime ;
+            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/s3_secret_key> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:20.410192"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/s3_access_key> ],
@@ -7237,21 +7241,17 @@ id:489bffb3-47ea-4505-8a69-fb23eacf14a1 a wfprov:ProcessRun,
             prov:entity data:0e25362cc531cdfa5fe7478737037da2ab1c4b2f ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/band> ],
         [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:20.409713"^^xsd:dateTime ;
+            prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/product_url> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:20.410426"^^xsd:dateTime ;
             prov:entity id:fbda755c-26d7-4213-8ac3-437112f3f27a ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/debug> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:20.409969"^^xsd:dateTime ;
             prov:entity data:ccd4d27929279b55bfa676ddddbe7b67aa8d9ce5 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/resolution> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:20.409713"^^xsd:dateTime ;
-            prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/product_url> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:20.410382"^^xsd:dateTime ;
-            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/s3_secret_key> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b01_60m/resolution> ] .
 
 id:5001cc2f-8b7b-4b93-9043-8ce09886304f a prov:Agent .
 
@@ -7272,10 +7272,10 @@ id:63513262-cbe0-42d8-a5b8-843eba63ae68 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/calculate_turbidity" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity> ],
+            prov:agent id:e9c353d3-6b40-4b92-becb-8bb1decc76b7 ],
         [ a prov:Association ;
-            prov:agent id:e9c353d3-6b40-4b92-becb-8bb1decc76b7 ] ;
+            prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity> ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:31:34.569516"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -7283,29 +7283,29 @@ id:63513262-cbe0-42d8-a5b8-843eba63ae68 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:32.238304"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.278743"^^xsd:dateTime ;
-            prov:entity id:fcc8bc22-4c42-45a2-a828-ef8de070904e ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_c> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279816"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279711"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_n> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279843"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_q> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.278687"^^xsd:dateTime ;
-            prov:entity id:6e735750-bb9c-4417-b20e-f7ddb07df649 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_a> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_d> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279806"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_m> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279872"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279699"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_t> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_b> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.278743"^^xsd:dateTime ;
+            prov:entity id:fcc8bc22-4c42-45a2-a828-ef8de070904e ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_c> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279733"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_f> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279921"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_y> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279826"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
@@ -7315,85 +7315,85 @@ id:63513262-cbe0-42d8-a5b8-843eba63ae68 a wfprov:ProcessRun,
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_j> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279899"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_w> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279751"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_h> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279733"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_f> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279711"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_d> ],
+            prov:atTime "2026-09-23T09:31:32.279679"^^xsd:dateTime ;
+            prov:entity data:cf72a11e7365073ae3c966029d357f3e9b82af8a ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/name> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279882"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_u> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279861"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279835"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_s> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_p> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279722"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279899"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_e> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_w> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279934"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279872"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_z> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_t> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279843"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_q> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279908"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_x> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279742"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_g> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279891"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_v> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279699"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_b> ],
+            prov:atTime "2026-09-23T09:31:32.278687"^^xsd:dateTime ;
+            prov:entity id:6e735750-bb9c-4417-b20e-f7ddb07df649 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_a> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279760"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_i> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279921"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279816"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_y> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_n> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279852"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279722"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_r> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279781"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_k> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279679"^^xsd:dateTime ;
-            prov:entity data:cf72a11e7365073ae3c966029d357f3e9b82af8a ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/name> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279388"^^xsd:dateTime ;
-            prov:entity data:81e487db73b1725c362decd3aac3a2c13f86d595 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/calc> ],
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_e> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:32.279795"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_l> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:32.279835"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:32.279751"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_p> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_h> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279742"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_g> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279781"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_k> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279934"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_z> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279891"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_v> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279852"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_r> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279388"^^xsd:dateTime ;
+            prov:entity data:81e487db73b1725c362decd3aac3a2c13f86d595 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/calc> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:32.279861"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_turbidity/band_s> ] .
 
 id:697c2f54-7c7d-4e14-8900-d1e42db3a142 a prov:Agent,
         prov:SoftwareAgent ;
@@ -7423,9 +7423,21 @@ id:74e5b6d2-7e78-4e78-9028-bec1988305d6 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:29.717898"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:29.724989"^^xsd:dateTime ;
+            prov:entity id:ee76b2e7-fa78-416c-982a-0034be8e3618 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/debug> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:29.723838"^^xsd:dateTime ;
             prov:entity data:7c5d11a451cde788be37383d50239d7672a8cb1f ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/band> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:29.724514"^^xsd:dateTime ;
+            prov:entity data:ccd4d27929279b55bfa676ddddbe7b67aa8d9ce5 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/resolution> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:29.724936"^^xsd:dateTime ;
+            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/s3_secret_key> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:29.724260"^^xsd:dateTime ;
             prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
@@ -7433,31 +7445,19 @@ id:74e5b6d2-7e78-4e78-9028-bec1988305d6 a wfprov:ProcessRun,
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:29.724732"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/s3_access_key> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:29.724989"^^xsd:dateTime ;
-            prov:entity id:ee76b2e7-fa78-416c-982a-0034be8e3618 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/debug> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:29.724936"^^xsd:dateTime ;
-            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/s3_secret_key> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:29.724514"^^xsd:dateTime ;
-            prov:entity data:ccd4d27929279b55bfa676ddddbe7b67aa8d9ce5 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/resolution> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b03_60m/s3_access_key> ] .
 
 id:7fb56c04-4cb6-45f5-923c-390c6520ae3a a wf4ever:File,
         wfprov:Artifact,
         prov:Entity ;
     prov:qualifiedGeneration [ a prov:Generation ;
-            prov:activity id:0fbabdc1-ddb9-4c88-99d2-7b53d77c7c07 ;
-            prov:atTime "2026-09-23T09:31:50.757395"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/result> ],
-        [ a prov:Generation ;
             prov:activity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ;
             prov:atTime "2026-09-23T09:33:59.283154"^^xsd:dateTime ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%20process/chlorophyll_a> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/workflow%20process/chlorophyll_a> ],
+        [ a prov:Generation ;
+            prov:activity id:0fbabdc1-ddb9-4c88-99d2-7b53d77c7c07 ;
+            prov:atTime "2026-09-23T09:31:50.757395"^^xsd:dateTime ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_chlorophyll_a/result> ] ;
     provext:qualifiedSpecialization [ a provext:Specialization ;
             provext:generalEntity data:3b00d9df28c7548e79088d660b1d416953bdb464 ] ;
     cwlprov:basename "S2A_MSIL2A_20190701T110621_N0500_R137_T29SPC_20230604T023542_chlorophyll_a.tiff" ;
@@ -7521,10 +7521,10 @@ id:f0b22113-c4b4-451a-894f-30fc14eafc60 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/calculate_cyanobacteria" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:e268cc0e-1073-422f-af40-acfe6b7db163 ],
-        [ a prov:Association ;
             prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria> ] ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria> ],
+        [ a prov:Association ;
+            prov:agent id:e268cc0e-1073-422f-af40-acfe6b7db163 ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:31:48.067683"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -7532,17 +7532,101 @@ id:f0b22113-c4b4-451a-894f-30fc14eafc60 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:34.582528"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596626"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_v> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:34.596558"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_o> ],
         [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596492"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_j> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596518"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_k> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596567"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_p> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596452"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_f> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596594"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_s> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596549"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_n> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596585"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_r> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.594405"^^xsd:dateTime ;
+            prov:entity id:b379cd45-e93d-43eb-902f-df573b67ccf0 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_b> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596530"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_l> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.594422"^^xsd:dateTime ;
+            prov:entity id:f1093031-b0f1-4f09-bf38-f001b51a13e5 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_c> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596626"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_v> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596667"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_z> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596397"^^xsd:dateTime ;
+            prov:entity data:915294efd60b642abdf0ab2947e15fbb5d702a7e ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/name> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596606"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_t> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596463"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_g> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596540"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_m> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.594359"^^xsd:dateTime ;
+            prov:entity id:55c5cc1e-5f73-4878-8a63-f5d1ab235cb6 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_a> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596648"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_x> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:34.596635"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_w> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596658"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_y> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596025"^^xsd:dateTime ;
+            prov:entity data:a87dac8429196320690ec2c17ae2c00532d9e957 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/calc> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596576"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_q> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:34.596433"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_e> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:34.596483"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
@@ -7552,97 +7636,13 @@ id:f0b22113-c4b4-451a-894f-30fc14eafc60 a wfprov:ProcessRun,
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_u> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596452"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_f> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596658"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_y> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.594359"^^xsd:dateTime ;
-            prov:entity id:55c5cc1e-5f73-4878-8a63-f5d1ab235cb6 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_a> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596492"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_j> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596397"^^xsd:dateTime ;
-            prov:entity data:915294efd60b642abdf0ab2947e15fbb5d702a7e ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/name> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596576"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_q> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.594422"^^xsd:dateTime ;
-            prov:entity id:f1093031-b0f1-4f09-bf38-f001b51a13e5 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_c> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596463"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_g> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596606"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_t> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596648"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_x> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596594"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_s> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596518"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_k> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596585"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_r> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596025"^^xsd:dateTime ;
-            prov:entity data:a87dac8429196320690ec2c17ae2c00532d9e957 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/calc> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596567"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_p> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.594405"^^xsd:dateTime ;
-            prov:entity id:b379cd45-e93d-43eb-902f-df573b67ccf0 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_b> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596667"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_z> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596433"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_e> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596473"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_h> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596540"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_m> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596549"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_n> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:34.596418"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_d> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:34.596530"^^xsd:dateTime ;
+            prov:atTime "2026-09-23T09:31:34.596473"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_l> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/calculate_cyanobacteria/band_h> ] .
 
 id:f1093031-b0f1-4f09-bf38-f001b51a13e5 a wf4ever:File,
         wfprov:Artifact,
@@ -7672,17 +7672,17 @@ id:fabfd56f-08a1-4eb4-b698-a069c9e9edb8 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:23.033156"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:23.049716"^^xsd:dateTime ;
-            prov:entity data:36dea452bfe795afb42cf14b59c82a3127598281 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/band> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:23.053767"^^xsd:dateTime ;
-            prov:entity id:b509d8cc-cc7b-4fdf-88aa-f13c8d9b47c5 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/debug> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:23.052690"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/s3_access_key> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:23.052004"^^xsd:dateTime ;
+            prov:entity data:6e0ff3f48a8e5ea3d6694c8c7ad596728e98090b ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/resolution> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:23.049716"^^xsd:dateTime ;
+            prov:entity data:36dea452bfe795afb42cf14b59c82a3127598281 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/band> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:23.050787"^^xsd:dateTime ;
             prov:entity data:5e7cb55727e375cb72dac733c05c4c81c30ffaae ;
@@ -7692,9 +7692,9 @@ id:fabfd56f-08a1-4eb4-b698-a069c9e9edb8 a wfprov:ProcessRun,
             prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/s3_secret_key> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:23.052004"^^xsd:dateTime ;
-            prov:entity data:6e0ff3f48a8e5ea3d6694c8c7ad596728e98090b ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/resolution> ] .
+            prov:atTime "2026-09-23T09:31:23.053767"^^xsd:dateTime ;
+            prov:entity id:b509d8cc-cc7b-4fdf-88aa-f13c8d9b47c5 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/download_b02_10m/debug> ] .
 
 id:fbda755c-26d7-4213-8ac3-437112f3f27a a prov:Entity ;
     prov:value false .
@@ -7711,10 +7711,10 @@ id:5805a5d2-d626-4eee-a0c2-b4167521a820 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/plot_turbidity" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:6a564363-742d-4015-b71b-70001b3a39ff ],
-        [ a prov:Association ;
             prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity> ] ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity> ],
+        [ a prov:Association ;
+            prov:agent id:6a564363-742d-4015-b71b-70001b3a39ff ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:33:56.221490"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -7722,17 +7722,17 @@ id:5805a5d2-d626-4eee-a0c2-b4167521a820 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:33:51.980880"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:51.988466"^^xsd:dateTime ;
-            prov:entity data:34bd4f200813f30333e40ecb55d1a316cf2da8af ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_name> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:33:51.987879"^^xsd:dateTime ;
             prov:entity data:2b0824b4ba24b098adc7ce01881499891c48d2ea ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/color_scale> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:51.988984"^^xsd:dateTime ;
-            prov:entity data:1edf82bd141d9e642e6ec01d71e53d8107df885c ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/plot_name> ],
+            prov:atTime "2026-09-23T09:33:51.989423"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/clip_max> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:33:51.988466"^^xsd:dateTime ;
+            prov:entity data:34bd4f200813f30333e40ecb55d1a316cf2da8af ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/output_name> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:33:51.989440"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
@@ -7742,13 +7742,13 @@ id:5805a5d2-d626-4eee-a0c2-b4167521a820 a wfprov:ProcessRun,
             prov:entity data:6a9b80ab0cf720811aa23e47d7915bf82f03f56c ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/plot_title> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:51.989423"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/clip_max> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:33:51.987923"^^xsd:dateTime ;
             prov:entity id:0a64bae7-5f25-441b-b114-51f6437fb00f ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/input_image> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/input_image> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:33:51.988984"^^xsd:dateTime ;
+            prov:entity data:1edf82bd141d9e642e6ec01d71e53d8107df885c ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_turbidity/plot_name> ] .
 
 id:6a328b3b-9e05-4b3b-94c1-551257cc1214 a wfprov:ProcessRun,
         prov:Activity ;
@@ -7769,17 +7769,13 @@ id:6a328b3b-9e05-4b3b-94c1-551257cc1214 a wfprov:ProcessRun,
             prov:entity data:53dc86e3cbc21ff9ef3ae5a5a8cc9f7d1a9942c8 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/color_scale> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:56.248701"^^xsd:dateTime ;
-            prov:entity data:6f7a2e56416e7ae7128bf930d39e5c26ca53c5d7 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/output_name> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:56.249875"^^xsd:dateTime ;
-            prov:entity cwlprov:None ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/clip_max> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:33:56.249891"^^xsd:dateTime ;
             prov:entity cwlprov:None ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/clip_min> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:33:56.249375"^^xsd:dateTime ;
+            prov:entity data:f1a11aea9cfbd38e6dbda7e14c05bf9addcd2248 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/plot_name> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:33:56.248008"^^xsd:dateTime ;
             prov:entity id:7fb56c04-4cb6-45f5-923c-390c6520ae3a ;
@@ -7789,9 +7785,13 @@ id:6a328b3b-9e05-4b3b-94c1-551257cc1214 a wfprov:ProcessRun,
             prov:entity data:e059662a461e5d1b245f555149febc699f42b537 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/plot_title> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:33:56.249375"^^xsd:dateTime ;
-            prov:entity data:f1a11aea9cfbd38e6dbda7e14c05bf9addcd2248 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/plot_name> ] .
+            prov:atTime "2026-09-23T09:33:56.249875"^^xsd:dateTime ;
+            prov:entity cwlprov:None ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/clip_max> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:33:56.248701"^^xsd:dateTime ;
+            prov:entity data:6f7a2e56416e7ae7128bf930d39e5c26ca53c5d7 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_chlorophyll_a/output_name> ] .
 
 id:6e735750-bb9c-4417-b20e-f7ddb07df649 a wf4ever:File,
         wfprov:Artifact,
@@ -7810,10 +7810,10 @@ id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 a wfprov:ProcessRun,
         prov:Activity ;
     rdfs:label "Run of workflow/packed.cwl#main/plot_cyanobacteria" ;
     prov:qualifiedAssociation [ a prov:Association ;
-            prov:agent id:97e3cfc5-acf5-4568-8df6-99615db81d5f ],
-        [ a prov:Association ;
             prov:agent id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ;
-            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria> ] ;
+            prov:hadPlan <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria> ],
+        [ a prov:Association ;
+            prov:agent id:97e3cfc5-acf5-4568-8df6-99615db81d5f ] ;
     prov:qualifiedEnd [ a prov:End ;
             prov:atTime "2026-09-23T09:33:51.697918"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
@@ -7821,6 +7821,10 @@ id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:50.769647"^^xsd:dateTime ;
             prov:hadActivity id:0470b6f9-f5c0-484c-bb2e-534806f95d65 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:50.803703"^^xsd:dateTime ;
+            prov:entity id:73af567d-64fb-4113-9d5d-24a98b4a23d5 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/clip_max> ],
+        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:50.804251"^^xsd:dateTime ;
             prov:entity data:1370052da0755d73768c0c75500107d3759bcc2d ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/color_scale> ],
@@ -7828,10 +7832,6 @@ id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 a wfprov:ProcessRun,
             prov:atTime "2026-09-23T09:31:50.804535"^^xsd:dateTime ;
             prov:entity data:8655751d19f645dec4f65b6bb306877a7180a3b2 ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/output_name> ],
-        [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:50.804275"^^xsd:dateTime ;
-            prov:entity id:1855b873-514a-46e8-85f9-7e6fdd5c1c12 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/input_image> ],
         [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:50.803738"^^xsd:dateTime ;
             prov:entity id:8fc8d4c9-0d3d-43d8-8e04-1fb53d64f191 ;
@@ -7841,13 +7841,13 @@ id:f5c0b341-97fb-484c-9f8c-0646f0c63e86 a wfprov:ProcessRun,
             prov:entity data:a15e03a530b917f396df0bd7bf919d2f342d7ecf ;
             prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/plot_name> ],
         [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:50.803703"^^xsd:dateTime ;
-            prov:entity id:73af567d-64fb-4113-9d5d-24a98b4a23d5 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/clip_max> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:50.805055"^^xsd:dateTime ;
             prov:entity data:4ad2eab867b3280cabc93a14c615ab97b6b6575e ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/plot_title> ] .
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/plot_title> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:50.804275"^^xsd:dateTime ;
+            prov:entity id:1855b873-514a-46e8-85f9-7e6fdd5c1c12 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/plot_cyanobacteria/input_image> ] .
 
 id:fcc8bc22-4c42-45a2-a828-ef8de070904e a wf4ever:File,
         wfprov:Artifact,
@@ -7899,13 +7899,13 @@ id:0470b6f9-f5c0-484c-bb2e-534806f95d65 a wfprov:WorkflowRun,
             prov:atTime "2026-09-23T09:31:01.456549"^^xsd:dateTime ;
             prov:hadActivity id:63709288-2770-4d4f-97fa-3e8ff70d0b32 ] ;
     prov:qualifiedUsage [ a prov:Usage ;
-            prov:atTime "2026-09-23T09:31:06.037821"^^xsd:dateTime ;
-            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/s3_secret_key> ],
-        [ a prov:Usage ;
             prov:atTime "2026-09-23T09:31:06.037596"^^xsd:dateTime ;
             prov:entity data:b75fa50f91a9dd377927a83994bff64245718790 ;
-            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/s3_access_key> ] ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/s3_access_key> ],
+        [ a prov:Usage ;
+            prov:atTime "2026-09-23T09:31:06.037821"^^xsd:dateTime ;
+            prov:entity data:f6cab44ac3c9f733bfece9ad8d3ad1452cbf9570 ;
+            prov:hadRole <arcp://uuid,44c595c3-0138-459e-bff2-432829fe1bf3/workflow/packed.cwl#main/s3_secret_key> ] ;
     prov:startedAtTime "2026-09-23T09:31:01.456528"^^xsd:dateTime .
 
 cwlprov:None a prov:Entity ;
@@ -7980,7 +7980,7 @@ $defs:
   provenance:
     $ref: https://geolabs.github.io/bblocks-generic-provenance-profile/build/annotated/bbr/provenance/provenance/schema.yaml
   processTypeEntry:
-    $ref: https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
+    $ref: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.yaml
   w3cProvJsonLd:
     $ref: https://ogcincubator.github.io/bblocks-prov-jsonld-alt/build/annotated/ogc-utils/prov/w3c-prov-jsonld/schema.yaml
   execute:
@@ -8394,16 +8394,16 @@ x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
 x-bblocks-metadata:
   itemIdentifier: ospd.process-profiles.algae-bloom.workflow-copernicus-process
-  register: https://geolabs.github.io/bblocks-process-profiles/build/register.json
+  register: https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-11-27'
 
 ```
 
 Links to the schema:
 
-* YAML version: [schema.yaml](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/schema.json)
-* JSON version: [schema.json](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/schema.yaml)
+* YAML version: [schema.yaml](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/schema.json)
+* JSON version: [schema.json](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/schema.yaml)
 
 
 # JSON-LD Context
@@ -8874,13 +8874,13 @@ Links to the schema:
 ```
 
 You can find the full JSON-LD context here:
-[context.jsonld](https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld)
+[context.jsonld](https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/algae-bloom/workflow-copernicus-process/context.jsonld)
 
 
 # For developers
 
 The source code for this Building Block can be found in the following repository:
 
-* URL: [https://github.com/GeoLabs/bblocks-process-profiles](https://github.com/GeoLabs/bblocks-process-profiles)
+* URL: [https://github.com/ogcincubator/geolabs-bblocks-process-profiles](https://github.com/ogcincubator/geolabs-bblocks-process-profiles)
 * Path: `_sources/algae-bloom/workflow-copernicus-process`
 

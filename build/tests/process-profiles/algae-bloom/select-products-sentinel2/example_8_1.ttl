@@ -4,7 +4,7 @@
 
 <urn:example:run:algae-bloom:select-products-sentinel2> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package> ;
     wfprov:usedInput <urn:example:entity:select-products-sentinel2:in:aoi>,
         <urn:example:entity:select-products-sentinel2:in:catalog>,

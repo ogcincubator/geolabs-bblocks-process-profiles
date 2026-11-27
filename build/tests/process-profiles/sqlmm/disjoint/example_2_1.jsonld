@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/disjoint/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/disjoint/context.jsonld",
   "id": "Disjoint",
   "title": "Disjoint ",
   "description": "This servuce shall return a true value if and only if the geometries g1 and g2 have no point in common.",

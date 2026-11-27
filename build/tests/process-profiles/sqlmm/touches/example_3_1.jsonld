@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/touches/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/touches/context.jsonld",
   "id": "Touches",
   "title": "Compute intersection. ",
   "description": "Generates a new geometry which is the region of intersection of the two geometries operated on.",

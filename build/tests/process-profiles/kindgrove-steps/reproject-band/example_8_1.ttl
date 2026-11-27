@@ -4,7 +4,7 @@
 
 <urn:example:run:kindgrove-steps:reproject-band> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/reproject-band> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-reproject-band> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/reproject_band/package> ;
     wfprov:usedInput <urn:example:entity:reproject-band:in:band_file>,
         <urn:example:entity:reproject-band:in:east>,

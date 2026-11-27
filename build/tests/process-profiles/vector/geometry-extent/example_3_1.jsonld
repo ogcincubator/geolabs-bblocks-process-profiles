@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/vector/geometry-extent/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/vector/geometry-extent/context.jsonld",
   "id": "SAGA.shapes_tools.19",
   "title": "Get Shapes Extents",
   "description": "Get Shapes Extents",

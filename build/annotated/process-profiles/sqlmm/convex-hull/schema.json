@@ -41,7 +41,7 @@
   ],
   "$defs": {
     "processTypeEntry": {
-      "$ref": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.json"
+      "$ref": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.json"
     },
     "inheritedProcessDescription": {
       "allOf": [
@@ -760,8 +760,8 @@
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ospd.process-profiles.sqlmm.convex-hull",
-    "register": "https://geolabs.github.io/bblocks-process-profiles/build/register.json",
+    "register": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-25"
+    "dateOfLastChange": "2026-11-27"
   }
 }

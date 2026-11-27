@@ -94,7 +94,7 @@
 
 <urn:example:run:algae-bloom:workflow-earth-search-process> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/workflow-earth-search-process> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-workflow-earth-search-process> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/algae-usecase-workflow-earth-search-process/package> ;
     wfprov:hadSubProcessRun <urn:example:run:algae-bloom:calculate-band>,
         <urn:example:run:algae-bloom:download-band-sentinel2-stac-item>,

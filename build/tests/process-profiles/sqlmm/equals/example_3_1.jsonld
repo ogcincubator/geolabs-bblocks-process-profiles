@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/equals/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/equals/context.jsonld",
   "id": "Equals",
   "title": "Equals ",
   "description": "This service shall return a true value if and only if the geometries g1 and g2 are equal",

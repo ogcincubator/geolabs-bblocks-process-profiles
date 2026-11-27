@@ -1,9 +1,9 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/otsu/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/otsu/context.jsonld",
   "id": "urn:example:run:water-bodies:otsu",
   "type": "ProcessRun",
   "provType": "Activity",
-  "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/otsu",
+  "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-otsu",
   "describedByProcess": "https://ospd.example.org/ogc-api/processes/otsu/package",
   "usedInput": [
     {

@@ -1,10 +1,10 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/kindgrove/mangrove-workflow/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/kindgrove/mangrove-workflow/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:kindgrove:mangrove-workflow",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/mangrove-workflow",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-mangrove-workflow",
       "startedAtTime": "2026-09-23T08:01:10Z",
       "used": [
         "urn:example:entity:mangrove-workflow:in:aoi",

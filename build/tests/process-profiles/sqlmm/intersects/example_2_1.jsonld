@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/intersects/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/intersects/context.jsonld",
   "id": "Intersects",
   "title": "Intersects test",
   "description": "This service shall return a true value if and only if the geometries g1 and g2 have at least one boundary point in common, but no interior points.",

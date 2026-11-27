@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/union/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/union/context.jsonld",
   "id": "Union",
   "title": "Compute union. ",
   "description": "This service shall return a bag of geometry values representing a Point set union of geometry InputEntity1 with geometry InputEntity2.",

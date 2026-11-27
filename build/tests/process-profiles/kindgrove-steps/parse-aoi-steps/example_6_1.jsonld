@@ -1,10 +1,10 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/kindgrove-steps/parse-aoi-steps/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/kindgrove-steps/parse-aoi-steps/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:kindgrove-steps:parse-aoi-steps",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/parse-aoi-steps",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-parse-aoi-steps",
       "startedAtTime": "2026-09-24T10:57:45Z",
       "used": [
         "urn:example:entity:parse-aoi-steps:in:aoi"

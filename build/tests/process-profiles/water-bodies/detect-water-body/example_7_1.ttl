@@ -22,7 +22,7 @@
 
 <urn:example:run:water-bodies:detect-water-body> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/detect_water_body/package> ;
     wfprov:hadSubProcessRun <urn:example:run:water-bodies:crop>,
         <urn:example:run:water-bodies:norm-diff>,

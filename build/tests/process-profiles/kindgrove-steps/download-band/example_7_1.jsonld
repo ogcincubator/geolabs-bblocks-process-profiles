@@ -1,10 +1,10 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/kindgrove-steps/download-band/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/kindgrove-steps/download-band/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:kindgrove-steps:download-band",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/download-band",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-download-band",
       "startedAtTime": "2026-09-24T10:58:01Z",
       "used": [
         "urn:example:entity:download-band:in:stac_item",

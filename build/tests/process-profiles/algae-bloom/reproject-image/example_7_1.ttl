@@ -33,7 +33,7 @@
     pp:name "container image ogc-ospd/algae-usecase/reproject-image" .
 
 <urn:example:run:algae-bloom:reproject-image> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/reproject-image> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-reproject-image> ;
     prov:endedAtTime "2026-09-23T06:39:38+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/reproject-image/package> ] ;

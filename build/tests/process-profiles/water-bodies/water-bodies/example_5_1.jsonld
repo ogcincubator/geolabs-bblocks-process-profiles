@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/water-bodies/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/water-bodies/context.jsonld",
   "inputs": {
     "aoi": "-121.399,39.834,-120.74,40.472",
     "epsg": "EPSG:4326",

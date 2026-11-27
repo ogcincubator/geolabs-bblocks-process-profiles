@@ -49,7 +49,7 @@
     pp:name "container image ogc-ospd/algae-usecase/select-products-sentinel2:1.1.0" .
 
 <urn:example:run:algae-bloom:select-products-sentinel2> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/select-products-sentinel2> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-select-products-sentinel2> ;
     prov:endedAtTime "2026-09-23T06:26:25+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/select-products-sentinel2/package> ] ;

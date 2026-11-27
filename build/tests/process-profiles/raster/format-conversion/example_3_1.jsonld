@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/raster/format-conversion/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/raster/format-conversion/context.jsonld",
   "id": "Gdal_Translate",
   "title": "Convert raster data from one format to another. ",
   "description": "http://www.gdal.org/gdal_translate.html",

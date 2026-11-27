@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/sqlmm/centroid/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/sqlmm/centroid/context.jsonld",
   "id": "Centroid",
   "title": "Computes the centroid of a polygon. ",
   "description": "This service shall return the point that is the geometric centre of gravity of the geometry InputPolygon.",

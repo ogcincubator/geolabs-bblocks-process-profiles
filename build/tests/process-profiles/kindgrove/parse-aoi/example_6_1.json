@@ -2,7 +2,7 @@
   {
     "id": "urn:example:run:kindgrove:parse-aoi",
     "provType": "Activity",
-    "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/parse-aoi",
+    "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-parse-aoi",
     "startedAtTime": "2026-09-23T08:01:11Z",
     "used": [
       "urn:example:entity:parse-aoi:in:aoi"

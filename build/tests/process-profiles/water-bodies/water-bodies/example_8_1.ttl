@@ -58,7 +58,7 @@
 
 <urn:example:run:water-bodies:water-bodies> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/water-bodies> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-water-bodies> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/water-bodies/package> ;
     wfprov:hadSubProcessRun <urn:example:run:water-bodies:detect-water-body>,
         <urn:example:run:water-bodies:stac> ;

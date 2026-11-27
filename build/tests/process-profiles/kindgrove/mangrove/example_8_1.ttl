@@ -4,7 +4,7 @@
 
 <urn:example:run:kindgrove:mangrove> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/mangrove> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-mangrove> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/mangrove_cli/package> ;
     wfprov:usedInput <urn:example:entity:mangrove:in:cloud_cover_max>,
         <urn:example:entity:mangrove:in:days_back>,

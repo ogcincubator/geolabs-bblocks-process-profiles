@@ -37,6 +37,12 @@ All mappings are proposed correspondences offered for review, not settled equiva
 
 ## Building Blocks
 
+### `ospd.process-profiles.geolabs-activity-types` — GeoLabs activity types
+
+**Type:** model
+
+The GeoLabs catalog and concept scheme of OSPD activity types, with one type per deployed process of the GeoLabs process profiles. A downstream (implementer) register of the OSPD activity types: each type specialises an OSPD activity type, related to it with skos:broadMatch.
+
 ### `ospd.process-profiles.process-type` — Process type register entry
 
 **Type:** schema

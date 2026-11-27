@@ -46,7 +46,7 @@
     pp:name "container image ghcr.io/geolabs/kindgrove/export-stac:v0.0.2-rc2" .
 
 <urn:example:run:kindgrove-steps:export-stac> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/export-stac> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-export-stac> ;
     prov:endedAtTime "2026-09-24T10:59:58+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/export_stac/package> ] ;

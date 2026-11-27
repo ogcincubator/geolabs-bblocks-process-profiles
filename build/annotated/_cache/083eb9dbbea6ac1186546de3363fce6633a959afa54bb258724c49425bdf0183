@@ -1,0 +1,1770 @@
+{
+  "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
+  "name": "OSPD Activity Types Register",
+  "abstract": "The activity types of the OGC Open Science Persistent Demonstrator (OSPD), under stable\n`https://w3id.org/ogc/ospd/activity-type/` URIs: the generic activity types, grouped into families.\n",
+  "description": "The activity types of OSPD and the model they are described with: the activity type, geoprocessing and\nmachine learning profiles of the Registered Item Model (`profiles/`), the catalogs (`core/`) and the generic\nactivity types, one block and one concept scheme per family (`generic/<family>`). Specific types are defined\nby the participant registers, loaded from their ogcincubator forks, and point to a generic type with\n`skos:broader`. This register supersedes the [Activity Type Register](https://ogcincubator.github.io/activity-type-register/).\n",
+  "sparqlEndpoint": "https://defs-hosted.opengis.net/fuseki-ospd/query",
+  "modified": "2026-11-27T09:44:41.119893",
+  "tooling": {
+    "bblocks-postprocess": {
+      "commitId": "\"009466f93d27bf23cb4832f43883f4f524ab5d30",
+      "shortCommitId": "\"009466",
+      "date": "2026-11-24T22:38:04+00:00\""
+    }
+  },
+  "gitRepository": "https://github.com/ogcincubator/ospd-activity-types",
+  "gitHubRepository": "https://github.com/ogcincubator/ospd-activity-types/blob/main/",
+  "baseURL": "https://ogcincubator.github.io/ospd-activity-types/",
+  "viewerURL": "https://ogcincubator.github.io/ospd-activity-types/",
+  "validationReport": "https://ogcincubator.github.io/ospd-activity-types/build/tests/report.html",
+  "validationReportJson": "https://ogcincubator.github.io/ospd-activity-types/build/tests/report.json",
+  "imports": [
+    "https://opengeospatial.github.io/bblocks/register.json",
+    "https://ogcincubator.github.io/registered-item-model/build/register.json"
+  ],
+  "bblocks": [
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.activity-types",
+      "name": "Activity Types Register Profile",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "Model of activity types, profiled from the Registered Item Model",
+      "abstract": "A profile of the Registered Item Model for governed activity type records in the acttype:ActivityType hierarchy, with related PROV object types and an optional plan.",
+      "description": "An activity type register governs activity types with identifiers, statuses and change history. Specific activity type classes specialise acttype:ActivityType, a sub-class of rim:RegisterItem. Registered types may be classes used to type individual activity records; those records also inherit register item requirements. Every activity type record uses acttype:activityTypeItemClass and belongs to the acttype:ActivityType hierarchy through rdf:type. Related entity, agent and activity types and an optional prov:Plan describe the expected activity. Further profiles specialise the root and constrain these related types.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "model",
+      "isProfileOf": [
+        "bblocks://ogc.rim.core-ontology"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.model.cross-domain.prov",
+        "bblocks://ogc.rim.core-ontology"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/activity-type/ActivityType"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "sources": [
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "title": "P-Plan Ontology",
+          "link": "https://www.opmw.org/model/p-plan/"
+        }
+      ],
+      "tags": [
+        "register",
+        "provenance",
+        "activity types",
+        "plan"
+      ],
+      "dateTimeAddition": "2026-09-23T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/activity-types/ontology.ttl",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/activity-types/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/activity-types/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.activity-types"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.core",
+      "name": "OSPD Activity Types Register",
+      "abstract": "The catalogs of the OSPD activity types: the OSPD catalog and, in it, the catalog of the generic activity types, one concept scheme per family. Participant registers specialise the generic types.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "provenance"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.profiles.activity-types"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/core/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD activity types catalogs"
+        }
+      ],
+      "highlighted": true,
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.profiles.activity-types"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/core/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/core/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/core/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/core/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.core"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.geoprocessing-activity-types",
+      "name": "Geoprocessing Activity Types Profile",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "Registers of geoprocessing activity types, profiled from the Activity Type Register Profile",
+      "abstract": "A profile of the Activity Type Register Profile for geoprocessing activity types: registered sub-classes of geoproc:GeoprocessingActivityType, each required to use or generate at least one GeoSPARQL spatial data type.",
+      "description": "Geoprocessing activities (reprojection, clipping, index computation, classification, model inference over imagery) are distinguished from other activities by the kind of data they use and produce. This block adds geoproc:GeoprocessingActivityType, a sub-class of acttype:ActivityType that every registered geoprocessing activity type specialises. It also constrains the related PROV object types such a type declares: at least one acttype:usedEntityType or acttype:generatedEntityType must be a GeoSPARQL 1.1 spatial type (geo:SpatialObject or geo:SpatialObjectCollection, or a sub-class of either). Further profiles, such as the ML Activity Types Profile, specialise geoproc:GeoprocessingActivityType in turn and add their own constraints.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "model",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.profiles.activity-types"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.model.cross-domain.geosparql",
+        "bblocks://ogc.register.ospd.profiles.activity-types"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/geoprocessing/GeoprocessingActivityType"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.geoprocessing-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "sources": [
+        {
+          "title": "OGC GeoSPARQL 1.1",
+          "link": "https://docs.ogc.org/is/22-047r1/22-047r1.html"
+        },
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        }
+      ],
+      "tags": [
+        "geoprocessing",
+        "provenance",
+        "activity type",
+        "register"
+      ],
+      "dateTimeAddition": "2026-09-23T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/geoprocessing-activity-types/ontology.ttl",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/geoprocessing-activity-types/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/geoprocessing-activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/geoprocessing-activity-types/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.geoprocessing-activity-types"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.data-conversion",
+      "name": "Data conversion",
+      "abstract": "Activities that change the encoding or the spatial model of data without changing the information it carries.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "data-conversion"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/data-conversion/data.ttl",
+          "format": "text/turtle",
+          "title": "Data conversion: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/data-conversion/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/data-conversion/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/data-conversion/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/data-conversion/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.data-conversion"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.earth-observation",
+      "name": "Earth observation",
+      "abstract": "Earth-observation data access and applications: Sentinel-2 band retrieval and product selection, cloud and best-available-pixel handling. The water-bodies, algae-bloom and mangrove-biomass workflows that use them are defined by the participant registers.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "earth-observation"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/earth-observation/data.ttl",
+          "format": "text/turtle",
+          "title": "Earth observation: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/earth-observation/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/earth-observation/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/earth-observation/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/earth-observation/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.earth-observation"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.information-extraction-and-retrieval",
+      "name": "Information extraction and retrieval",
+      "abstract": "Source acquisition, text metadata enrichment (entity extraction, geotagging, classification, normalization) and retrieval-augmented generation.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "information-extraction-and-retrieval"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/information-extraction-and-retrieval/data.ttl",
+          "format": "text/turtle",
+          "title": "Information extraction and retrieval: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/information-extraction-and-retrieval/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/information-extraction-and-retrieval/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/information-extraction-and-retrieval/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/information-extraction-and-retrieval/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.information-extraction-and-retrieval"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.ml-and-statistical-modeling",
+      "name": "Machine learning and statistical modeling",
+      "abstract": "Machine-learning and statistical activities: regression, climate-variable downscaling, super-resolution and trend analysis, and inference executions.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "ml-and-statistical-modeling"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/ml-and-statistical-modeling/data.ttl",
+          "format": "text/turtle",
+          "title": "Machine learning and statistical modeling: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/ml-and-statistical-modeling/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/ml-and-statistical-modeling/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/ml-and-statistical-modeling/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/ml-and-statistical-modeling/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.ml-and-statistical-modeling"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.point-cloud-processing",
+      "name": "Point-cloud processing",
+      "abstract": "Point-cloud thinning, gridding and conversion to shapes.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "point-cloud-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/point-cloud-processing/data.ttl",
+          "format": "text/turtle",
+          "title": "Point-cloud processing: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/point-cloud-processing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/point-cloud-processing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/point-cloud-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/point-cloud-processing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.point-cloud-processing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.raster-coverage-processing",
+      "name": "Raster and coverage processing",
+      "abstract": "Operations on rasters and coverages: reprojection, resampling, cropping, mosaicking, format conversion, rendering, band math, spectral indices and zonal analysis.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "raster-coverage-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/raster-coverage-processing/data.ttl",
+          "format": "text/turtle",
+          "title": "Raster and coverage processing: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/raster-coverage-processing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/raster-coverage-processing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/raster-coverage-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/raster-coverage-processing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.raster-coverage-processing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.spatial-indexing",
+      "name": "Spatial indexing",
+      "abstract": "Discrete global grid system (DGGS) indexing and conversion of geometries to grid cells.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "spatial-indexing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/spatial-indexing/data.ttl",
+          "format": "text/turtle",
+          "title": "Spatial indexing: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/spatial-indexing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/spatial-indexing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/spatial-indexing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/spatial-indexing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.spatial-indexing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.sqlmm",
+      "name": "SQL/MM spatial operations",
+      "abstract": "The spatial operations and predicates on geometries defined by ISO/IEC 13249-3 (SQL/MM Spatial) and OGC Simple Features Access: area, buffer, centroid, convex hull, the set operations and the spatial relation tests. Each specialises a grouping type of vector geometry processing.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "sqlmm",
+        "vector-geometry-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/sqlmm/data.ttl",
+          "format": "text/turtle",
+          "title": "SQL/MM spatial operations: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/sqlmm/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/sqlmm/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/sqlmm/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/sqlmm/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.sqlmm"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.terrain-and-hydrology",
+      "name": "Terrain and hydrology",
+      "abstract": "Terrain derivatives (slope, hillshading, ruggedness and position indices) and hydrological analysis (flow direction and accumulation, watersheds, stream networks, wetness index).",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "terrain-and-hydrology"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/terrain-and-hydrology/data.ttl",
+          "format": "text/turtle",
+          "title": "Terrain and hydrology: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/terrain-and-hydrology/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/terrain-and-hydrology/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/terrain-and-hydrology/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/terrain-and-hydrology/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.terrain-and-hydrology"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.vector-geometry-processing",
+      "name": "Vector geometry processing",
+      "abstract": "Operations and tests on vector geometries: buffers, hulls, envelopes, set operations, spatial predicates and extents. The SQL/MM operations are a block of their own (ogc.register.ospd.generic.sqlmm).",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "vector-geometry-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/vector-geometry-processing/data.ttl",
+          "format": "text/turtle",
+          "title": "Vector geometry processing: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/vector-geometry-processing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/vector-geometry-processing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/vector-geometry-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/vector-geometry-processing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.vector-geometry-processing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.generic.workflow-and-scoring",
+      "name": "Workflow and scoring",
+      "abstract": "Workflow runs and scoring or classification activities used in the model-of-models and workflow examples.",
+      "highlighted": true,
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-23T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "activity-type",
+        "workflow-and-scoring"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/workflow-and-scoring/data.ttl",
+          "format": "text/turtle",
+          "title": "Workflow and scoring: generic activity type definitions"
+        }
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.core"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/workflow-and-scoring/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/workflow-and-scoring/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/workflow-and-scoring/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/workflow-and-scoring/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.generic.workflow-and-scoring"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.st-ml-activity-types",
+      "name": "SpatioTemporal ML Activity Types Profile",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "SpatioTemporal Machine learning training/inference activities, profiled from the Registered Item Model",
+      "abstract": "A profile of the SpatioTemporal Machine learning Activity Types Profile describing spatiotemporal machine learning training and inference runs, and registrable ML activity types, using the STAC MLM extension's task, framework/accelerator and input/output vocabulary.",
+      "description": "The STAC Machine Learning Model (MLM) extension describes a model as a static artifact \u2014 a STAC Item or Collection with declared inputs, outputs and requirements \u2014 but has no notion of a particular run of that model. This block adds that: mlact:MLActivityType (with mlact:TrainingActivityType and mlact:InferenceActivityType sub-types) is a geoproc:GeoprocessingActivityType recording one execution, and so can be specialised into ML activity types held in an activity type register. It is also a rim:RegisterAction. In this ecosystem, running a model is itself a governed act \u2014 typically the one that adds a derived product to a register as a new rim:RegisterItem \u2014 so the run belongs in the same audit trail as any other register action. The activity's task, framework and accelerator are drawn from the MLM extension's own SKOS schemes rather than redefined, and its recorded inputs/outputs (mlact:ActivityInput / mlact:ActivityOutput, both prov:Entity) each declare via dct:conformsTo which of the model's own declared mlm:ModelInput/mlm:ModelOutput specifications they realise. Registered ML activity types must declare at least one mlact:ActivityInput sub-type as a used entity type, and registered inference types at least one mlact:ActivityOutput sub-type as a generated entity type.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "model",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.profiles.geoprocessing-activity-types"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.contrib.stac.extensions.mlm-ontology",
+        "bblocks://ogc.register.ospd.profiles.geoprocessing-activity-types"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/ml-activity/STMLActivityType"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.st-ml-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/st-ml-activity-types/shapes.shacl"
+        ],
+        "ogc.contrib.stac.extensions.mlm-ontology": [
+          "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/mlm-ontology/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.geoprocessing-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "sources": [
+        {
+          "title": "STAC Machine Learning Model (MLM) Extension Ontology building block",
+          "link": "https://github.com/ogcincubator/bblocks-stac/tree/master/_sources/extensions/mlm-ontology"
+        },
+        {
+          "title": "STAC MLM extension README (field descriptions and example)",
+          "link": "https://github.com/stac-extensions/mlm/blob/main/README.md"
+        },
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        }
+      ],
+      "tags": [
+        "machine learning",
+        "provenance",
+        "MLM",
+        "register",
+        "activity type"
+      ],
+      "dateTimeAddition": "2026-09-17T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/st-ml-activity-types/ontology.ttl",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/st-ml-activity-types/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/st-ml-activity-types/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/st-ml-activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/st-ml-activity-types/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.st-ml-activity-types"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.schemas.activity-types-schema",
+      "name": "Activity Types Register Profile Schema",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "Schema of activity types, profiled from the Registered Item Model",
+      "abstract": "This is a schema representation of the ogc.register.ospd.profiles.activity-types model",
+      "description": "See the ogc.register.ospd.profiles.activity-types model for the description of the Activity Types Register Profile. This building block is a Schema representation of that block for json schema implementation purposes.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "schema",
+      "isProfileOf": [
+        "bblocks://ogc.rim.schemas.register-item"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.profiles.activity-types",
+        "bblocks://ogc.rim.schemas.register-item",
+        "bblocks://ogc.rim.schemas.register-item-class"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/activity-type/ActivityType"
+      ],
+      "sources": [
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "title": "P-Plan Ontology",
+          "link": "https://www.opmw.org/model/p-plan/"
+        }
+      ],
+      "tags": [
+        "register",
+        "provenance",
+        "activity types",
+        "plan",
+        "schema"
+      ],
+      "dateTimeAddition": "2026-10-30T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "ldContext": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/activity-types-schema/context.jsonld",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/activity-types-schema/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/activity-types-schema/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/activity-types-schema/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/activity-types-schema/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/activity-types-schema/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/activity-types-schema/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/schemas/activity-types-schema/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/activity-types-schema/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.schemas.activity-types-schema"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.data-conversion",
+      "name": "OSPD specific activity types: data conversion",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of data conversion (ogc.register.ospd.generic.data-conversion).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "data-conversion"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.data-conversion"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.data-conversion": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/data-conversion/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/data-conversion/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (data conversion): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.data-conversion"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/data-conversion/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/data-conversion/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/data-conversion/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/data-conversion/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.data-conversion"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.earth-observation",
+      "name": "OSPD specific activity types: earth observation",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of earth observation (ogc.register.ospd.generic.earth-observation).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "earth-observation"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.earth-observation"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.earth-observation": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/earth-observation/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/earth-observation/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (earth observation): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.earth-observation"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/earth-observation/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/earth-observation/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/earth-observation/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/earth-observation/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.earth-observation"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.information-extraction-and-retrieval",
+      "name": "OSPD specific activity types: information extraction and retrieval",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of information extraction and retrieval (ogc.register.ospd.generic.information-extraction-and-retrieval).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "information-extraction-and-retrieval"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.information-extraction-and-retrieval"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.information-extraction-and-retrieval": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/information-extraction-and-retrieval/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/information-extraction-and-retrieval/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (information extraction and retrieval): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.information-extraction-and-retrieval"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/information-extraction-and-retrieval/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/information-extraction-and-retrieval/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/information-extraction-and-retrieval/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/information-extraction-and-retrieval/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.information-extraction-and-retrieval"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.ml-and-statistical-modeling",
+      "name": "OSPD specific activity types: machine learning and statistical modeling",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of machine learning and statistical modeling (ogc.register.ospd.generic.ml-and-statistical-modeling).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "ml-and-statistical-modeling"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.ml-and-statistical-modeling"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.ml-and-statistical-modeling": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/ml-and-statistical-modeling/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/ml-and-statistical-modeling/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (machine learning and statistical modeling): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.ml-and-statistical-modeling"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/ml-and-statistical-modeling/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/ml-and-statistical-modeling/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/ml-and-statistical-modeling/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/ml-and-statistical-modeling/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.ml-and-statistical-modeling"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.raster-coverage-processing",
+      "name": "OSPD specific activity types: raster and coverage processing",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of raster and coverage processing (ogc.register.ospd.generic.raster-coverage-processing).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "raster-coverage-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.raster-coverage-processing"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.raster-coverage-processing": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/raster-coverage-processing/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/raster-coverage-processing/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (raster and coverage processing): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.raster-coverage-processing"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/raster-coverage-processing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/raster-coverage-processing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/raster-coverage-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/raster-coverage-processing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.raster-coverage-processing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.spatial-indexing",
+      "name": "OSPD specific activity types: spatial indexing",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of spatial indexing (ogc.register.ospd.generic.spatial-indexing).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "spatial-indexing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.spatial-indexing"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.spatial-indexing": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/spatial-indexing/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/spatial-indexing/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (spatial indexing): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.spatial-indexing"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/spatial-indexing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/spatial-indexing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/spatial-indexing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/spatial-indexing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.spatial-indexing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.vector-geometry-processing",
+      "name": "OSPD specific activity types: vector geometry processing",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of vector geometry processing (ogc.register.ospd.generic.vector-geometry-processing).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "vector-geometry-processing"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.vector-geometry-processing"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.vector-geometry-processing": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/vector-geometry-processing/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/vector-geometry-processing/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (vector geometry processing): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.vector-geometry-processing"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/vector-geometry-processing/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/vector-geometry-processing/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/vector-geometry-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/vector-geometry-processing/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.vector-geometry-processing"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.specific.workflow-and-scoring",
+      "name": "OSPD specific activity types: workflow and scoring",
+      "abstract": "Activity types contributed by OSPD participants that specialise the generic types of workflow and scoring (ogc.register.ospd.generic.workflow-and-scoring).",
+      "status": "under-development",
+      "dateTimeAddition": "2026-11-26T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ospd",
+        "activity-type",
+        "specific",
+        "workflow-and-scoring"
+      ],
+      "group": "OSPD Activity Types",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.generic.workflow-and-scoring"
+      ],
+      "shaclShapes": {
+        "ogc.register.ospd.specific.workflow-and-scoring": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/workflow-and-scoring/shapes.shacl"
+        ],
+        "ogc.register.ospd.core": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/workflow-and-scoring/data.ttl",
+          "format": "text/turtle",
+          "title": "OSPD specific activity types (workflow and scoring): definitions"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.generic.workflow-and-scoring"
+      ],
+      "dateOfLastChange": "2026-11-27",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/workflow-and-scoring/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/workflow-and-scoring/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/workflow-and-scoring/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/workflow-and-scoring/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.specific.workflow-and-scoring"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.schemas.geoprocessing-activity-types-schema",
+      "name": "Geoprocessing Activity Types Profile Schema",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "Model of geoprocessing activity types, profiled from the Activity Type Register Profile",
+      "abstract": "This is a schema representation of the ogc.register.ospd.profiles.geoprocessing-activity-types model",
+      "description": "See the ogc.register.ospd.profiles.geoprocessing-activity-types model for the description of the Geoprocessing Activity Types Profile. This building block is a Schema representation of that block for json schema implementation purposes.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "schema",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.profiles.schemas.activity-types-schema"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.profiles.geoprocessing-activity-types",
+        "bblocks://ogc.register.ospd.profiles.schemas.activity-types-schema"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/geoprocessing/GeoprocessingActivityType"
+      ],
+      "sources": [
+        {
+          "title": "OGC GeoSPARQL 1.1",
+          "link": "https://docs.ogc.org/is/22-047r1/22-047r1.html"
+        },
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        }
+      ],
+      "tags": [
+        "geoprocessing",
+        "provenance",
+        "activity type",
+        "register"
+      ],
+      "dateTimeAddition": "2026-09-23T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.geoprocessing-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ]
+      },
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/geoprocessing-activity-types-schema/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/geoprocessing-activity-types-schema/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.schemas.geoprocessing-activity-types-schema"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.register.ospd.profiles.schemas.st-ml-activity-types-schema",
+      "name": "SpatioTemporal ML Activity Types Profile Schema",
+      "group": "Example: Activity Types",
+      "highlighted": true,
+      "title": "Schema for SpatioTemporal Machine learning training/inference activities, profiled from the Registered Item Model",
+      "abstract": "This is a schema representation of the ogc.register.ospd.profiles.st-ml-activity-types model",
+      "description": "See the ogc.register.ospd.profiles.st-ml-activity-types model for the description of the SpatioTemporal ML Activity Types Profile. This building block is a Schema representation of that block for json schema implementation purposes.",
+      "status": "under-development",
+      "version": "0.3",
+      "itemClass": "schema",
+      "isProfileOf": [
+        "bblocks://ogc.register.ospd.profiles.schemas.geoprocessing-activity-types-schema"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.register.ospd.profiles.schemas.geoprocessing-activity-types-schema",
+        "bblocks://ogc.register.ospd.profiles.st-ml-activity-types"
+      ],
+      "concept": [
+        "https://w3id.org/ogc/rim/ml-activity/STMLActivityType"
+      ],
+      "sources": [
+        {
+          "title": "STAC Machine Learning Model (MLM) Extension Ontology building block",
+          "link": "https://github.com/ogcincubator/bblocks-stac/tree/master/_sources/extensions/mlm-ontology"
+        },
+        {
+          "title": "STAC MLM extension README (field descriptions and example)",
+          "link": "https://github.com/stac-extensions/mlm/blob/main/README.md"
+        },
+        {
+          "title": "W3C PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        }
+      ],
+      "tags": [
+        "machine learning",
+        "provenance",
+        "MLM",
+        "register",
+        "activity type"
+      ],
+      "dateTimeAddition": "2026-09-17T00:00:00Z",
+      "dateOfLastChange": "2026-11-27",
+      "shaclShapes": {
+        "ogc.register.ospd.profiles.geoprocessing-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+        ],
+        "ogc.model.cross-domain.prov": [
+          "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+        ],
+        "ogc.rim.core-ontology": [
+          "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+        ],
+        "ogc.register.ospd.profiles.st-ml-activity-types": [
+          "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/st-ml-activity-types/shapes.shacl"
+        ],
+        "ogc.contrib.stac.extensions.mlm-ontology": [
+          "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/mlm-ontology/shapes.shacl"
+        ]
+      },
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/st-ml-activity-types-schema/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/st-ml-activity-types-schema/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/st-ml-activity-types-schema/schema.yaml",
+      "ldContext": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/st-ml-activity-types-schema/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/schemas/st-ml-activity-types-schema/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/st-ml-activity-types-schema/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/st-ml-activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/st-ml-activity-types-schema/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/bblock/ogc.register.ospd.profiles.schemas.st-ml-activity-types-schema"
+        }
+      }
+    }
+  ],
+  "remoteCacheDir": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/_cache",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/ospd-activity-types/build/register.json",
+      "type": "application/json",
+      "title": "This Building Blocks Register in JSON format"
+    },
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/ospd-activity-types/build/bblocks.ttl",
+      "type": "text/turtle",
+      "title": "This Building Blocks Register in RDF Turtle format"
+    },
+    {
+      "rel": "self",
+      "href": "https://ogcincubator.github.io/ospd-activity-types/build/bblocks.jsonld",
+      "type": "application/ld+json",
+      "title": "This Building Blocks Register in JSON-LD format"
+    }
+  ]
+}

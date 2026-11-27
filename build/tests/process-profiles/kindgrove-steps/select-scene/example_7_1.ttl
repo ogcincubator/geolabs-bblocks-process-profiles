@@ -48,7 +48,7 @@
     pp:name "container image ghcr.io/geolabs/kindgrove/select-scene:v0.0.2-rc2" .
 
 <urn:example:run:kindgrove-steps:select-scene> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/select-scene> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-select-scene> ;
     prov:endedAtTime "2026-09-24T10:58:01+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/select_scene/package> ] ;

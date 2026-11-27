@@ -4,7 +4,7 @@
 
 <urn:example:run:kindgrove:parse-aoi> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/parse-aoi> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-parse-aoi> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/parse_aoi/package> ;
     wfprov:usedInput <urn:example:entity:parse-aoi:in:aoi> ;
     wfprov:wasPartOfWorkflowRun <urn:example:run:kindgrove:mangrove-workflow> ;

@@ -78,7 +78,7 @@
         prov:Plan .
 
 <urn:example:run:kindgrove-steps:estimate-biomass> a prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/estimate-biomass> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-estimate-biomass> ;
     prov:endedAtTime "2026-09-24T10:59:47+00:00"^^xsd:dateTime ;
     prov:qualifiedAssociation [ prov:agent <urn:example:engine:cwltool-3.1.20260108082145> ;
             prov:hadPlan <https://ospd.example.org/ogc-api/processes/estimate_biomass/package> ] ;

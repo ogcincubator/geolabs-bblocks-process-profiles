@@ -76,7 +76,7 @@
 
 <urn:example:run:kindgrove-steps:mangrove-workflow-steps> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove-steps/mangrove-workflow-steps> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-steps-mangrove-workflow-steps> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/mangrove-workflow-steps/package> ;
     wfprov:hadSubProcessRun <urn:example:run:kindgrove-steps:calculate-indices>,
         <urn:example:run:kindgrove-steps:download-band>,

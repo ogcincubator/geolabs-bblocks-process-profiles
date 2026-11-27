@@ -1,10 +1,10 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:water-bodies:detect-water-body",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/detect-water-body",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-detect-water-body",
       "startedAtTime": "2026-09-23T20:09:36Z",
       "used": [
         "urn:example:entity:detect-water-body:in:aoi",

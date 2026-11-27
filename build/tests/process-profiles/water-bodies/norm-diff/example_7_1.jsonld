@@ -1,10 +1,10 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/norm-diff/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/norm-diff/context.jsonld",
   "@graph": [
     {
       "id": "urn:example:run:water-bodies:norm-diff",
       "provType": "Activity",
-      "activityType": "https://w3id.org/geolabs/ospd/process-profiles/process-type/water-bodies/norm-diff",
+      "activityType": "https://w3id.org/ogc/ospd/geolabs/activity-type/water-bodies-norm-diff",
       "startedAtTime": "2026-09-23T20:14:14Z",
       "used": [
         "urn:example:entity:norm-diff:in:rasters"

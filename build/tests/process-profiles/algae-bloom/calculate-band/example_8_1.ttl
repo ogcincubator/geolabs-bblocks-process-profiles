@@ -4,7 +4,7 @@
 
 <urn:example:run:algae-bloom:calculate-band> a wfprov:ProcessRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/algae-bloom/calculate-band> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/algae-bloom-calculate-band> ;
     wfprov:describedByProcess <https://ospd.example.org/ogc-api/processes/calculate-band/package> ;
     wfprov:usedInput <urn:example:entity:calculate-band:in:band_a>,
         <urn:example:entity:calculate-band:in:band_c>,

@@ -1,5 +1,5 @@
 {
-  "@context": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
+  "@context": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/water-bodies/detect-water-body/context.jsonld",
   "id": "detect_water_body",
   "version": "1.4.1",
   "title": "Water body detection based on NDWI and otsu threshold",

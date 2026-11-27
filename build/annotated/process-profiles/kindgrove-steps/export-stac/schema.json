@@ -79,7 +79,7 @@
       "$ref": "https://geolabs.github.io/bblocks-generic-provenance-profile/build/annotated/bbr/provenance/provenance/schema.json"
     },
     "processTypeEntry": {
-      "$ref": "https://geolabs.github.io/bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.json"
+      "$ref": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/annotated/process-profiles/process-type/schema.json"
     },
     "w3cProvJsonLd": {
       "$ref": "https://ogcincubator.github.io/bblocks-prov-jsonld-alt/build/annotated/ogc-utils/prov/w3c-prov-jsonld/schema.json"
@@ -620,8 +620,8 @@
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ospd.process-profiles.kindgrove-steps.export-stac",
-    "register": "https://geolabs.github.io/bblocks-process-profiles/build/register.json",
+    "register": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-25"
+    "dateOfLastChange": "2026-11-27"
   }
 }

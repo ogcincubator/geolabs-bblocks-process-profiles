@@ -1,0 +1,57 @@
+
+
+{
+  "itemIdentifier": "ospd.process-profiles.geolabs-activity-types",
+  "name": "GeoLabs activity types",
+  "abstract": "The GeoLabs catalog and concept scheme of OSPD activity types, with one type per deployed process of the GeoLabs process profiles. A downstream (implementer) register of the OSPD activity types: each type specialises an OSPD activity type, related to it with skos:broadMatch.",
+  "highlighted": true,
+  "status": "under-development",
+  "dateTimeAddition": "2026-11-27T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "tags": [
+    "ospd",
+    "activity-type",
+    "geolabs"
+  ],
+  "group": "GeoLabs Activity Types",
+  "isProfileOf": [
+    "ogc.register.ospd.core"
+  ],
+  "resources": [
+    {
+      "role": "data",
+      "ref": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/_sources/geolabs-activity-types/data.ttl",
+      "format": "text/turtle",
+      "title": "GeoLabs activity types: catalog, concept scheme and process types"
+    }
+  ],
+  "shaclShapes": {
+    "ogc.register.ospd.core": [
+      "https://ogcincubator.github.io/ospd-activity-types/_sources/core/shapes.shacl"
+    ],
+    "ogc.register.ospd.profiles.activity-types": [
+      "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
+    ],
+    "ogc.model.cross-domain.prov": [
+      "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+    ],
+    "ogc.rim.core-ontology": [
+      "https://ogcincubator.github.io/registered-item-model/_sources/core-ontology/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.register.ospd.core"
+  ],
+  "license": {
+    "name": "Apache-2.0",
+    "url": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/LICENSE"
+  },
+  "dateOfLastChange": "2026-11-27",
+  "sourceFiles": "https://ogcincubator.github.io/geolabs-bblocks-process-profiles/_sources/geolabs-activity-types/",
+  "validationPassed": true,
+  "description": "# GeoLabs activity types\n\nThe activity types of the GeoLabs process profiles, as a **downstream (implementer) register** of the\n[OSPD activity types](https://ogcincubator.github.io/ospd-activity-types/):\n\n```\nRIM (model) > generic activity types > OSPD (project/domain types) > implementer types (GeoLabs)\n```\n\n- One `skos:Concept` / `acttype:ActivityType` per deployed process (58), in the concept scheme\n  `https://w3id.org/ogc/ospd/geolabs/activity-type/scheme`, grouped by the `geolabs` catalog.\n- Each type specialises an OSPD activity type (`rdfs:subClassOf`) and is related to it with\n  `skos:broadMatch`, since the OSPD types are in another concept scheme. Process types carry no\n  `skos:broader`.\n- The generic activity types of `bblocks-generic-profiles` are **not** defined here: references to them\n  are remapped to the OSPD types. See `alignment/README.md` in the repository.\n- The previous IRIs of each type are recorded with `dcterms:replaces`.\n\nThe data file is written by `scripts/make_geolabs_activity_types.py` from the process-type entries.\n",
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/ogcincubator/geolabs-bblocks-process-profiles",
+  "gitPath": "_sources/geolabs-activity-types"
+}

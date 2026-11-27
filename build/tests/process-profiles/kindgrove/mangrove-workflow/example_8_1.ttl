@@ -58,7 +58,7 @@
 
 <urn:example:run:kindgrove:mangrove-workflow> a wfprov:WorkflowRun,
         prov:Activity,
-        <https://w3id.org/geolabs/ospd/process-profiles/process-type/kindgrove/mangrove-workflow> ;
+        <https://w3id.org/ogc/ospd/geolabs/activity-type/kindgrove-mangrove-workflow> ;
     wfprov:describedByWorkflow <https://ospd.example.org/ogc-api/processes/mangrove-workflow/package> ;
     wfprov:hadSubProcessRun <urn:example:run:kindgrove:mangrove>,
         <urn:example:run:kindgrove:parse-aoi> ;
