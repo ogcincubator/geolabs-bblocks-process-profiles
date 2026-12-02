@@ -120,3 +120,6 @@ viewer:
     # JSON-LD object viewer, to visualize the provenance traces
     - url: https://cdn.jsdelivr.net/gh/ogcincubator/bblocks-viewer-jsonld-table-plugin@dist/index.js
       export: JsonLdTablePlugin
+    # PROV activity summary of Turtle examples and transform outputs (ogcincubator/prov-viewers)
+    - url: https://cdn.jsdelivr.net/gh/ogcincubator/prov-viewers@dist/index.js
+      export: ProvActivityPlugin
