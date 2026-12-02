@@ -1,9 +1,9 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ns1: <https://w3id.org/ogc/api/schema/> .
 @prefix ns2: <https://w3id.org/geolabs/ospd/process-profiles/input/> .
-@prefix ns3: <https://w3id.org/geolabs/ospd/generic-profiles/> .
-@prefix ns4: <http://schema.org/> .
-@prefix ns5: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns3: <https://w3id.org/geolabs/ospd/process-profiles/output/> .
+@prefix ns4: <https://w3id.org/geolabs/ospd/generic-profiles/> .
+@prefix ns5: <http://schema.org/> .
 @prefix pp: <https://w3id.org/geolabs/ospd/process-profiles/> .
 @prefix proc: <https://w3id.org/ogc/api/processes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -51,7 +51,7 @@
             ns2:stac_item [ dcterms:description "" ;
                     dcterms:title "stac_item" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/eo-product> ;
-                    ns3:representation <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-eo-geojson>,
+                    ns4:representation <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-eo-geojson>,
                         <https://w3id.org/geolabs/ospd/data-formats/representation/eo-product-stac-item> ;
                     proc:keywords "product" ;
                     proc:maxOccurs 1 ;
@@ -71,39 +71,39 @@
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value "0.1.0" ;
-            proc:role schema:softwareVersion ],
-        [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
-            proc:role schema:codeRepository ],
-        [ rdf:value "Download one Sentinel-2 band over a bounding box from a STAC Item" ;
+    proc:metadata [ rdf:value "Download one Sentinel-2 band over a bounding box from a STAC Item" ;
             proc:role schema:description ],
         [ dcterms:title "Generic Profile: Band retrieval" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/band-retrieval> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/generic> ],
-        [ rdf:value [ a ns4:Person ;
-                    ns4:affiliation "GeoLabs" ;
-                    ns4:name "Gérald Fenoy" ] ;
+        [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
+            proc:role schema:codeRepository ],
+        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+            proc:role schema:license ],
+        [ rdf:value [ a ns5:Person ;
+                    ns5:name "Cameron Sajedi" ] ;
+            proc:role schema:author ],
+        [ rdf:value [ a ns5:Person ;
+                    ns5:affiliation "GeoLabs" ;
+                    ns5:name "Gérald Fenoy" ] ;
             proc:role schema:contributor ],
+        [ rdf:value "download_band" ;
+            proc:role schema:name ],
+        [ rdf:value "0.1.0" ;
+            proc:role schema:softwareVersion ],
         [ dcterms:title "Process Concept: Data Discovery and Access" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/concept/data-discovery-and-access> ;
             proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/concept> ],
-        [ rdf:value [ a ns4:Person ;
-                    ns4:name "Cameron Sajedi" ] ;
-            proc:role schema:author ],
-        [ rdf:value "download_band" ;
-            proc:role schema:name ],
         [ dcterms:title "Implementation Profile: Band retrieval" ;
             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/implementation-profile/band-retrieval> ;
-            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/implementation> ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
-            proc:role schema:license ] ;
+            proc:role <http://www.opengis.net/spec/wps/2.0/def/process-profile/implementation> ] ;
     proc:mutable true ;
     proc:outputTransmission "reference",
         "value" ;
-    proc:outputs [ ns5:band_file [ dcterms:description "" ;
+    proc:outputs [ ns3:band_file [ dcterms:description "" ;
                     dcterms:title "band_file" ;
                     dcterms:type <https://w3id.org/geolabs/ospd/data-types/data-type/raster> ;
-                    ns3:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-geotiff> ;
+                    ns4:representation <https://w3id.org/geolabs/ospd/data-formats/representation/raster-geotiff> ;
                     proc:keywords "raster" ;
                     proc:metadata [ dcterms:title "Generic Profile: Band retrieval -- output `raster`" ;
                             proc:href <https://w3id.org/geolabs/ospd/generic-profiles/generic-profile/band-retrieval/outputs/raster> ;

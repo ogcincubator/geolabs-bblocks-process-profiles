@@ -4,12 +4,12 @@
   "abstract": "Building blocks for the Wf4Ever ontologies suite (wfdesc, wfprov, ro, wf4ever) enabling\nworkflow description, provenance tracking, research object aggregation, and specialized artifact types.\n",
   "description": "This repository contains four separate building blocks for the **Wf4Ever ontologies**:\n\n- **wfdesc**: Workflow Description Ontology for describing workflow structure (prospective provenance)\n- **wfprov**: Workflow Provenance Ontology for tracking execution traces (retrospective provenance)\n- **ro**: Research Object Ontology for packaging and aggregating research artifacts\n- **wf4ever**: Extension ontology providing specialized artifact types (File, Dataset, Document, Image) and process types (WebServiceProcess, WorkflowResearchObject)\n\nAll examples are based on real CWL (Common Workflow Language) provenance data from\nscientific workflow executions.\n",
   "sparqlEndpoint": "https://defs-dev.opengis.net/fuseki/query",
-  "modified": "2026-10-16T07:57:29.785599",
+  "modified": "2026-11-30T12:05:04.794146",
   "tooling": {
     "bblocks-postprocess": {
-      "commitId": "\"f470eb472692ab3e5845074dc94405af89b2f182",
-      "shortCommitId": "\"f470eb",
-      "date": "2026-10-14T12:20:08+00:00\""
+      "commitId": "93d81e4c6ce1e9d6f3e8f2d6280ccfef2b790574",
+      "shortCommitId": "93d81e4",
+      "date": "2026-11-30T11:51:49+00:00"
     }
   },
   "gitRepository": "https://github.com/ogcincubator/bblocks-wf4ever",
@@ -35,7 +35,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Research Object Ontology - Resource",
@@ -77,60 +77,6 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.ro.Folder",
-      "name": "ro:Folder",
-      "abstract": "A folder that organizes resources within a Research Object. Folders provide hierarchical structure, similar to filesystem directories, allowing logical grouping of related resources.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Research Object Ontology - Folder",
-          "link": "http://purl.org/wf4ever/ro#Folder"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "ro",
-        "folder",
-        "organization"
-      ],
-      "group": "Wf4Ever - ro",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.ro.Resource"
-      ],
-      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/context.jsonld",
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/bblocks-wf4ever/blob/master/build/tests/bbr/wf4ever/ro/Folder/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/Folder/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/Folder/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.Folder"
-        }
-      }
-    },
-    {
       "itemIdentifier": "ogc.bbr.wf4ever.ro.SemanticAnnotation",
       "name": "ro:SemanticAnnotation",
       "abstract": "A semantic annotation is a specialization of ao:Annotation which requires that the annotation body points to an RDF Graph containing semantic information about the annotated resource.",
@@ -139,7 +85,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Research Object Ontology - SemanticAnnotation",
@@ -189,7 +135,7 @@
       "itemClass": "schema",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Research Object Ontology",
@@ -238,257 +184,53 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Dataset",
-      "name": "wf4ever:Dataset",
-      "abstract": "A dataset artifact - a collection of data values or files representing a scientific dataset.",
+      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Artifact",
+      "name": "wfdesc:Artifact",
+      "abstract": "An artifact representing a data value, file, or resource that can be used as input or generated as output by workflow processes. Artifacts provide concrete data representations for parameter binding.",
       "status": "under-development",
       "dateTimeAddition": "2025-11-07T00:00:00Z",
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
+      "dependsOn": [],
       "sources": [
         {
-          "title": "Wf4Ever Ontology - Dataset",
-          "link": "http://purl.org/wf4ever/wf4ever#Dataset"
+          "title": "Workflow Description Ontology - Artifact",
+          "link": "http://purl.org/wf4ever/wfdesc#Artifact"
         }
       ],
       "maturity": "development",
       "scope": "unstable",
       "tags": [
-        "wf4ever",
+        "workflow",
+        "wfdesc",
         "artifact",
-        "dataset"
+        "data",
+        "parameter"
       ],
-      "group": "Wf4Ever - wf4ever",
+      "group": "Wf4Ever - wfdesc",
       "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
-      ],
       "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/schema.json"
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/schema.json"
       },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Dataset/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Dataset/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Artifact/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Artifact/",
       "validationPassed": true,
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Dataset/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/Artifact/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Dataset/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/Artifact/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Dataset"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Document",
-      "name": "wf4ever:Document",
-      "abstract": "A document artifact - textual or formatted content such as PDF, HTML, or text files.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Wf4Ever Ontology - Document",
-          "link": "http://purl.org/wf4ever/wf4ever#Document"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "wf4ever",
-        "artifact",
-        "document"
-      ],
-      "group": "Wf4Ever - wf4ever",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
-      ],
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Document/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Document/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Document/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Document/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Document"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.File",
-      "name": "wf4ever:File",
-      "abstract": "A file artifact - a specialization of wfdesc:Artifact representing a file-based data entity used or produced by workflow execution.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Wf4Ever Ontology - File",
-          "link": "http://purl.org/wf4ever/wf4ever#File"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "wf4ever",
-        "artifact",
-        "file"
-      ],
-      "group": "Wf4Ever - wf4ever",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
-      ],
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/File/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/File/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/File/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/File/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.File"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Image",
-      "name": "wf4ever:Image",
-      "abstract": "An image artifact - visual representation such as PNG, JPEG, or raster geospatial imagery.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Wf4Ever Ontology - Image",
-          "link": "http://purl.org/wf4ever/wf4ever#Image"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "wf4ever",
-        "artifact",
-        "image"
-      ],
-      "group": "Wf4Ever - wf4ever",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
-      ],
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Image/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Image/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Image/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Image/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Image"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.WebServiceProcess",
-      "name": "wf4ever:WebServiceProcess",
-      "abstract": "A web service process - a process description whose enactment involves making a web service call.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Wf4Ever Ontology - WebServiceProcess",
-          "link": "http://purl.org/wf4ever/wf4ever#WebServiceProcess"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "wf4ever",
-        "process",
-        "web-service"
-      ],
-      "group": "Wf4Ever - wf4ever",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Process"
-      ],
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/WebServiceProcess/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/WebServiceProcess/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/WebServiceProcess/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/WebServiceProcess/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.WebServiceProcess"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.Artifact"
         }
       }
     },
@@ -501,7 +243,7 @@
       "itemClass": "schema",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Workflow Description Ontology",
@@ -546,162 +288,59 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Artifact",
-      "name": "wfdesc:Artifact",
-      "abstract": "An artifact representing a data value, file, or resource that can be used as input or generated as output by workflow processes. Artifacts provide concrete data representations for parameter binding.",
+      "itemIdentifier": "ogc.bbr.wf4ever.ro.Folder",
+      "name": "ro:Folder",
+      "abstract": "A folder that organizes resources within a Research Object. Folders provide hierarchical structure, similar to filesystem directories, allowing logical grouping of related resources.",
       "status": "under-development",
       "dateTimeAddition": "2025-11-07T00:00:00Z",
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "dependsOn": [],
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
-          "title": "Workflow Description Ontology - Artifact",
-          "link": "http://purl.org/wf4ever/wfdesc#Artifact"
+          "title": "Research Object Ontology - Folder",
+          "link": "http://purl.org/wf4ever/ro#Folder"
         }
       ],
       "maturity": "development",
       "scope": "unstable",
-      "tags": [
-        "workflow",
-        "wfdesc",
-        "artifact",
-        "data",
-        "parameter"
-      ],
-      "group": "Wf4Ever - wfdesc",
-      "shaclShapes": {},
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Artifact/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Artifact/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Artifact/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/Artifact/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/Artifact/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.Artifact"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.WorkflowInstance",
-      "name": "wfdesc:WorkflowInstance",
-      "abstract": "A specialized workflow description that includes all concrete data, parameters, and settings required to execute a specific workflow run. It bridges the gap between abstract workflow descriptions and concrete workflow executions.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Workflow Description Ontology - WorkflowInstance",
-          "link": "http://purl.org/wf4ever/wfdesc#WorkflowInstance"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "tags": [
-        "workflow",
-        "wfdesc",
-        "instance",
-        "execution",
-        "configuration"
-      ],
-      "group": "Wf4Ever - wfdesc",
-      "shaclShapes": {},
-      "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Workflow"
-      ],
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/WorkflowInstance/schema.yaml",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/WorkflowInstance/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/WorkflowInstance/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/WorkflowInstance/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.WorkflowInstance"
-        }
-      }
-    },
-    {
-      "itemIdentifier": "ogc.bbr.wf4ever.ro.AggregatedAnnotation",
-      "name": "ro:AggregatedAnnotation",
-      "abstract": "An annotation about resources within a Research Object. Annotations provide additional metadata, provenance information, or contextual details about aggregated resources, stored as part of the Research Object itself.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "datatype",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Research Object Ontology - AggregatedAnnotation",
-          "link": "http://purl.org/wf4ever/ro#AggregatedAnnotation"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "dependsOn": [
-        "bblocks://ogc.bbr.wf4ever.ro.Resource"
-      ],
       "tags": [
         "ro",
-        "annotation",
-        "metadata"
+        "folder",
+        "organization"
       ],
       "group": "Wf4Ever - ro",
       "shaclShapes": {},
       "isProfileOf": [
-        "bblocks://ogc.bbr.wf4ever.ro.SemanticAnnotation"
+        "bblocks://ogc.bbr.wf4ever.ro.Resource"
       ],
-      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/context.jsonld",
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.ro.Resource"
+      ],
+      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/context.jsonld",
       "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/schema.json"
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/schema.json"
       },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/Folder/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/Folder/",
       "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-wf4ever/blob/master/build/tests/bbr/wf4ever/ro/Folder/",
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/AggregatedAnnotation/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/Folder/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/AggregatedAnnotation/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/Folder/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.AggregatedAnnotation"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.Folder"
         }
       }
     },
@@ -714,7 +353,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Research Object Ontology - Manifest",
@@ -759,56 +398,329 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.ro.FolderEntry",
-      "name": "ro:FolderEntry",
-      "abstract": "An entry within a folder that associates a name with a resource. FolderEntries provide the mapping between folder paths and actual resources, similar to filesystem directory entries.",
+      "itemIdentifier": "ogc.bbr.wf4ever.ro.AggregatedAnnotation",
+      "name": "ro:AggregatedAnnotation",
+      "abstract": "An annotation about resources within a Research Object. Annotations provide additional metadata, provenance information, or contextual details about aggregated resources, stored as part of the Research Object itself.",
       "status": "under-development",
       "dateTimeAddition": "2025-11-07T00:00:00Z",
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
-          "title": "Research Object Ontology - FolderEntry",
-          "link": "http://purl.org/wf4ever/ro#FolderEntry"
+          "title": "Research Object Ontology - AggregatedAnnotation",
+          "link": "http://purl.org/wf4ever/ro#AggregatedAnnotation"
         }
       ],
       "maturity": "development",
       "scope": "unstable",
       "dependsOn": [
-        "bblocks://ogc.bbr.wf4ever.ro.Folder",
-        "bblocks://ogc.bbr.wf4ever.ro.Resource"
+        "bblocks://ogc.bbr.wf4ever.ro.Resource",
+        "bblocks://ogc.bbr.wf4ever.ro.SemanticAnnotation"
       ],
       "tags": [
         "ro",
-        "folder-entry",
-        "organization"
+        "annotation",
+        "metadata"
       ],
       "group": "Wf4Ever - ro",
       "shaclShapes": {},
-      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/context.jsonld",
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.ro.SemanticAnnotation"
+      ],
+      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/context.jsonld",
       "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/schema.json"
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/schema.json"
       },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/AggregatedAnnotation/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/AggregatedAnnotation/",
       "validationPassed": true,
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/FolderEntry/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/AggregatedAnnotation/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/FolderEntry/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/AggregatedAnnotation/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.FolderEntry"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.AggregatedAnnotation"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Dataset",
+      "name": "wf4ever:Dataset",
+      "abstract": "A dataset artifact - a collection of data values or files representing a scientific dataset.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology - Dataset",
+          "link": "http://purl.org/wf4ever/wf4ever#Dataset"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "wf4ever",
+        "artifact",
+        "dataset"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Dataset/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Dataset/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Dataset/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Dataset/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Dataset/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Dataset"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Document",
+      "name": "wf4ever:Document",
+      "abstract": "A document artifact - textual or formatted content such as PDF, HTML, or text files.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology - Document",
+          "link": "http://purl.org/wf4ever/wf4ever#Document"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "wf4ever",
+        "artifact",
+        "document"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Document/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Document/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Document/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Document/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Document/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Document"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.File",
+      "name": "wf4ever:File",
+      "abstract": "A file artifact - a specialization of wfdesc:Artifact representing a file-based data entity used or produced by workflow execution.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology - File",
+          "link": "http://purl.org/wf4ever/wf4ever#File"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "wf4ever",
+        "artifact",
+        "file"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/File/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/File/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/File/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/File/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/File/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.File"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.Image",
+      "name": "wf4ever:Image",
+      "abstract": "An image artifact - visual representation such as PNG, JPEG, or raster geospatial imagery.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology - Image",
+          "link": "http://purl.org/wf4ever/wf4ever#Image"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "wf4ever",
+        "artifact",
+        "image"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Image/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/Image/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/Image/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/Image/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/Image/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.Image"
+        }
+      }
+    },
+    {
+      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Parameter",
+      "name": "wfdesc:Parameter",
+      "abstract": "A parameter (input or output) of a workflow process. This is the base class for Input, Output, and Configuration.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
+      ],
+      "sources": [
+        {
+          "title": "Workflow Description Ontology - Parameter",
+          "link": "http://purl.org/wf4ever/wfdesc#Parameter"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "workflow",
+        "wfdesc",
+        "parameter",
+        "ontology"
+      ],
+      "group": "Wf4Ever - wfdesc",
+      "shaclShapes": {},
+      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/context.jsonld",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/Parameter/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/Parameter/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.Parameter"
         }
       }
     },
@@ -821,7 +733,7 @@
       "itemClass": "schema",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-12-23",
       "sources": [
         {
           "title": "Workflow Provenance Ontology",
@@ -875,56 +787,56 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Parameter",
-      "name": "wfdesc:Parameter",
-      "abstract": "A parameter (input or output) of a workflow process. This is the base class for Input, Output, and Configuration.",
+      "itemIdentifier": "ogc.bbr.wf4ever.ro.FolderEntry",
+      "name": "ro:FolderEntry",
+      "abstract": "An entry within a folder that associates a name with a resource. FolderEntries provide the mapping between folder paths and actual resources, similar to filesystem directory entries.",
       "status": "under-development",
       "dateTimeAddition": "2025-11-07T00:00:00Z",
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "dependsOn": [
-        "bblocks://ogc.bbr.wf4ever.wfdesc.Artifact"
-      ],
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
-          "title": "Workflow Description Ontology - Parameter",
-          "link": "http://purl.org/wf4ever/wfdesc#Parameter"
+          "title": "Research Object Ontology - FolderEntry",
+          "link": "http://purl.org/wf4ever/ro#FolderEntry"
         }
       ],
       "maturity": "development",
       "scope": "unstable",
-      "tags": [
-        "workflow",
-        "wfdesc",
-        "parameter",
-        "ontology"
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.ro.Folder",
+        "bblocks://ogc.bbr.wf4ever.ro.Resource"
       ],
-      "group": "Wf4Ever - wfdesc",
+      "tags": [
+        "ro",
+        "folder-entry",
+        "organization"
+      ],
+      "group": "Wf4Ever - ro",
       "shaclShapes": {},
-      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/context.jsonld",
+      "ldContext": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/context.jsonld",
       "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/schema.json"
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/schema.json"
       },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/Parameter/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/Parameter/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/ro/FolderEntry/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/ro/FolderEntry/",
       "validationPassed": true,
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/Parameter/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/ro/FolderEntry/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/Parameter/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/ro/FolderEntry/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.Parameter"
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.ro.FolderEntry"
         }
       }
     },
@@ -938,7 +850,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Research Object Ontology - ResearchObject",
@@ -985,60 +897,6 @@
       }
     },
     {
-      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever",
-      "name": "Wf4Ever Extension Ontology",
-      "abstract": "The wf4ever ontology extends ro, wfdesc and wfprov with specialized artifact and process types commonly used in workflow research objects.",
-      "status": "under-development",
-      "dateTimeAddition": "2025-11-07T00:00:00Z",
-      "itemClass": "schema",
-      "register": "ogc-wf4ever",
-      "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
-      "sources": [
-        {
-          "title": "Wf4Ever Ontology",
-          "link": "http://purl.org/wf4ever/wf4ever"
-        }
-      ],
-      "maturity": "development",
-      "scope": "unstable",
-      "dependsOn": [
-        "bblocks://ogc.bbr.wf4ever.ro",
-        "bblocks://ogc.bbr.wf4ever.wfdesc",
-        "bblocks://ogc.bbr.wf4ever.wfprov"
-      ],
-      "tags": [
-        "wf4ever",
-        "workflow",
-        "research-object",
-        "artifact-types"
-      ],
-      "group": "Wf4Ever - wf4ever",
-      "shaclShapes": {},
-      "ontology": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/ontology.ttl",
-      "schema": {
-        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/schema.yaml",
-        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/schema.json"
-      },
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/schema.yaml",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/",
-      "validationPassed": true,
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever"
-        }
-      }
-    },
-    {
       "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Input",
       "name": "wfdesc:Input",
       "abstract": "An input parameter to a workflow process. Inputs receive data from external sources or from outputs of other processes via DataLinks.",
@@ -1047,7 +905,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Workflow Description Ontology - Input",
@@ -1104,7 +962,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Workflow Description Ontology - Output",
@@ -1153,6 +1011,60 @@
       }
     },
     {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever",
+      "name": "Wf4Ever Extension Ontology",
+      "abstract": "The wf4ever ontology extends ro, wfdesc and wfprov with specialized artifact and process types commonly used in workflow research objects.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "schema",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology",
+          "link": "http://purl.org/wf4ever/wf4ever"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.ro",
+        "bblocks://ogc.bbr.wf4ever.wfdesc",
+        "bblocks://ogc.bbr.wf4ever.wfprov"
+      ],
+      "tags": [
+        "wf4ever",
+        "workflow",
+        "research-object",
+        "artifact-types"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "ontology": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/ontology.ttl",
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/schema.yaml",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever"
+        }
+      }
+    },
+    {
       "itemIdentifier": "ogc.bbr.wf4ever.wfprov.Artifact",
       "name": "wfprov:Artifact",
       "abstract": "A data entity that was used as input or generated as output during a workflow execution. Artifacts are the data products consumed or produced by process runs.",
@@ -1161,7 +1073,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "dependsOn": [
         "bblocks://ogc.bbr.wf4ever.wfdesc.Parameter",
         "bblocks://ogc.ogc-utils.prov"
@@ -1220,7 +1132,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Workflow Provenance Ontology - WorkflowEngine",
@@ -1278,7 +1190,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "dependsOn": [
         "bblocks://ogc.bbr.wf4ever.wfdesc.Input",
         "bblocks://ogc.bbr.wf4ever.wfdesc.Output"
@@ -1333,7 +1245,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "dependsOn": [
         "bblocks://ogc.bbr.wf4ever.wfdesc.Input",
         "bblocks://ogc.bbr.wf4ever.wfdesc.Output"
@@ -1380,6 +1292,60 @@
       }
     },
     {
+      "itemIdentifier": "ogc.bbr.wf4ever.wf4ever.WebServiceProcess",
+      "name": "wf4ever:WebServiceProcess",
+      "abstract": "A web service process - a process description whose enactment involves making a web service call.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Wf4Ever Ontology - WebServiceProcess",
+          "link": "http://purl.org/wf4ever/wf4ever#WebServiceProcess"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "wf4ever",
+        "process",
+        "web-service"
+      ],
+      "group": "Wf4Ever - wf4ever",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Process"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Process"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/WebServiceProcess/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wf4ever/WebServiceProcess/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wf4ever/WebServiceProcess/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wf4ever/WebServiceProcess/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wf4ever/WebServiceProcess/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wf4ever.WebServiceProcess"
+        }
+      }
+    },
+    {
       "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.Workflow",
       "name": "wfdesc:Workflow",
       "abstract": "A composite process that contains sub-processes connected by data links. Workflows are directed graphs where nodes are processes and edges are data flow connections.",
@@ -1389,7 +1355,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "dependsOn": [
         "bblocks://ogc.api.processes.v1.schemas.process",
         "bblocks://ogc.bbr.wf4ever.wfdesc.DataLink",
@@ -1448,7 +1414,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-12-23",
       "sources": [
         {
           "title": "Workflow Provenance Ontology - ProcessRun",
@@ -1510,7 +1476,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "sources": [
         {
           "title": "Wf4Ever Ontology - WorkflowResearchObject",
@@ -1554,6 +1520,62 @@
       }
     },
     {
+      "itemIdentifier": "ogc.bbr.wf4ever.wfdesc.WorkflowInstance",
+      "name": "wfdesc:WorkflowInstance",
+      "abstract": "A specialized workflow description that includes all concrete data, parameters, and settings required to execute a specific workflow run. It bridges the gap between abstract workflow descriptions and concrete workflow executions.",
+      "status": "under-development",
+      "dateTimeAddition": "2025-11-07T00:00:00Z",
+      "itemClass": "datatype",
+      "register": "ogc-wf4ever",
+      "version": "1.0",
+      "dateOfLastChange": "2025-11-11",
+      "sources": [
+        {
+          "title": "Workflow Description Ontology - WorkflowInstance",
+          "link": "http://purl.org/wf4ever/wfdesc#WorkflowInstance"
+        }
+      ],
+      "maturity": "development",
+      "scope": "unstable",
+      "tags": [
+        "workflow",
+        "wfdesc",
+        "instance",
+        "execution",
+        "configuration"
+      ],
+      "group": "Wf4Ever - wfdesc",
+      "shaclShapes": {},
+      "isProfileOf": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Workflow"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.bbr.wf4ever.wfdesc.Workflow"
+      ],
+      "schema": {
+        "application/yaml": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/schema.yaml",
+        "application/json": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/schema.json"
+      },
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/WorkflowInstance/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfdesc/WorkflowInstance/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfdesc/WorkflowInstance/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/markdown/bbr/wf4ever/wfdesc/WorkflowInstance/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/build/generateddocs/json-full/bbr/wf4ever/wfdesc/WorkflowInstance/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-wf4ever/bblock/ogc.bbr.wf4ever.wfdesc.WorkflowInstance"
+        }
+      }
+    },
+    {
       "itemIdentifier": "ogc.bbr.wf4ever.wfprov.WorkflowRun",
       "name": "wfprov:WorkflowRun",
       "abstract": "An execution instance of a workflow. A WorkflowRun is a special type of ProcessRun that represents the execution of a complete workflow (wfdesc:Workflow), containing multiple ProcessRuns for its sub-processes.",
@@ -1563,7 +1585,7 @@
       "itemClass": "datatype",
       "register": "ogc-wf4ever",
       "version": "1.0",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-12-23",
       "sources": [
         {
           "title": "Workflow Provenance Ontology - WorkflowRun",
@@ -1600,7 +1622,7 @@
       "sourceLdContext": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfprov/WorkflowRun/context.jsonld",
       "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-wf4ever/build/annotated/bbr/wf4ever/wfprov/WorkflowRun/resolvedProperties.json",
       "sourceFiles": "https://ogcincubator.github.io/bblocks-wf4ever/_sources/wfprov/WorkflowRun/",
-      "validationPassed": true,
+      "validationPassed": false,
       "testOutputs": "https://github.com/ogcincubator/bblocks-wf4ever/blob/master/build/tests/bbr/wf4ever/wfprov/WorkflowRun/",
       "documentation": {
         "markdown": {
@@ -1626,7 +1648,7 @@
       "itemClass": "schema",
       "register": "wf4ever",
       "version": "0.1",
-      "dateOfLastChange": "2026-10-16",
+      "dateOfLastChange": "2025-11-11",
       "maturity": "development",
       "scope": "unstable",
       "sources": [

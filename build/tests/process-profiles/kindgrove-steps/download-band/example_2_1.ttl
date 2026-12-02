@@ -49,16 +49,16 @@
                     proc:minOccurs 1 ;
                     proc:schema [ proc:type "number" ] ] ] ;
     proc:jobControlOptions "async-execute" ;
-    proc:metadata [ rdf:value "Download one Sentinel-2 band over a bounding box from a STAC Item" ;
+    proc:metadata [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
+            proc:role schema:license ],
+        [ rdf:value "download_band" ;
+            proc:role schema:name ],
+        [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
+            proc:role schema:codeRepository ],
+        [ rdf:value "Download one Sentinel-2 band over a bounding box from a STAC Item" ;
             proc:role schema:description ],
         [ rdf:value "0.1.0" ;
             proc:role schema:softwareVersion ],
-        [ rdf:value "https://spdx.org/licenses/CC-BY-NC-SA-4.0" ;
-            proc:role schema:license ],
-        [ rdf:value "https://github.com/starling-foundries/KindGrove" ;
-            proc:role schema:codeRepository ],
-        [ rdf:value "download_band" ;
-            proc:role schema:name ],
         [ rdf:value [ a ns3:Person ;
                     ns3:name "Cameron Sajedi" ] ;
             proc:role schema:author ],

@@ -4,12 +4,12 @@
   "abstract": "The activity types of the OGC Open Science Persistent Demonstrator (OSPD), under stable\n`https://w3id.org/ogc/ospd/activity-type/` URIs: the generic activity types, grouped into families.\n",
   "description": "The activity types of OSPD and the model they are described with: the activity type, geoprocessing and\nmachine learning profiles of the Registered Item Model (`profiles/`), the catalogs (`core/`) and the generic\nactivity types, one block and one concept scheme per family (`generic/<family>`). Specific types are defined\nby the participant registers, loaded from their ogcincubator forks, and point to a generic type with\n`skos:broader`. This register supersedes the [Activity Type Register](https://ogcincubator.github.io/activity-type-register/).\n",
   "sparqlEndpoint": "https://defs-hosted.opengis.net/fuseki-ospd/query",
-  "modified": "2026-11-27T18:31:51.378226",
+  "modified": "2026-11-30T05:55:19.214298",
   "tooling": {
     "bblocks-postprocess": {
-      "commitId": "\"009466f93d27bf23cb4832f43883f4f524ab5d30",
-      "shortCommitId": "\"009466",
-      "date": "2026-11-24T22:38:04+00:00\""
+      "commitId": "\"3da1efef3697de30d76ddba181faae01115edd63",
+      "shortCommitId": "\"3da1ef",
+      "date": "2026-11-27T18:43:45+00:00\""
     }
   },
   "gitRepository": "https://github.com/ogcincubator/ospd-activity-types",
@@ -72,19 +72,19 @@
         "plan"
       ],
       "dateTimeAddition": "2026-09-23T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/activity-types/ontology.ttl",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/activity-types/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/activity-types/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/activity-types/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -135,18 +135,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.profiles.activity-types"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/core/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/core/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/core/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/core/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/core/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -206,19 +206,19 @@
         "register"
       ],
       "dateTimeAddition": "2026-09-23T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/geoprocessing-activity-types/ontology.ttl",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/geoprocessing-activity-types/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/geoprocessing-activity-types/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/geoprocessing-activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/geoprocessing-activity-types/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -268,18 +268,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/data-conversion/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/data-conversion/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/data-conversion/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/data-conversion/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/data-conversion/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -329,18 +329,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/earth-observation/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/earth-observation/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/earth-observation/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/earth-observation/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/earth-observation/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -390,18 +390,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/information-extraction-and-retrieval/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/information-extraction-and-retrieval/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/information-extraction-and-retrieval/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/information-extraction-and-retrieval/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/information-extraction-and-retrieval/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -451,18 +451,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/ml-and-statistical-modeling/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/ml-and-statistical-modeling/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/ml-and-statistical-modeling/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/ml-and-statistical-modeling/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/ml-and-statistical-modeling/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -512,18 +512,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/point-cloud-processing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/point-cloud-processing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/point-cloud-processing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/point-cloud-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/point-cloud-processing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -573,18 +573,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/raster-coverage-processing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/raster-coverage-processing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/raster-coverage-processing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/raster-coverage-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/raster-coverage-processing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -634,18 +634,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/spatial-indexing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/spatial-indexing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/spatial-indexing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/spatial-indexing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/spatial-indexing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -696,18 +696,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/sqlmm/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/sqlmm/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/sqlmm/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/sqlmm/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/sqlmm/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -757,18 +757,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/terrain-and-hydrology/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/terrain-and-hydrology/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/terrain-and-hydrology/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/terrain-and-hydrology/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/terrain-and-hydrology/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -818,18 +818,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/vector-geometry-processing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/vector-geometry-processing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/vector-geometry-processing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/vector-geometry-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/vector-geometry-processing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -840,7 +840,7 @@
     {
       "itemIdentifier": "ogc.register.ospd.generic.workflow-and-scoring",
       "name": "Workflow and scoring",
-      "abstract": "Workflow runs and scoring or classification activities used in the model-of-models and workflow examples.",
+      "abstract": "Scoring, classification, validation and export activities used in the model-of-models and workflow examples. Workflow runs are typed with acttype:WorkflowRun.",
       "highlighted": true,
       "status": "under-development",
       "dateTimeAddition": "2026-11-23T00:00:00Z",
@@ -879,18 +879,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.core"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/generic/workflow-and-scoring/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/generic/workflow-and-scoring/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/workflow-and-scoring/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/generic/workflow-and-scoring/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/generic/workflow-and-scoring/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -961,19 +961,19 @@
         "activity type"
       ],
       "dateTimeAddition": "2026-09-17T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "ontology": "https://ogcincubator.github.io/ospd-activity-types/build/annotated/register/ospd/profiles/st-ml-activity-types/ontology.ttl",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/st-ml-activity-types/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/st-ml-activity-types/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/st-ml-activity-types/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/st-ml-activity-types/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/st-ml-activity-types/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1021,7 +1021,7 @@
         "schema"
       ],
       "dateTimeAddition": "2026-10-30T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "shaclShapes": {
         "ogc.register.ospd.profiles.activity-types": [
           "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/activity-types/shapes.shacl"
@@ -1045,13 +1045,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/schemas/activity-types-schema/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/activity-types-schema/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/activity-types-schema/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1105,18 +1105,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.data-conversion"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/data-conversion/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/data-conversion/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/data-conversion/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/data-conversion/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/data-conversion/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1170,18 +1170,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.earth-observation"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/earth-observation/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/earth-observation/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/earth-observation/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/earth-observation/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/earth-observation/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1235,18 +1235,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.information-extraction-and-retrieval"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/information-extraction-and-retrieval/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/information-extraction-and-retrieval/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/information-extraction-and-retrieval/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/information-extraction-and-retrieval/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/information-extraction-and-retrieval/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1300,18 +1300,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.ml-and-statistical-modeling"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/ml-and-statistical-modeling/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/ml-and-statistical-modeling/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/ml-and-statistical-modeling/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/ml-and-statistical-modeling/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/ml-and-statistical-modeling/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1365,18 +1365,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.raster-coverage-processing"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/raster-coverage-processing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/raster-coverage-processing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/raster-coverage-processing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/raster-coverage-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/raster-coverage-processing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1430,18 +1430,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.spatial-indexing"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/spatial-indexing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/spatial-indexing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/spatial-indexing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/spatial-indexing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/spatial-indexing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1495,18 +1495,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.vector-geometry-processing"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/vector-geometry-processing/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/vector-geometry-processing/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/vector-geometry-processing/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/vector-geometry-processing/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/vector-geometry-processing/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1560,18 +1560,18 @@
       "dependsOn": [
         "bblocks://ogc.register.ospd.generic.workflow-and-scoring"
       ],
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/specific/workflow-and-scoring/",
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/specific/workflow-and-scoring/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/workflow-and-scoring/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/specific/workflow-and-scoring/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/specific/workflow-and-scoring/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1617,7 +1617,7 @@
         "register"
       ],
       "dateTimeAddition": "2026-09-23T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "shaclShapes": {
         "ogc.register.ospd.profiles.geoprocessing-activity-types": [
           "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
@@ -1643,13 +1643,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/ospd-activity-types/blob/main/build/tests/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/geoprocessing-activity-types-schema/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1700,7 +1700,7 @@
         "activity type"
       ],
       "dateTimeAddition": "2026-09-17T00:00:00Z",
-      "dateOfLastChange": "2026-11-27",
+      "dateOfLastChange": "2026-11-30",
       "shaclShapes": {
         "ogc.register.ospd.profiles.geoprocessing-activity-types": [
           "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/geoprocessing-activity-types/shapes.shacl"
@@ -1731,13 +1731,13 @@
       "sourceFiles": "https://ogcincubator.github.io/ospd-activity-types/_sources/profiles/schemas/st-ml-activity-types-schema/",
       "validationPassed": true,
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/st-ml-activity-types-schema/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/markdown/register/ospd/profiles/schemas/st-ml-activity-types-schema/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/ospd-activity-types/build/generateddocs/json-full/register/ospd/profiles/schemas/st-ml-activity-types-schema/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
